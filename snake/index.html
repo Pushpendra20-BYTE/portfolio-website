@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Snake. — a browser game by Pushpendra Singh Rathore</title>
+    <meta name="description" content="A smooth, modern take on Snake. Play with the keyboard or by swiping; walls and wrap modes, bonus food and a saved best score." />
+    <meta name="theme-color" content="#0a0a0c" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230a0a0c'/%3E%3Cpath d='M16 44h20a8 8 0 0 0 0-16H28a8 8 0 0 1 0-16h20' fill='none' stroke='%23d4ff5a' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #0a0a0c; --bg-2: #121216; --bg-3: #1b1b21; --fg: #ece9e2; --fg-2: #a3a09a; --fg-3: #6b6964;
+        --line: rgba(236, 233, 226, 0.08); --line-2: rgba(236, 233, 226, 0.16); --accent: #d4ff5a; --gold: #ffc94a; --red: #ff5c6c;
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      [hidden] { display: none !important; }
+      html, body { height: 100%; }
+      body {
+        background: radial-gradient(70% 55% at 50% 0%, rgba(212, 255, 90, 0.07), transparent 70%), var(--bg);
+        color: var(--fg); font-family: 'Inter Tight', system-ui, sans-serif; -webkit-font-smoothing: antialiased;
+        display: flex; flex-direction: column; min-height: 100dvh; overflow-x: hidden;
+        user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
+      }
+      a { color: inherit; text-decoration: none; }
+      button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+      .mono { font-family: 'JetBrains Mono', monospace; }
+      .label { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--fg-3); }
+
+      header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.1rem clamp(1rem, 4vw, 2.5rem); }
+      .back { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.9rem; color: var(--fg-2); transition: color 0.3s; }
+      .back:hover { color: var(--fg); }
+      .brand { font-size: 1.35rem; font-weight: 600; letter-spacing: -0.03em; }
+      .brand span { color: var(--accent); }
+      .icons { display: flex; gap: 0.5rem; }
+      .icon { width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid var(--line-2); border-radius: 50%; color: var(--fg-2); transition: color 0.3s, border-color 0.3s, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+      .icon:hover { color: var(--fg); border-color: var(--fg-3); transform: rotate(-8deg); }
+
+      main { flex: 1; display: grid; place-items: center; padding: 0 clamp(0.75rem, 3vw, 2rem) 1.5rem; }
+      .game { width: min(94vw, calc(100dvh - 220px), 640px); min-width: 280px; }
+      .hud { display: flex; align-items: end; justify-content: space-between; margin-bottom: 0.8rem; gap: 1rem; }
+      .score { font-size: clamp(2.2rem, 6vw, 3.2rem); font-weight: 600; letter-spacing: -0.04em; line-height: 1; font-variant-numeric: tabular-nums; }
+      .score.bump { animation: bump 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
+      @keyframes bump { 40% { transform: scale(1.15); color: var(--accent); } }
+      .hud-right { text-align: right; }
+      .best { font-size: 1.1rem; font-variant-numeric: tabular-nums; margin-top: 0.25rem; }
+
+      .board { position: relative; aspect-ratio: 1; border: 1px solid var(--line-2); border-radius: 22px; overflow: hidden; background: var(--bg-2); box-shadow: 0 40px 120px -40px rgba(0, 0, 0, 0.8); touch-action: none; }
+      .board.shake { animation: shake 0.45s; }
+      @keyframes shake { 20% { transform: translate(-6px, 2px); } 40% { transform: translate(5px, -3px); } 60% { transform: translate(-3px, 2px); } 80% { transform: translate(2px, -1px); } }
+      canvas { display: block; width: 100%; height: 100%; }
+
+      .overlay { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 1.5rem; background: rgba(10, 10, 12, 0.58); backdrop-filter: blur(3px); transition: opacity 0.35s; }
+      .overlay[hidden] { display: grid !important; opacity: 0; pointer-events: none; }
+      .overlay h1 { font-size: clamp(2.6rem, 9vw, 4.6rem); font-weight: 600; letter-spacing: -0.05em; line-height: 0.95; }
+      .overlay h1 em { font-family: 'Instrument Serif', serif; font-weight: 400; color: var(--fg-2); }
+      .overlay p { margin-top: 0.9rem; color: var(--fg-2); font-size: 0.95rem; line-height: 1.55; }
+      .cta { margin-top: 1.4rem; display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.85rem 1.5rem; border-radius: 999px; background: var(--accent); color: #0b0d02; font-weight: 600; transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+      .cta:hover { transform: scale(1.05); }
+      .keys { margin-top: 1.1rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.45rem 1rem; font-size: 0.75rem; color: var(--fg-3); }
+      kbd { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; border: 1px solid var(--line-2); border-bottom-width: 2px; border-radius: 6px; padding: 0.1rem 0.4rem; color: var(--fg-2); }
+      .new-best { display: inline-block; margin-top: 0.8rem; padding: 0.3rem 0.8rem; border-radius: 999px; background: rgba(255, 201, 74, 0.14); color: var(--gold); font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; letter-spacing: 0.1em; }
+
+      .bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 0.9rem; flex-wrap: wrap; }
+      .modes { display: inline-flex; border: 1px solid var(--line-2); border-radius: 999px; padding: 3px; }
+      .modes button { padding: 0.45rem 0.95rem; border-radius: 999px; font-size: 0.82rem; color: var(--fg-2); transition: background 0.3s, color 0.3s; }
+      .modes button[aria-pressed='true'] { background: var(--fg); color: var(--bg); }
+      .speed { font-size: 0.75rem; color: var(--fg-3); }
+
+      .pad { display: none; margin: 1rem auto 0; width: 176px; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+      .pad button { height: 54px; border-radius: 16px; border: 1px solid var(--line-2); background: var(--bg-2); display: grid; place-items: center; color: var(--fg-2); }
+      .pad button:active { background: var(--accent); color: #0b0d02; }
+      .pad .up { grid-column: 2; } .pad .left { grid-column: 1; grid-row: 2; } .pad .down { grid-column: 2; grid-row: 2; } .pad .right { grid-column: 3; grid-row: 2; }
+      @media (pointer: coarse) { .pad { display: grid; } .game { width: min(94vw, calc(100dvh - 330px), 640px); } }
+
+      footer { padding: 1rem clamp(1rem, 4vw, 2.5rem) 1.4rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; font-size: 0.78rem; color: var(--fg-3); }
+      footer a { color: var(--fg-2); border-bottom: 1px solid var(--line-2); }
+      body.demo .overlay, body.demo .pad { visibility: hidden; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a class="back" href="../">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>
+        Portfolio
+      </a>
+      <div class="brand">Snake<span>.</span></div>
+      <div class="icons">
+        <button class="icon" id="sound" aria-label="Mute sound" aria-pressed="true">
+          <svg id="sound-on" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" /></svg>
+          <svg id="sound-off" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" hidden><path d="M11 5 6 9H3v6h3l5 4zM22 9l-6 6M16 9l6 6" /></svg>
+        </button>
+        <button class="icon" id="pause" aria-label="Pause">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 5v14M15 5v14" /></svg>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <div class="game">
+        <div class="hud">
+          <div>
+            <p class="label">Score</p>
+            <p class="score" id="score">0</p>
+          </div>
+          <div class="hud-right">
+            <p class="label">Best · <span id="best-mode">walls</span></p>
+            <p class="best mono" id="best">0</p>
+          </div>
+        </div>
+
+        <div class="board" id="board">
+          <canvas id="canvas" aria-label="Snake game board" role="img"></canvas>
+          <div class="overlay" id="overlay">
+            <div>
+              <h1 id="o-title">Snake<em>.</em></h1>
+              <p id="o-text">Eat, grow, don’t bite yourself.<br />Every fifth bite drops a golden bonus.</p>
+              <div id="o-extra"></div>
+              <button class="cta" id="start" type="button">
+                <span id="start-label">Play</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+              </button>
+              <div class="keys">
+                <span><kbd>←</kbd> <kbd>↑</kbd> <kbd>→</kbd> <kbd>↓</kbd> or <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> · swipe</span>
+                <span><kbd>Space</kbd> pause</span>
+                <span><kbd>M</kbd> mode</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bar">
+          <div class="modes" role="group" aria-label="Game mode">
+            <button type="button" data-mode="walls" aria-pressed="true">Walls</button>
+            <button type="button" data-mode="wrap" aria-pressed="false">Wrap</button>
+          </div>
+          <span class="speed mono" id="speed">speed 1</span>
+        </div>
+
+        <div class="pad" aria-label="Direction buttons">
+          <button class="up" data-dir="up" aria-label="Up"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6" /></svg></button>
+          <button class="left" data-dir="left" aria-label="Left"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6" /></svg></button>
+          <button class="down" data-dir="down" aria-label="Down"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6" /></svg></button>
+          <button class="right" data-dir="right" aria-label="Right"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6" /></svg></button>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <span>Built by <a href="../">Pushpendra Singh Rathore</a></span>
+      <span>Canvas 2D · vanilla JavaScript · no libraries</span>
+    </footer>
+
+    <script>
+      'use strict'
+
+      const N = 21 // cells per side
+      const DIRS = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }
+      const KEYS = { ArrowUp: 'up', KeyW: 'up', ArrowDown: 'down', KeyS: 'down', ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right' }
+      const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches
+      const demo = new URLSearchParams(location.search).has('demo')
+      if (demo) document.body.classList.add('demo')
+
+      const $ = (id) => document.getElementById(id)
+      const canvas = $('canvas')
+      const ctx = canvas.getContext('2d')
+      const board = $('board')
+
+      /* ---------- State ---------- */
+
+      let mode = localStorage.getItem('snake-mode') === 'wrap' ? 'wrap' : 'walls'
+      let state = 'attract' // attract | playing | paused | over
+      let snake, prev, dir, queue, food, bonus, score, eaten, interval, lastTick, particles, deathAt
+      let muted = localStorage.getItem('snake-muted') === '1'
+
+      const best = () => Number(localStorage.getItem(`snake-best-${mode}`) || 0)
+
+      function reset() {
+        const mid = Math.floor(N / 2)
+        snake = [[mid - 2, mid], [mid - 3, mid], [mid - 4, mid]]
+        prev = snake.map((s) => [...s])
+        dir = 'right'
+        queue = []
+        score = 0
+        eaten = 0
+        interval = 135
+        bonus = null
+        particles = []
+        deathAt = 0
+        food = spawn()
+        lastTick = performance.now()
+        renderHud()
+      }
+
+      function spawn() {
+        const taken = new Set(snake.map(([x, y]) => x + ',' + y))
+        if (bonus) taken.add(bonus.x + ',' + bonus.y)
+        if (food) taken.add(food.x + ',' + food.y)
+        const free = []
+        for (let x = 0; x < N; x++) for (let y = 0; y < N; y++) if (!taken.has(x + ',' + y)) free.push([x, y])
+        const [x, y] = free[Math.floor(Math.random() * free.length)]
+        return { x, y, born: performance.now() }
+      }
+
+      /* ---------- Sound (tiny Web Audio blips) ---------- */
+
+      let audio
+      function beep(freq, dur = 0.08, type = 'sine', gain = 0.06) {
+        if (muted || demo || state === 'attract') return
+        try {
+          audio ??= new AudioContext()
+          const o = audio.createOscillator()
+          const g = audio.createGain()
+          o.type = type
+          o.frequency.setValueAtTime(freq, audio.currentTime)
+          o.frequency.exponentialRampToValueAtTime(freq * 1.5, audio.currentTime + dur)
+          g.gain.setValueAtTime(gain, audio.currentTime)
+          g.gain.exponentialRampToValueAtTime(0.0001, audio.currentTime + dur)
+          o.connect(g).connect(audio.destination)
+          o.start()
+          o.stop(audio.currentTime + dur)
+        } catch {}
+      }
+
+      /* ---------- Rules ---------- */
+
+      const opposite = (a, b) => DIRS[a][0] + DIRS[b][0] === 0 && DIRS[a][1] + DIRS[b][1] === 0
+
+      function turn(next) {
+        const last = queue.length ? queue[queue.length - 1] : dir
+        if (next === last || opposite(next, last) || queue.length >= 2) return
+        queue.push(next)
+      }
+
+      function step() {
+        if (queue.length) dir = queue.shift()
+        if (state === 'attract') dir = botMove()
+        const [dx, dy] = DIRS[dir]
+        let [hx, hy] = snake[0]
+        hx += dx
+        hy += dy
+        if (mode === 'wrap') {
+          hx = (hx + N) % N
+          hy = (hy + N) % N
+        } else if (hx < 0 || hy < 0 || hx >= N || hy >= N) return die()
+
+        const grows = hx === food.x && hy === food.y
+        const gotBonus = bonus && hx === bonus.x && hy === bonus.y
+        const body = grows ? snake : snake.slice(0, -1)
+        if (body.some(([x, y]) => x === hx && y === hy)) return die()
+
+        prev = snake.map((s) => [...s])
+        snake.unshift([hx, hy])
+        if (grows) {
+          prev.push([...prev[prev.length - 1]])
+          score += 1
+          eaten += 1
+          interval = Math.max(62, 135 - eaten * 3)
+          burst(hx, hy, '#d4ff5a', 14)
+          beep(520 + Math.min(eaten, 20) * 18)
+          food = spawn()
+          if (eaten % 5 === 0) bonus = { ...spawn(), until: performance.now() + 6000 }
+          bump()
+        } else snake.pop()
+        if (gotBonus) {
+          score += 5
+          burst(hx, hy, '#ffc94a', 26)
+          beep(880, 0.16, 'triangle', 0.07)
+          bonus = null
+          bump()
+        }
+        renderHud()
+      }
+
+      function die() {
+        if (state === 'attract') return reset()
+        state = 'over'
+        deathAt = performance.now()
+        beep(180, 0.35, 'sawtooth', 0.05)
+        if (!reduceMotion) {
+          board.classList.remove('shake')
+          void board.offsetWidth
+          board.classList.add('shake')
+        }
+        snake.forEach(([x, y], i) => i % 2 === 0 && burst(x, y, '#ff5c6c', 3))
+        const isBest = score > best()
+        if (isBest) localStorage.setItem(`snake-best-${mode}`, String(score))
+        showOverlay('Game over', `You scored <b>${score}</b> in ${mode} mode.`, isBest && score > 0 ? '<span class="new-best">NEW BEST</span>' : '', 'Play again')
+        renderHud()
+      }
+
+      /* ---------- The attract-mode bot: shortest safe path to the food ---------- */
+
+      function botMove() {
+        const occupied = new Set(snake.slice(0, -1).map(([x, y]) => x + ',' + y))
+        const [hx, hy] = snake[0]
+        const target = bonus || food
+        const seen = new Map([[hx + ',' + hy, null]])
+        const q = [[hx, hy]]
+        while (q.length) {
+          const [x, y] = q.shift()
+          if (x === target.x && y === target.y) {
+            let key = x + ',' + y
+            let first = null
+            while (seen.get(key)) {
+              first = seen.get(key)
+              key = first.from
+            }
+            if (first) return first.dir
+            break
+          }
+          for (const [d, [dx, dy]] of Object.entries(DIRS)) {
+            let nx = x + dx
+            let ny = y + dy
+            if (mode === 'wrap') {
+              nx = (nx + N) % N
+              ny = (ny + N) % N
+            }
+            const k = nx + ',' + ny
+            if (nx < 0 || ny < 0 || nx >= N || ny >= N || occupied.has(k) || seen.has(k)) continue
+            seen.set(k, { from: x + ',' + y, dir: d })
+            q.push([nx, ny])
+          }
+        }
+        // No path: take any move that doesn't crash right away
+        for (const [d, [dx, dy]] of Object.entries(DIRS)) {
+          const nx = hx + dx
+          const ny = hy + dy
+          if (nx >= 0 && ny >= 0 && nx < N && ny < N && !occupied.has(nx + ',' + ny) && !opposite(d, dir)) return d
+        }
+        return dir
+      }
+
+      /* ---------- Effects ---------- */
+
+      function burst(cx, cy, color, n) {
+        if (reduceMotion) return
+        for (let i = 0; i < n; i++) {
+          const a = Math.random() * Math.PI * 2
+          const v = 0.02 + Math.random() * 0.06
+          particles.push({ x: cx + 0.5, y: cy + 0.5, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1, color })
+        }
+      }
+
+      function bump() {
+        const el = $('score')
+        el.classList.remove('bump')
+        void el.offsetWidth
+        el.classList.add('bump')
+      }
+
+      /* ---------- Drawing ---------- */
+
+      let size = 0
+      let cell = 0
+      function resize() {
+        const dpr = Math.min(devicePixelRatio || 1, 2)
+        size = canvas.clientWidth
+        canvas.width = canvas.height = Math.round(size * dpr)
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+        cell = size / N
+      }
+
+      const lerp = (a, b, t) => a + (b - a) * t
+      const ease = (t) => 1 - Math.pow(1 - t, 3)
+
+      function draw(now) {
+        ctx.clearRect(0, 0, size, size)
+
+        // Grid dots
+        ctx.fillStyle = 'rgba(236,233,226,0.07)'
+        for (let x = 1; x < N; x++) for (let y = 1; y < N; y++) ctx.fillRect(x * cell - 1, y * cell - 1, 2, 2)
+
+        // Food: a pulsing, glowing dot
+        const pulse = 1 + Math.sin(now / 220) * 0.08
+        const grow = Math.min(1, Math.max(0, (now - food.born) / 260))
+        glowDot(food.x, food.y, 0.32 * pulse * ease(grow), '#d4ff5a', 22)
+
+        // Bonus: golden, with a ring that shows the time left
+        if (bonus) {
+          const left = (bonus.until - now) / 6000
+          if (left <= 0) bonus = null
+          else {
+            const cx = (bonus.x + 0.5) * cell
+            const cy = (bonus.y + 0.5) * cell
+            glowDot(bonus.x, bonus.y, 0.3 * (1 + Math.sin(now / 120) * 0.1), '#ffc94a', 28)
+            ctx.strokeStyle = 'rgba(255,201,74,0.7)'
+            ctx.lineWidth = 2
+            ctx.beginPath()
+            ctx.arc(cx, cy, cell * 0.55, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.min(1, left))
+            ctx.stroke()
+          }
+        }
+
+        // Snake: segments eased between the last two ticks, so it glides instead of jumping
+        const t = state === 'playing' || state === 'attract' ? Math.min(1, (now - lastTick) / interval) : 1
+        const pts = snake.map(([x, y], i) => {
+          const p = prev[i] || prev[prev.length - 1]
+          const jump = Math.abs(p[0] - x) > 1 || Math.abs(p[1] - y) > 1 // wrapped around an edge
+          return jump ? [x, y] : [lerp(p[0], x, t), lerp(p[1], y, t)]
+        })
+        const dead = state === 'over'
+        for (let i = pts.length - 1; i >= 0; i--) {
+          const k = i / Math.max(1, pts.length - 1)
+          const [x, y] = pts[i]
+          const r = cell * (0.42 - k * 0.12)
+          ctx.fillStyle = dead ? `hsl(352 ${70 - k * 30}% ${62 - k * 22}%)` : `hsl(${78 + k * 40} ${95 - k * 35}% ${67 - k * 30}%)`
+          ctx.beginPath()
+          ctx.arc((x + 0.5) * cell, (y + 0.5) * cell, r, 0, Math.PI * 2)
+          ctx.fill()
+          // Fill the gap to the next segment so the body reads as one smooth tube
+          if (i > 0) {
+            const [nx, ny] = pts[i - 1]
+            if (Math.abs(nx - x) <= 1.01 && Math.abs(ny - y) <= 1.01) {
+              ctx.strokeStyle = ctx.fillStyle
+              ctx.lineWidth = r * 2
+              ctx.lineCap = 'round'
+              ctx.beginPath()
+              ctx.moveTo((x + 0.5) * cell, (y + 0.5) * cell)
+              ctx.lineTo((nx + 0.5) * cell, (ny + 0.5) * cell)
+              ctx.stroke()
+            }
+          }
+        }
+        // Eyes
+        const [hx, hy] = pts[0]
+        const [dx, dy] = DIRS[dir]
+        for (const side of [-1, 1]) {
+          const ex = (hx + 0.5 + dx * 0.16 - dy * 0.17 * side) * cell
+          const ey = (hy + 0.5 + dy * 0.16 + dx * 0.17 * side) * cell
+          ctx.fillStyle = '#0a0a0c'
+          ctx.beginPath()
+          ctx.arc(ex, ey, cell * (dead ? 0.05 : 0.075), 0, Math.PI * 2)
+          ctx.fill()
+        }
+
+        // Particles
+        particles = particles.filter((p) => (p.life -= 0.022) > 0)
+        for (const p of particles) {
+          p.x += p.vx
+          p.y += p.vy
+          p.vx *= 0.96
+          p.vy *= 0.96
+          ctx.globalAlpha = p.life
+          ctx.fillStyle = p.color
+          ctx.beginPath()
+          ctx.arc(p.x * cell, p.y * cell, cell * 0.09 * p.life + 1, 0, Math.PI * 2)
+          ctx.fill()
+        }
+        ctx.globalAlpha = 1
+      }
+
+      function glowDot(x, y, r, color, blur) {
+        ctx.save()
+        ctx.shadowColor = color
+        ctx.shadowBlur = blur
+        ctx.fillStyle = color
+        ctx.beginPath()
+        ctx.arc((x + 0.5) * cell, (y + 0.5) * cell, Math.max(0, cell * r), 0, Math.PI * 2)
+        ctx.fill()
+        ctx.restore()
+      }
+
+      /* ---------- Loop ---------- */
+
+      function loop(now) {
+        requestAnimationFrame(loop)
+        if (state === 'playing' || state === 'attract') {
+          const every = state === 'attract' ? 95 : interval
+          // Catch up at most a few ticks after a hiccup instead of teleporting
+          let guard = 0
+          while (now - lastTick >= every && guard++ < 3) {
+            lastTick += every
+            step()
+            if (state !== 'playing' && state !== 'attract') break
+          }
+          if (now - lastTick > every * 3) lastTick = now
+        }
+        draw(now)
+      }
+
+      /* ---------- UI ---------- */
+
+      function renderHud() {
+        $('score').textContent = score
+        $('best').textContent = Math.max(best(), state === 'attract' ? 0 : score)
+        $('best-mode').textContent = mode
+        $('speed').textContent = `speed ${Math.round((135 - interval) / 3) + 1}`
+        document.querySelectorAll('[data-mode]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === mode)))
+      }
+
+      function showOverlay(title, text, extra, button) {
+        $('o-title').innerHTML = title
+        $('o-text').innerHTML = text
+        $('o-extra').innerHTML = extra
+        $('start-label').textContent = button
+        $('overlay').hidden = false
+      }
+
+      function start() {
+        reset()
+        state = 'playing'
+        $('overlay').hidden = true
+        lastTick = performance.now()
+        beep(440, 0.1, 'triangle')
+      }
+
+      function togglePause() {
+        if (state === 'playing') {
+          state = 'paused'
+          showOverlay('Paused', 'Take a breath.', '', 'Resume')
+        } else if (state === 'paused') {
+          state = 'playing'
+          $('overlay').hidden = true
+          lastTick = performance.now()
+        }
+      }
+
+      function setMode(next) {
+        if (next === mode || state === 'playing') return
+        mode = next
+        localStorage.setItem('snake-mode', mode)
+        if (state === 'attract') reset()
+        renderHud()
+      }
+
+      function input(d) {
+        if (state === 'attract' || state === 'over') start()
+        if (state === 'paused') togglePause()
+        if (state === 'playing') turn(d)
+      }
+
+      $('start').addEventListener('click', () => (state === 'paused' ? togglePause() : start()))
+      $('pause').addEventListener('click', togglePause)
+      $('sound').addEventListener('click', () => {
+        muted = !muted
+        localStorage.setItem('snake-muted', muted ? '1' : '0')
+        $('sound-on').hidden = muted
+        $('sound-off').hidden = !muted
+        $('sound').setAttribute('aria-label', muted ? 'Unmute sound' : 'Mute sound')
+      })
+      $('sound-on').hidden = muted
+      $('sound-off').hidden = !muted
+      document.querySelectorAll('[data-mode]').forEach((b) => b.addEventListener('click', () => setMode(b.dataset.mode)))
+      document.querySelectorAll('[data-dir]').forEach((b) =>
+        b.addEventListener('pointerdown', (e) => {
+          e.preventDefault()
+          input(b.dataset.dir)
+        }),
+      )
+
+      addEventListener('keydown', (e) => {
+        if (e.metaKey || e.ctrlKey || e.altKey) return
+        const d = KEYS[e.code]
+        if (d) {
+          e.preventDefault()
+          input(d)
+        } else if (e.code === 'Space' || e.code === 'KeyP') {
+          e.preventDefault()
+          if (state === 'attract' || state === 'over') start()
+          else togglePause()
+        } else if (e.code === 'Enter' && (state === 'attract' || state === 'over')) start()
+        else if (e.code === 'KeyM') setMode(mode === 'walls' ? 'wrap' : 'walls')
+        else if (e.code === 'KeyR' && state !== 'attract') start()
+      })
+
+      // Swipe anywhere on the board
+      let touch = null
+      board.addEventListener('pointerdown', (e) => {
+        if (e.pointerType !== 'mouse') touch = [e.clientX, e.clientY]
+      })
+      board.addEventListener('pointerup', (e) => {
+        if (!touch) return
+        const dx = e.clientX - touch[0]
+        const dy = e.clientY - touch[1]
+        touch = null
+        if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) return
+        input(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : dy > 0 ? 'down' : 'up')
+      })
+
+      // Pause when the tab is hidden
+      document.addEventListener('visibilitychange', () => document.hidden && state === 'playing' && togglePause())
+
+      new ResizeObserver(resize).observe(canvas)
+      resize()
+      reset()
+      renderHud()
+      requestAnimationFrame(loop)
+    </script>
+  </body>
+</html>
