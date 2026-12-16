@@ -4,10 +4,10 @@ import { setStyle, STYLES, useSiteStyle, type SiteStyle } from '../lib/style'
 const SWATCH: Record<SiteStyle, string> = {
   studio: 'bg-[conic-gradient(from_200deg,#d4ff5a,#0b0d02,#d4ff5a)]',
   cinema: 'bg-[linear-gradient(135deg,#3fc1c9,#0b0907_45%,#0b0907_55%,#f2b544)]',
-  terminal: 'bg-[repeating-linear-gradient(0deg,#39ff14_0_2px,#031a03_2px_4px)]',
+  orbit: 'bg-[radial-gradient(circle_at_35%_30%,#ffffff,#8f7bff_35%,#5ce1ff_70%,#04050d)]',
 }
 
-/** Three site styles (Studio / Cinema / Terminal). `size="lg"` is the mobile-menu version with names. */
+/** Three site styles (Studio / Cinema / Orbit). `size="lg"` is the mobile-menu version with names. */
 export default function StylePicker({ size = 'sm', className = '' }: { size?: 'sm' | 'lg'; className?: string }) {
   const current = useSiteStyle()
   return (

@@ -21,7 +21,7 @@ import Work from './sections/Work'
 
 // Each style has its own layout; the two alternatives load only when chosen.
 const CinemaLayout = lazy(() => import('./layouts/CinemaLayout'))
-const SplitLayout = lazy(() => import('./layouts/SplitLayout'))
+const OrbitLayout = lazy(() => import('./layouts/OrbitLayout'))
 
 export default function App() {
   const [ready, setReady] = useState(false)
@@ -97,15 +97,15 @@ export default function App() {
           <Footer />
         </>
       ) : (
-        <Suspense fallback={<div className="min-h-screen" />}>{style === 'cinema' ? <CinemaLayout ready={ready} /> : <SplitLayout />}</Suspense>
+        <Suspense fallback={<div className="min-h-screen" />}>{style === 'cinema' ? <CinemaLayout ready={ready} /> : <OrbitLayout ready={ready} />}</Suspense>
       )}
       <CommandPalette />
       <Toast />
       <Cursor />
       <div className="grain" aria-hidden />
-      {/* Overlays for the Cinema and Terminal styles (CSS shows the one in use) */}
+      {/* Overlays for the Cinema and Orbit styles (CSS shows the one in use) */}
       <div className="fx-cinema" aria-hidden />
-      <div className="fx-terminal" aria-hidden />
+      <div className="fx-orbit" aria-hidden />
     </>
   )
 }

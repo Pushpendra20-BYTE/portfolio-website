@@ -1,6 +1,6 @@
 /*
  * Site styles on top of light/dark (html[data-style]).
- * Studio is the original look and needs nothing here. Cinema and Terminal change the palette, type, shapes,
+ * Studio is the original look and needs nothing here. Cinema and Orbit change the palette, type, shapes,
  * background effects, motion and parts of the layout.
  */
 
@@ -409,111 +409,572 @@
   background: linear-gradient(180deg, color-mix(in oklab, var(--accent) 5%, transparent), transparent);
 }
 
-/* ============================== TERMINAL ============================== */
-[data-style='terminal'],
-[data-style='terminal'][data-theme='dark'] {
-  --bg: #030703;
-  --bg-2: #071007;
-  --bg-3: #0c190c;
-  --fg: #c9f7c2;
-  --fg-2: #84c57d;
-  --fg-3: #50814b;
-  --line: rgba(57, 255, 20, 0.16);
-  --line-2: rgba(57, 255, 20, 0.34);
-  --accent: #39ff14;
-  --accent-ink: #021002;
-  --glow: rgba(57, 255, 20, 0.16);
-  --font-sans: 'JetBrains Mono', ui-monospace, monospace;
-  --font-serif: 'JetBrains Mono', ui-monospace, monospace;
+/* ============================== ORBIT ============================== */
+[data-style='orbit'],
+[data-style='orbit'][data-theme='dark'] {
+  --bg: #04050d;
+  --bg-2: #0a0c1a;
+  --bg-3: #121528;
+  --fg: #eef0ff;
+  --fg-2: #a3a8c8;
+  --fg-3: #636887;
+  --line: rgba(160, 170, 255, 0.1);
+  --line-2: rgba(160, 170, 255, 0.22);
+  --accent: #8f7bff;
+  --accent-ink: #07051a;
+  --glow: rgba(143, 123, 255, 0.35);
+  --o-1: #8f7bff;
+  --o-2: #5ce1ff;
+  --o-3: #ff6bd5;
+  --glass: rgba(14, 17, 36, 0.55);
+  --card: #0b0d1c;
 }
-[data-style='terminal'][data-theme='light'] {
-  --bg: #f3efe0;
-  --bg-2: #e9e3cf;
-  --bg-3: #ddd5bc;
-  --fg: #1a1a12;
-  --fg-2: #4a4632;
-  --fg-3: #847d60;
-  --line: rgba(26, 26, 18, 0.18);
-  --line-2: rgba(26, 26, 18, 0.42);
-  --accent: #c2410c;
-  --accent-ink: #fff7ed;
-  --glow: rgba(194, 65, 12, 0.12);
+[data-style='orbit'][data-theme='light'] {
+  --bg: #f3f4fb;
+  --bg-2: #e9ebf7;
+  --bg-3: #dde0f0;
+  --fg: #0d0f22;
+  --fg-2: #4b4f6e;
+  --fg-3: #8a8ea8;
+  --line: rgba(30, 30, 90, 0.1);
+  --line-2: rgba(30, 30, 90, 0.2);
+  --accent: #5b4bff;
+  --accent-ink: #ffffff;
+  --glow: rgba(91, 75, 255, 0.22);
+  --o-1: #5b4bff;
+  --o-2: #0891b2;
+  --o-3: #c026d3;
+  --glass: rgba(255, 255, 255, 0.6);
+  --card: #ffffff;
 }
-[data-style='terminal'] body {
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
-}
-[data-style='terminal'] .display {
-  letter-spacing: -0.06em;
-  font-weight: 700;
-}
-[data-style='terminal'] .serif {
-  font-style: normal;
-  font-weight: 400;
-  color: var(--accent);
-}
-
-/* Square everything, hard offset shadows on cards */
-[data-style='terminal'] [class*='rounded'],
-[data-style='terminal'] .chip {
-  border-radius: 0 !important;
-}
-[data-style='terminal'] .chip::before {
-  content: '[';
-  color: var(--fg-3);
-}
-[data-style='terminal'] .chip::after {
-  content: ']';
-  color: var(--fg-3);
-}
-[data-style='terminal'] .chip {
-  border: 0;
-  padding-inline: 0.1rem;
-}
-
-[data-style='terminal'] .grain {
+[data-style='orbit'] .grain {
   display: none;
 }
-
-/* CRT: scanlines, a slow bright band and a little flicker */
-.fx-terminal {
+/* Ambient light behind everything: two slow colour pools and a fine dot grid */
+.fx-orbit {
   display: none;
 }
-[data-style='terminal'] .fx-terminal {
+[data-style='orbit'] .fx-orbit {
   display: block;
   position: fixed;
   inset: 0;
-  z-index: 90;
+  z-index: -1;
   pointer-events: none;
-  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.22) 0 1px, transparent 1px 3px);
-  animation: crt-flicker 6s steps(1) infinite;
+  background:
+    radial-gradient(50vmax 40vmax at 85% 0%, color-mix(in oklab, var(--o-1) 16%, transparent), transparent 70%),
+    radial-gradient(45vmax 40vmax at 0% 100%, color-mix(in oklab, var(--o-2) 10%, transparent), transparent 70%);
 }
-[data-style='terminal'][data-theme='light'] .fx-terminal {
-  background: repeating-linear-gradient(0deg, rgba(60, 50, 20, 0.06) 0 1px, transparent 1px 3px);
-}
-[data-style='terminal'] .fx-terminal::after {
+[data-style='orbit'] .fx-orbit::after {
   content: '';
   position: absolute;
-  inset-inline: 0;
-  height: 22vh;
-  background: linear-gradient(180deg, transparent, color-mix(in oklab, var(--accent) 6%, transparent), transparent);
-  animation: crt-band 7s linear infinite;
-}
-@keyframes crt-band {
-  from { top: -22vh; }
-  to { top: 100vh; }
-}
-@keyframes crt-flicker {
-  0%, 100% { opacity: 1; }
-  92% { opacity: 0.82; }
-  93% { opacity: 1; }
-  96% { opacity: 0.9; }
+  inset: 0;
+  background-image: radial-gradient(color-mix(in oklab, var(--fg) 9%, transparent) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(ellipse at 50% 30%, black, transparent 75%);
 }
 
-[data-style='terminal'] ::selection {
+.orbit-glass {
+  background: var(--glass);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+.orbit-logo {
+  position: relative;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff, var(--o-1) 40%, #1b1060 75%);
+  box-shadow: 0 0 18px var(--glow);
+}
+.orbit-logo::after {
+  content: '';
+  position: absolute;
+  inset: -5px -9px;
+  border: 1.5px solid var(--o-2);
+  border-radius: 50%;
+  transform: rotate(-24deg);
+  opacity: 0.8;
+}
+.orbit-nav.is-active::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 3px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
   background: var(--accent);
-  color: var(--accent-ink);
+  box-shadow: 0 0 10px var(--accent);
+  transform: translateX(-50%);
+}
+.orbit-grad,
+.orbit-grad-anim {
+  background: linear-gradient(100deg, var(--o-1), var(--o-2) 45%, var(--o-3) 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.orbit-grad-anim {
+  background-size: 220% 100%;
+  animation: orbit-grad 7s ease-in-out infinite alternate;
+}
+/* SplitText wraps chars: they must carry the gradient themselves */
+.orbit-grad-anim .orbit-char {
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+  background: inherit;
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@keyframes orbit-grad {
+  to { background-position: 100% 0; }
+}
+.orbit-char {
+  display: inline-block;
+  transform-origin: 50% 100%;
+}
+.orbit-eyebrow {
+  font: 500 0.75rem/1 var(--font-mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--fg-2);
+}
+#experience .orbit-eyebrow,
+#contact .orbit-eyebrow {
+  justify-content: center;
+}
+.orbit-eyebrow-n {
+  color: var(--accent);
+}
+.orbit-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  color: var(--fg);
+  background: var(--glass);
+  border: 1px solid var(--line-2);
+  backdrop-filter: blur(12px);
+}
+.orbit-pill {
+  display: inline-block;
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  color: var(--fg-2);
+  background: color-mix(in oklab, var(--fg) 5%, transparent);
+  border: 1px solid var(--line);
+}
+.orbit-icon-btn {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--line-2);
+  background: var(--glass);
+  color: var(--fg-2);
+  transition: color 0.3s, border-color 0.3s, box-shadow 0.3s, transform 0.3s;
+}
+.orbit-icon-btn:hover {
+  color: var(--fg);
+  border-color: var(--accent);
+  box-shadow: 0 0 22px var(--glow);
+  transform: translateY(-2px);
+}
+.orbit-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.orbit-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
+/* ---- Hero ---- */
+.orbit-hero-fade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, var(--bg) 0%, color-mix(in oklab, var(--bg) 70%, transparent) 30%, transparent 60%),
+    linear-gradient(0deg, var(--bg) 0%, transparent 28%);
+}
+@media (max-width: 899px) {
+  .orbit-hero-fade {
+    background: linear-gradient(0deg, var(--bg) 18%, color-mix(in oklab, var(--bg) 75%, transparent) 55%, transparent 85%);
+  }
+}
+.orbit-scene-fallback {
+  position: absolute;
+  right: 12%;
+  top: 30%;
+  width: 18rem;
+  height: 18rem;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, var(--o-2), var(--o-1) 45%, transparent 70%);
+  filter: blur(30px);
+  opacity: 0.5;
+}
+.orbit-float {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.95rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--fg);
+  background: var(--glass);
+  border: 1px solid var(--line-2);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 10px 30px -10px var(--glow);
+  translate: calc(var(--px, 0) * var(--k, -14px)) calc(var(--py, 0) * var(--k, -14px));
+  transition: translate 0.6s var(--ease-expo);
+  animation: orbit-bob 6s ease-in-out infinite;
+}
+.orbit-float-0 { top: 22%; right: 34%; --k: -18px; }
+.orbit-float-1 { top: 30%; right: 6%; --k: -10px; animation-delay: -1.5s; }
+.orbit-float-2 { bottom: 24%; right: 30%; --k: -22px; animation-delay: -3s; }
+.orbit-float-3 { bottom: 18%; right: 9%; --k: -12px; animation-delay: -4.5s; }
+@keyframes orbit-bob {
+  50% { transform: translateY(-10px); }
+}
+.orbit-roller {
+  display: inline-grid;
+  overflow: hidden;
+  height: 1.3em;
+  line-height: 1.3em;
+}
+.orbit-roller-item {
+  background: linear-gradient(100deg, var(--o-1), var(--o-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: orbit-roll 0.5s var(--ease-expo);
+}
+@keyframes orbit-roll {
+  from { transform: translateY(100%); opacity: 0; }
+}
+.orbit-scroll-cue {
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--fg-2);
+}
+.orbit-mouse {
+  position: relative;
+  width: 22px;
+  height: 34px;
+  border: 1.5px solid var(--line-2);
+  border-radius: 12px;
+}
+.orbit-mouse::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 6px;
+  width: 3px;
+  height: 7px;
+  margin-left: -1.5px;
+  border-radius: 2px;
+  background: var(--accent);
+  animation: orbit-wheel 1.8s ease-in-out infinite;
+}
+@keyframes orbit-wheel {
+  60% { transform: translateY(9px); opacity: 0; }
+  61% { transform: none; opacity: 0; }
+}
+
+/* ---- About ---- */
+.orbit-portrait {
+  transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.6s var(--ease-expo);
+  transform-style: preserve-3d;
+}
+.orbit-portrait-ring {
+  position: absolute;
+  inset: -2px;
+  border-radius: 2.1rem;
+  background: conic-gradient(from var(--spin, 0deg), var(--o-1), var(--o-2), var(--o-3), var(--o-1));
+  filter: blur(14px);
+  opacity: 0.55;
+  animation: orbit-spin 8s linear infinite;
+}
+@property --spin {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+@keyframes orbit-spin {
+  to { --spin: 360deg; }
+}
+.orbit-shine {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, 0.22), transparent 45%);
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+.orbit-stat {
+  background: linear-gradient(180deg, var(--fg), color-mix(in oklab, var(--fg) 55%, var(--accent)));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.orbit-feature {
+  position: relative;
+}
+.orbit-feature::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(130deg, color-mix(in oklab, var(--o-1) 60%, transparent), transparent 40%, transparent 60%, color-mix(in oklab, var(--o-2) 50%, transparent));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+.orbit-diagram-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px dashed var(--line-2);
+}
+.orbit-diagram-ring.r1 { inset: 6%; }
+.orbit-diagram-ring.r2 { inset: 26%; border-style: solid; border-color: var(--line); }
+.orbit-diagram-core {
+  display: grid;
+  place-items: center;
+  width: 38%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  text-align: center;
+  background: radial-gradient(circle at 35% 30%, color-mix(in oklab, var(--o-1) 45%, var(--bg-2)), var(--bg-2) 70%);
+  border: 1px solid var(--line-2);
+  box-shadow: 0 0 60px -10px var(--glow), inset 0 0 30px color-mix(in oklab, var(--o-1) 20%, transparent);
+  align-content: center;
+}
+.orbit-diagram-spin {
+  animation: orbit-turn 60s linear infinite;
+}
+.orbit-diagram-node {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border-radius: 50%;
+  background: var(--o-2);
+  box-shadow: 0 0 14px var(--o-2);
+}
+.orbit-diagram-node:nth-child(3n) { background: var(--o-1); box-shadow: 0 0 14px var(--o-1); }
+.orbit-diagram-node:nth-child(3n + 1) { background: var(--o-3); box-shadow: 0 0 14px var(--o-3); }
+.orbit-diagram-label {
+  position: absolute;
+  left: 50%;
+  top: 16px;
+  white-space: nowrap;
+  font: 500 0.66rem/1 var(--font-mono);
+  color: var(--fg-2);
+  transform: translateX(-50%);
+  animation: orbit-turn 60s linear infinite reverse;
+}
+@keyframes orbit-turn {
+  to { transform: rotate(360deg); }
+}
+.orbit-diagram-label {
+  transform-origin: 50% -11px;
+}
+
+/* ---- Skills sphere ---- */
+.orbit-sphere-glow {
+  position: absolute;
+  inset: 18%;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in oklab, var(--o-1) 28%, transparent), transparent 70%);
+  filter: blur(20px);
+}
+.orbit-tag {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  white-space: nowrap;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--fg);
+  background: var(--glass);
+  border: 1px solid var(--line);
+  opacity: calc(0.25 + var(--depth, 1) * 0.75);
+  transition: color 0.3s, border-color 0.3s, background-color 0.3s, box-shadow 0.3s, filter 0.3s;
+  will-change: transform;
+}
+.orbit-tag.is-on {
+  color: var(--accent-ink);
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 0 22px var(--glow);
+  opacity: 1;
+}
+.orbit-tag.is-off {
+  filter: blur(1px);
+  opacity: calc(0.08 + var(--depth, 1) * 0.2);
+}
+.orbit-skill-row {
+  padding-inline: 0.75rem;
+  border-radius: 0.75rem;
+}
+.orbit-skill-row.is-on {
+  background: linear-gradient(90deg, color-mix(in oklab, var(--accent) 14%, transparent), transparent);
+}
+.orbit-skill-row.is-on .flex-1 {
+  color: var(--accent);
+}
+
+/* ---- Projects ---- */
+.orbit-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  transform: perspective(1200px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.6s var(--ease-expo), border-color 0.4s, box-shadow 0.6s;
+  box-shadow: 0 30px 60px -40px rgba(0, 0, 0, 0.6);
+}
+.orbit-card:hover {
+  border-color: color-mix(in oklab, var(--accent) 45%, transparent);
+  box-shadow: 0 40px 80px -40px var(--glow);
+}
+.orbit-card img {
+  transition: transform 1.2s var(--ease-expo);
+}
+.orbit-card:hover img {
+  transform: scale(1.05);
+}
+.orbit-card-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s;
+  background: radial-gradient(400px circle at var(--mx, 50%) var(--my, 50%), color-mix(in oklab, var(--accent) 14%, transparent), transparent 60%);
+}
+.orbit-card:hover .orbit-card-glow {
+  opacity: 1;
+}
+.orbit-live {
+  position: absolute;
+  right: 1rem;
+  top: 1rem;
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #04120a;
+  background: #4ade80;
+  box-shadow: 0 0 18px rgba(74, 222, 128, 0.5);
+}
+
+/* ---- Experience / education ---- */
+.orbit-line {
+  background: var(--line);
+}
+.orbit-line-fill {
+  background: linear-gradient(180deg, var(--o-1), var(--o-2), var(--o-3));
+  box-shadow: 0 0 12px var(--glow);
+}
+.orbit-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--accent);
+  box-shadow: 0 0 14px var(--glow);
+}
+.orbit-tilt {
+  transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.6s var(--ease-expo), border-color 0.4s, opacity 0.8s var(--ease-expo) var(--d, 0ms);
+}
+.orbit-tilt:hover {
+  border-color: var(--line-2);
+}
+.orbit-rail::before {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: linear-gradient(180deg, var(--o-1), var(--o-2), transparent);
+}
+@media (min-width: 768px) {
+  .orbit-rail::before {
+    left: 0;
+    right: 0;
+    top: 5px;
+    bottom: auto;
+    width: auto;
+    height: 1px;
+    background: linear-gradient(90deg, var(--o-1), var(--o-2), var(--o-3), transparent);
+  }
+}
+.orbit-rail-dot {
+  position: absolute;
+  left: 0;
+  top: 4px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--accent) 20%, transparent), 0 0 16px var(--glow);
+}
+@media (min-width: 768px) {
+  .orbit-rail-dot {
+    top: 0;
+  }
+}
+.orbit-cert:hover {
+  color: var(--accent);
+}
+
+/* ---- Contact ---- */
+.orbit-orb {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: min(42rem, 90vw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: conic-gradient(from var(--spin, 0deg), var(--o-1), var(--o-2), var(--o-3), var(--o-1));
+  filter: blur(90px);
+  opacity: 0.22;
+  animation: orbit-spin 14s linear infinite;
+  pointer-events: none;
+}
+[data-theme='light'] .orbit-orb {
+  opacity: 0.16;
+}
+
+[data-style='orbit'] [data-reveal] {
+  transform: perspective(900px) translateY(36px) rotateX(10deg);
+  transform-origin: 50% 100%;
+}
+[data-style='orbit'] [data-reveal].is-in {
+  transform: none;
+}
+[data-style='orbit'] .orbit-tilt.is-in,
+[data-style='orbit'] .orbit-portrait-wrap.is-in {
+  transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+}
 
 
 /* ============================== LAYOUT PIECES ============================== */
@@ -528,39 +989,6 @@
   opacity: 1;
   transform: none;
 }
-[data-style='terminal'] [data-reveal] {
-  transform: translateX(-12px);
-  transition-timing-function: steps(6, end);
-  transition-duration: 0.45s;
-}
-[data-style='terminal'] [data-reveal].is-in {
-  transform: none;
-}
-
-/* ---- Terminal / split ---- */
-.term-caret {
-  margin-left: 0.1em;
-  color: var(--accent);
-  animation: term-blink 1s steps(1) infinite;
-}
-@keyframes term-blink {
-  50% { opacity: 0; }
-}
-.term-window {
-  box-shadow: 6px 6px 0 color-mix(in oklab, var(--accent) 28%, transparent);
-}
-[data-style='terminal'] h1:hover,
-[data-style='terminal'] h3:hover {
-  animation: term-glitch 0.4s steps(2) 2;
-}
-
-@keyframes term-glitch {
-  0% { text-shadow: 2px 0 #ff2bd6, -2px 0 #00f0ff; transform: translate(0); }
-  25% { text-shadow: -3px 0 #ff2bd6, 3px 0 #00f0ff; transform: translate(-2px, 1px); }
-  50% { text-shadow: 3px 1px #ff2bd6, -3px -1px #00f0ff; transform: translate(2px, -1px); }
-  75% { text-shadow: -1px 0 #ff2bd6, 1px 0 #00f0ff; transform: translate(1px, 0); }
-  100% { text-shadow: none; transform: translate(0); }
-}
 
 @media (prefers-reduced-motion: reduce) {
   .fx-cinema,
@@ -569,13 +997,19 @@
   .cine-rec,
   .film-strip-track,
   .cine-flare,
-  .fx-terminal,
-  .fx-terminal::after,
-  .term-caret {
+  .orbit-grad-anim,
+  .orbit-float,
+  .orbit-portrait-ring,
+  .orbit-diagram-spin,
+  .orbit-diagram-label,
+  .orbit-orb,
+  .orbit-mouse::after,
+  .orbit-roller-item {
     animation: none !important;
   }
   [data-reveal],
-  [data-style='cinema'] [data-reveal] {
+  [data-style='cinema'] [data-reveal],
+  [data-style='orbit'] [data-reveal] {
     opacity: 1;
     transform: none;
     filter: none;

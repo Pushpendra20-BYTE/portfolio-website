@@ -5,21 +5,21 @@ import { flushSync } from 'react-dom'
  * Site style, on top of the light/dark theme:
  * - studio:   the original look (grain, serif accents, WebGL hero)
  * - cinema:   the site as a film: letterbox, grain, title sequence, acts, posters, credits
- * - terminal: monospace, hard edges and offset shadows, scanlines, typed/glitch effects
+ * - orbit:    futuristic 3D: a live WebGL hero, glass, glow, a skill sphere and a pinned project reel
  */
-export type SiteStyle = 'studio' | 'cinema' | 'terminal'
+export type SiteStyle = 'studio' | 'cinema' | 'orbit'
 
 export const STYLES: { id: SiteStyle; label: string; hint: string }[] = [
   { id: 'studio', label: 'Studio', hint: 'Editorial, grain, WebGL' },
   { id: 'cinema', label: 'Cinema', hint: 'Film grain, letterbox, title cards' },
-  { id: 'terminal', label: 'Terminal', hint: 'Mono, sharp, retro CRT' },
+  { id: 'orbit', label: 'Orbit', hint: '3D, particles, glass' },
 ]
 
 const listeners = new Set<() => void>()
 
 const read = (): SiteStyle => {
   const s = document.documentElement.dataset.style
-  return s === 'cinema' || s === 'terminal' ? s : 'studio'
+  return s === 'cinema' || s === 'orbit' ? s : 'studio'
 }
 
 function apply(next: SiteStyle) {
@@ -34,7 +34,7 @@ function apply(next: SiteStyle) {
 
 type ViewTransitionDoc = Document & { startViewTransition?: (cb: () => void) => { ready: Promise<void> } }
 
-/** Each style arrives with its own transition: a wipe for studio, curtains opening for cinema, a CRT power-on for terminal. */
+/** Each style arrives with its own transition: a wipe for studio, curtains opening for cinema, a warp in from depth for orbit. */
 const ENTRANCES: Record<SiteStyle, { keyframes: Keyframe[]; duration: number; easing: string }> = {
   studio: {
     keyframes: [{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0)' }],
@@ -49,14 +49,13 @@ const ENTRANCES: Record<SiteStyle, { keyframes: Keyframe[]; duration: number; ea
     duration: 1300,
     easing: 'cubic-bezier(0.7, 0, 0.2, 1)',
   },
-  terminal: {
+  orbit: {
     keyframes: [
-      { clipPath: 'inset(50% 0 50% 0)', filter: 'brightness(3)' },
-      { clipPath: 'inset(49.6% 0 49.6% 0)', filter: 'brightness(3)', offset: 0.35 },
-      { clipPath: 'inset(0 0 0 0)', filter: 'brightness(1)' },
+      { opacity: 0, transform: 'scale(0.86)', filter: 'blur(18px) brightness(1.6)', clipPath: 'circle(8% at 50% 50%)' },
+      { opacity: 1, transform: 'scale(1)', filter: 'blur(0) brightness(1)', clipPath: 'circle(150% at 50% 50%)' },
     ],
-    duration: 700,
-    easing: 'steps(14, end)',
+    duration: 1200,
+    easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
   },
 }
 
