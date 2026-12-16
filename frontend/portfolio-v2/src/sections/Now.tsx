@@ -128,12 +128,12 @@ export default function Now() {
         </article>
 
         <article data-bento className={`${card} md:col-span-4`}>
-          <p className="label mb-8">Currently building</p>
+          <p className="label mb-8">Recently shipped · InvenLogic</p>
           <h3 className="text-[clamp(1.6rem,3vw,2.4rem)] font-medium leading-tight tracking-tight">
             StokSetu <span className="serif italic text-fg-2">cloud ERP</span>
           </h3>
           <p className="mt-3 max-w-lg text-fg-2">
-            The React 19 + TypeScript front end for inventory, sales, purchase, accounting and GST — on top of eleven microservices, nine of them Java Spring Boot.
+            The React 19 + TypeScript front end I built for inventory, sales, purchase, accounting and GST — on top of eleven microservices, nine of them Java Spring Boot.
           </p>
           <div className="mt-6 flex flex-wrap gap-2">
             {['React 19', 'TypeScript', 'Spring Boot', 'PostgreSQL', 'Docker'].map((s) => (

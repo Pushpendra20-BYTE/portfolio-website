@@ -52,10 +52,9 @@ export const experience: Job[] = [
   {
     role: 'Software Developer Intern',
     company: 'InvenLogic',
-    period: 'Oct 2026 — Present',
+    period: 'Oct 2026 — Dec 2026',
     place: 'Indore · Enterprise Cloud ERP',
-    current: true,
-    summary: 'Building the front end of an enterprise inventory-management cloud ERP.',
+    summary: 'Built the front end of an enterprise inventory-management cloud ERP.',
     points: [
       'Built the new React 19 + TypeScript front end: 390+ pages and components (130K+ LOC), wired to 11 microservices (9 Java 21 / Spring Boot 4) through typed REST API layers.',
       'Created a reusable UI kit and design system — dialogs, data tables, filters, product pickers, Excel import/export wizards — used across every module, with MUI theming, light/dark modes, phone layouts and ARIA accessibility.',

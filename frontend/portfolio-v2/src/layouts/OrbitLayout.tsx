@@ -392,7 +392,7 @@ export default function OrbitLayout({ ready = true }: { ready?: boolean }) {
                 <Eyebrow n="01">About me</Eyebrow>
                 <p className="orbit-statement text-[clamp(1.7rem,3.2vw,2.9rem)] font-medium leading-[1.18] tracking-[-0.03em]">{statement}</p>
                 <p className="mt-8 max-w-2xl text-[15px] leading-relaxed text-fg-2 md:text-base" data-reveal>
-                  I work on <span className="text-fg">{erp.title}</span> at InvenLogic — {erp.blurb.charAt(0).toLowerCase() + erp.blurb.slice(1)}
+                  At InvenLogic I worked on <span className="text-fg">{erp.title}</span> — {erp.blurb.charAt(0).toLowerCase() + erp.blurb.slice(1)}
                 </p>
                 <div className="mt-12 grid grid-cols-2 gap-x-6 gap-y-9 sm:grid-cols-3">
                   {stats.map((s, i) => (
@@ -408,12 +408,12 @@ export default function OrbitLayout({ ready = true }: { ready?: boolean }) {
               </div>
             </div>
 
-            {/* Currently building */}
+            {/* Featured build */}
             <div id="work" className="orbit-glass orbit-feature mt-24 scroll-mt-28 overflow-hidden rounded-[2rem] p-6 md:mt-32 md:p-12" data-reveal>
               <div className="grid items-center gap-10 lg:grid-cols-[1.1fr_1fr]">
                 <div>
                   <p className="orbit-chip w-fit">
-                    <span className="h-1.5 w-1.5 rounded-full bg-accent" /> Currently building
+                    <span className="h-1.5 w-1.5 rounded-full bg-accent" /> Built at InvenLogic
                   </p>
                   <h3 className="mt-5 text-[clamp(2.4rem,5vw,4.4rem)] font-semibold leading-none tracking-[-0.05em]">
                     <Grad>{erp.title}</Grad>

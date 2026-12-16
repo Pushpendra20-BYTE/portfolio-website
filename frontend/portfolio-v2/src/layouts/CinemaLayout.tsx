@@ -229,7 +229,7 @@ export default function CinemaLayout({ ready = true }: { ready?: boolean }) {
                 <small>Starring</small> {billing.join(' · ')} <small>with</small> {featuring.join(' · ')} <small>and introducing</small> Claude Code
               </p>
               <p>
-                <small>Written &amp; directed by</small> {profile.name} <small>·</small> {profile.role} <small>·</small> In production at InvenLogic, {profile.location}
+                <small>Written &amp; directed by</small> {profile.name} <small>·</small> {profile.role} <small>·</small> Filmed at InvenLogic, {profile.location}
               </p>
             </div>
 
@@ -279,7 +279,7 @@ export default function CinemaLayout({ ready = true }: { ready?: boolean }) {
           <Act
             id="work"
             n="Act II"
-            kicker="Currently in production"
+            kicker="Built at InvenLogic"
             title={<>The Blockbuster</>}
             sub={
               <>
