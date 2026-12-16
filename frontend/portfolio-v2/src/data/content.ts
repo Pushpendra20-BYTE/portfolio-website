@@ -188,7 +188,6 @@ export const projects: Project[] = [
     stack: ['Python', 'FastAPI', 'SQLAlchemy 2', 'Alembic', 'PostgreSQL', 'JWT', 'OpenCV', 'React 18', 'TypeScript', 'React Query', 'Tailwind', 'Capacitor', 'Docker', 'pytest'],
     image: at('/media/project-hrms.webp'),
     hue: 250,
-    href: 'https://github.com/Pushpendra20-BYTE/hrms',
     details: [
       'Check-in by face (live selfie with a liveness check) or by a QR code that changes every 5 seconds, accepted only on the office network.',
       'Owner, HR and employee roles: the Owner creates HR accounts, HR creates everyone else, and each person sees only their own part.',
