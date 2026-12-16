@@ -5,7 +5,7 @@ import SectionHead from '../components/SectionHead'
 import { projects, type Project } from '../data/content'
 import { finePointer, Flip, gsap, lockScroll, reducedMotion, useGSAP } from '../lib/motion'
 
-function Art({ p, i, big = false }: { p: Project; i: number; big?: boolean }) {
+export function Art({ p, i, big = false }: { p: Project; i: number; big?: boolean }) {
   const initials = p.title
     .split(' ')
     .map((w) => w[0])

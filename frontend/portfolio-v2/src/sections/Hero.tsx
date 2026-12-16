@@ -3,7 +3,6 @@ import Button from '../components/Button'
 import { ArrowDown, ArrowUpRight, Download } from '../components/Icons'
 import { profile } from '../data/content'
 import { finePointer, gsap, reducedMotion, scrollToTarget, SplitText, useGSAP } from '../lib/motion'
-import { useSiteStyle } from '../lib/style'
 
 const HeroCanvas = lazy(() => import('../three/HeroCanvas'))
 
@@ -21,8 +20,6 @@ export default function Hero({ ready }: { ready: boolean }) {
   const [visible, setVisible] = useState(true)
   const [gl] = useState(webglOK)
   const [roleIndex, setRoleIndex] = useState(0)
-  // The WebGL field belongs to the Studio style; the others draw their own backgrounds.
-  const studio = useSiteStyle() === 'studio'
 
   useEffect(() => {
     const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting))
@@ -87,7 +84,7 @@ export default function Hero({ ready }: { ready: boolean }) {
   return (
     <section ref={root} id="home" className="relative flex min-h-[100svh] flex-col overflow-hidden" aria-label="Introduction">
       <div data-canvas className="absolute inset-0">
-        {studio && gl && !reducedMotion() ? (
+        {gl && !reducedMotion() ? (
           <Suspense fallback={null}>
             <HeroCanvas active={visible} />
           </Suspense>
@@ -112,9 +109,6 @@ export default function Hero({ ready }: { ready: boolean }) {
           </div>
         </div>
 
-        <p data-up className="term-only mb-4 font-mono text-sm text-accent" aria-hidden>
-          <span className="text-fg-3">~/pushpendra</span> $ whoami
-        </p>
         <h1 data-name-wrap className="hero-name display select-none text-[clamp(3rem,min(13.5vw,26svh),14rem)]">
           <span className="line-mask">
             <span data-name>Pushpendra</span>
