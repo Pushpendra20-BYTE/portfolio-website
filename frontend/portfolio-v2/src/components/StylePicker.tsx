@@ -3,11 +3,11 @@ import { setStyle, STYLES, useSiteStyle, type SiteStyle } from '../lib/style'
 /** Small swatch for each style, so the choice reads at a glance. */
 const SWATCH: Record<SiteStyle, string> = {
   studio: 'bg-[conic-gradient(from_200deg,#d4ff5a,#0b0d02,#d4ff5a)]',
-  aurora: 'bg-[conic-gradient(from_120deg,#8b5cf6,#22d3ee,#f472b6,#8b5cf6)]',
+  cinema: 'bg-[linear-gradient(135deg,#3fc1c9,#0b0907_45%,#0b0907_55%,#f2b544)]',
   terminal: 'bg-[repeating-linear-gradient(0deg,#39ff14_0_2px,#031a03_2px_4px)]',
 }
 
-/** Three site styles (Studio / Aurora / Terminal). `size="lg"` is the mobile-menu version with names. */
+/** Three site styles (Studio / Cinema / Terminal). `size="lg"` is the mobile-menu version with names. */
 export default function StylePicker({ size = 'sm', className = '' }: { size?: 'sm' | 'lg'; className?: string }) {
   const current = useSiteStyle()
   return (

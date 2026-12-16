@@ -22,7 +22,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@100..900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@100..900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Bebas+Neue&display=swap"
       rel="stylesheet"
     />
 
@@ -45,7 +45,8 @@
         var t = localStorage.getItem('psr-theme');
         if (t) document.documentElement.dataset.theme = t;
         var s = localStorage.getItem('psr-style');
-        if (s === 'aurora' || s === 'terminal') document.documentElement.dataset.style = s;
+        if (s === 'aurora') s = 'cinema';
+        if (s === 'cinema' || s === 'terminal') document.documentElement.dataset.style = s;
       } catch (e) {}
     </script>
   </head>

@@ -1,98 +1,412 @@
 /*
  * Site styles on top of light/dark (html[data-style]).
- * Studio is the original look and needs nothing here. Aurora and Terminal change the palette, type, shapes,
+ * Studio is the original look and needs nothing here. Cinema and Terminal change the palette, type, shapes,
  * background effects, motion and parts of the layout.
  */
 
-/* ============================== AURORA ============================== */
-[data-style='aurora'],
-[data-style='aurora'][data-theme='dark'] {
-  --bg: #070913;
-  --bg-2: #0e1222;
-  --bg-3: #161b30;
-  --fg: #eef0ff;
-  --fg-2: #a9adc9;
-  --fg-3: #6e7295;
-  --line: rgba(170, 180, 255, 0.12);
-  --line-2: rgba(170, 180, 255, 0.22);
-  --accent: #a78bfa;
-  --accent-ink: #0b0620;
-  --glow: rgba(167, 139, 250, 0.28);
-  --aurora-1: #7c3aed;
-  --aurora-2: #06b6d4;
-  --aurora-3: #ec4899;
+/* ============================== CINEMA ============================== */
+[data-style='cinema'],
+[data-style='cinema'][data-theme='dark'] {
+  --bg: #070605;
+  --bg-2: #100e0b;
+  --bg-3: #191612;
+  --fg: #f4ede0;
+  --fg-2: #b8ad99;
+  --fg-3: #7a705f;
+  --line: rgba(244, 226, 190, 0.1);
+  --line-2: rgba(244, 226, 190, 0.22);
+  --accent: #f2b544;
+  --accent-ink: #140c01;
+  --glow: rgba(242, 181, 68, 0.28);
+  --teal: #3fc1c9;
+  --font-display: 'Bebas Neue', 'Inter Tight', Impact, sans-serif;
 }
-[data-style='aurora'][data-theme='light'] {
-  --bg: #f6f5ff;
-  --bg-2: #ecebfb;
-  --bg-3: #e0def5;
-  --fg: #15132b;
-  --fg-2: #4f4c6e;
-  --fg-3: #8784a8;
-  --line: rgba(40, 30, 120, 0.1);
-  --line-2: rgba(40, 30, 120, 0.2);
-  --accent: #6d28d9;
-  --accent-ink: #ffffff;
-  --glow: rgba(109, 40, 217, 0.16);
-  --aurora-1: #a78bfa;
-  --aurora-2: #67e8f9;
-  --aurora-3: #f9a8d4;
+/* Light: a matinee print — ivory stock, cinema-red accent */
+[data-style='cinema'][data-theme='light'] {
+  --bg: #f2ebdf;
+  --bg-2: #e8dfcf;
+  --bg-3: #dcd1bd;
+  --fg: #17120c;
+  --fg-2: #574c3d;
+  --fg-3: #8d806b;
+  --line: rgba(23, 18, 12, 0.12);
+  --line-2: rgba(23, 18, 12, 0.26);
+  --accent: #b4231b;
+  --accent-ink: #fff6ea;
+  --glow: rgba(180, 35, 27, 0.18);
+  --teal: #0f6f75;
 }
-
-/* Drifting colour behind everything */
-.fx-aurora {
+.font-display {
+  font-family: var(--font-display, 'Bebas Neue', Impact, sans-serif);
+  font-weight: 400;
+  text-transform: uppercase;
+}
+[data-style='cinema'] .grain {
   display: none;
 }
-[data-style='aurora'] .fx-aurora {
+[data-style='cinema'] ::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+[data-style='cinema'] .chip {
+  border-radius: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.66rem;
+}
+
+/* Projector: grain, vignette, a slow flicker and warm/teal light leaks */
+.fx-cinema {
+  display: none;
+}
+[data-style='cinema'] .fx-cinema {
   display: block;
   position: fixed;
   inset: 0;
-  z-index: -1;
-  overflow: hidden;
+  z-index: 60;
   pointer-events: none;
+  background: radial-gradient(120% 90% at 50% 45%, transparent 55%, rgba(0, 0, 0, 0.55) 100%);
+  animation: cine-flicker 5s steps(1) infinite;
 }
-.fx-aurora span {
+[data-style='cinema'][data-theme='light'] .fx-cinema {
+  background: radial-gradient(120% 90% at 50% 45%, transparent 60%, rgba(60, 35, 10, 0.18) 100%);
+}
+[data-style='cinema'] .fx-cinema::before {
+  content: '';
   position: absolute;
-  width: 55vmax;
-  height: 55vmax;
-  border-radius: 50%;
-  filter: blur(90px);
-  opacity: 0.32;
-  animation: aurora-drift 26s ease-in-out infinite alternate;
+  inset: -100%;
+  opacity: 0.11;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: cine-grain 0.9s steps(6) infinite;
 }
-[data-theme='light'] .fx-aurora span {
-  opacity: 0.45;
+[data-style='cinema'][data-theme='light'] .fx-cinema::before {
+  opacity: 0.09;
 }
-.fx-aurora span:nth-child(1) {
-  background: var(--aurora-1);
-  top: -20vmax;
-  left: -10vmax;
+[data-style='cinema'] .fx-cinema::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(40vmax 30vmax at 0% 10%, color-mix(in oklab, var(--accent) 16%, transparent), transparent 70%),
+    radial-gradient(45vmax 35vmax at 100% 95%, color-mix(in oklab, var(--teal) 14%, transparent), transparent 70%);
+  animation: cine-leak 18s ease-in-out infinite alternate;
+  mix-blend-mode: screen;
 }
-.fx-aurora span:nth-child(2) {
-  background: var(--aurora-2);
-  bottom: -25vmax;
-  right: -15vmax;
-  animation-duration: 32s;
-  animation-delay: -8s;
+[data-style='cinema'][data-theme='light'] .fx-cinema::after {
+  mix-blend-mode: multiply;
+  opacity: 0.6;
 }
-.fx-aurora span:nth-child(3) {
-  background: var(--aurora-3);
-  top: 30%;
-  left: 40%;
-  width: 35vmax;
-  height: 35vmax;
-  opacity: 0.2;
-  animation-duration: 22s;
-  animation-delay: -14s;
+@keyframes cine-grain {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-8%, 4%); }
+  40% { transform: translate(6%, -7%); }
+  60% { transform: translate(-4%, 9%); }
+  80% { transform: translate(9%, 2%); }
+  100% { transform: translate(-2%, -5%); }
 }
-@keyframes aurora-drift {
-  0% { transform: translate(0, 0) scale(1); }
-  50% { transform: translate(12vw, 8vh) scale(1.15); }
-  100% { transform: translate(-8vw, 14vh) scale(0.9); }
+@keyframes cine-flicker {
+  0%, 100% { opacity: 1; }
+  48% { opacity: 0.93; }
+  49% { opacity: 1; }
+  83% { opacity: 0.96; }
+}
+@keyframes cine-leak {
+  from { opacity: 0.7; transform: translate(0, 0); }
+  to { opacity: 1; transform: translate(3vw, -2vh); }
 }
 
-[data-style='aurora'] .grain {
-  display: none;
+/* Letterbox bars: black in both themes, like the screen around the picture */
+.cine-bar {
+  background: #050403;
+  --fg: #f4ede0;
+  --fg-2: #b8ad99;
+  --fg-3: #7a705f;
+  --bg: #050403;
+  --line: rgba(244, 226, 190, 0.12);
+  --line-2: rgba(244, 226, 190, 0.24);
+  --color-fg: #f4ede0;
+  --color-fg-2: #b8ad99;
+  --color-fg-3: #7a705f;
+  --color-bg: #050403;
+  --color-line: rgba(244, 226, 190, 0.12);
+  --color-line-2: rgba(244, 226, 190, 0.24);
+  color: #f4ede0;
+}
+[data-theme='light'] .cine-bar {
+  --color-accent: #f2b544;
+  --accent: #f2b544;
+}
+.cine-rec {
+  box-shadow: 0 0 10px #ff3b30;
+  animation: cine-rec 1.6s steps(1) infinite;
+}
+@keyframes cine-rec {
+  50% { opacity: 0.2; }
+}
+
+/* ---- Opening titles ---- */
+.cine-hero {
+  background: #000;
+  color: #f4ede0;
+  --fg: #f4ede0;
+  --fg-2: #c7bca8;
+  --color-fg: #f4ede0;
+  --color-fg-2: #c7bca8;
+  --color-line: rgba(244, 226, 190, 0.14);
+  --color-line-2: rgba(244, 226, 190, 0.3);
+  --color-bg: #000;
+  --bg: #000;
+}
+[data-theme='light'] .cine-hero {
+  --color-accent: #f2b544;
+  --accent: #f2b544;
+  --color-accent-ink: #140c01;
+  --accent-ink: #140c01;
+}
+.cine-hero-still img {
+  filter: contrast(1.12) saturate(0.85) sepia(0.18) brightness(0.92);
+}
+.cine-grade {
+  background:
+    linear-gradient(90deg, #000 0%, rgba(0, 0, 0, 0.6) 22%, transparent 55%),
+    linear-gradient(0deg, #000 0%, rgba(0, 0, 0, 0.35) 30%, transparent 55%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.6), transparent 25%),
+    linear-gradient(135deg, rgba(20, 110, 120, 0.35), rgba(240, 150, 50, 0.22));
+  mix-blend-mode: normal;
+}
+@media (max-width: 767px) {
+  .cine-grade {
+    background:
+      linear-gradient(0deg, #000 0%, rgba(0, 0, 0, 0.85) 45%, rgba(0, 0, 0, 0.2) 75%, rgba(0, 0, 0, 0.5)),
+      linear-gradient(135deg, rgba(20, 110, 120, 0.35), rgba(240, 150, 50, 0.22));
+  }
+}
+.cine-hero-still {
+  opacity: 0;
+}
+.cine-hero.is-playing .cine-hero-still {
+  animation: cine-fade-up 3.2s cubic-bezier(0.22, 1, 0.36, 1) 0.4s forwards;
+}
+@keyframes cine-fade-up {
+  from { opacity: 0; filter: brightness(0.2); }
+  to { opacity: 1; filter: brightness(1); }
+}
+
+/* Anamorphic flare: a thin blue-gold streak that crosses the frame */
+.cine-flare {
+  position: absolute;
+  top: 38%;
+  left: -20%;
+  width: 140%;
+  height: 2px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(80, 190, 255, 0.0) 20%, rgba(120, 210, 255, 0.85) 48%, #fff 50%, rgba(255, 200, 120, 0.8) 52%, transparent 80%);
+  box-shadow: 0 0 18px 2px rgba(100, 200, 255, 0.45), 0 0 60px 10px rgba(80, 170, 255, 0.15);
+  opacity: 0;
+  transform: translateX(-40%) scaleY(1);
+}
+.cine-hero.is-playing .cine-flare {
+  animation: cine-flare 9s ease-in-out 1.1s infinite;
+}
+@keyframes cine-flare {
+  0% { opacity: 0; transform: translateX(-45%); }
+  8% { opacity: 1; }
+  30% { opacity: 0.85; transform: translateX(35%); }
+  40%, 100% { opacity: 0; transform: translateX(45%); }
+}
+
+.cine-in,
+.cine-title {
+  opacity: 0;
+}
+.cine-hero.is-playing .cine-in {
+  animation: cine-in 1.4s cubic-bezier(0.22, 1, 0.36, 1) var(--t, 0s) forwards;
+}
+.cine-hero.is-playing .cine-title {
+  animation: cine-track 2.2s cubic-bezier(0.16, 1, 0.3, 1) var(--t, 0s) forwards;
+}
+@keyframes cine-in {
+  from { opacity: 0; transform: translateY(14px); filter: blur(6px); }
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
+/* Title tracks in from wide, soft and dark to tight and sharp */
+@keyframes cine-track {
+  0% { opacity: 0; letter-spacing: 0.5em; filter: blur(18px); }
+  40% { opacity: 1; }
+  100% { opacity: 1; letter-spacing: 0.005em; filter: blur(0); }
+}
+.cine-title {
+  text-shadow: 0 0 40px rgba(0, 0, 0, 0.5);
+  white-space: nowrap;
+}
+
+/* Poster billing block: tall, narrow capitals with small connecting words */
+.cine-billing p,
+.cine-mini-billing {
+  font-family: var(--font-display, 'Bebas Neue', sans-serif);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  line-height: 1.15;
+  color: var(--fg-2);
+}
+.cine-billing p {
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+}
+.cine-billing small,
+.cine-mini-billing small {
+  font-family: var(--font-sans);
+  font-size: 0.55em;
+  letter-spacing: 0.12em;
+  margin-inline: 0.25em;
+  opacity: 0.75;
+}
+.cine-mini-billing {
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* ---- Film strip divider ---- */
+.film-strip {
+  --hole: rgba(244, 237, 224, 0.85);
+  position: relative;
+  overflow: hidden;
+  background: #0b0907;
+  padding: 22px 0;
+  color: #f4ede0;
+  border-block: 1px solid #000;
+  transform: rotate(-1.2deg) scale(1.03);
+}
+.film-strip.is-reverse {
+  transform: rotate(1.2deg) scale(1.03);
+}
+.film-strip::before,
+.film-strip::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  height: 10px;
+  background: repeating-linear-gradient(90deg, transparent 0 10px, var(--hole) 10px 22px, transparent 22px 34px);
+  opacity: 0.18;
+  border-radius: 2px;
+}
+.film-strip::before {
+  top: 6px;
+}
+.film-strip::after {
+  bottom: 6px;
+}
+.film-strip-track {
+  display: flex;
+  width: max-content;
+  animation: film-roll 40s linear infinite;
+}
+.film-strip.is-reverse .film-strip-track {
+  animation-direction: reverse;
+}
+.film-frame {
+  display: grid;
+  place-items: center;
+  min-width: 15rem;
+  height: 5.5rem;
+  margin-right: 6px;
+  border-inline: 1px solid rgba(244, 226, 190, 0.08);
+  background: linear-gradient(180deg, rgba(242, 181, 68, 0.06), rgba(63, 193, 201, 0.05));
+  color: rgba(244, 237, 224, 0.78);
+}
+.film-frame:nth-child(3n) {
+  color: #f2b544;
+}
+@keyframes film-roll {
+  to { transform: translateX(-50%); }
+}
+
+/* ---- Acts, scope frame, posters ---- */
+[data-style='cinema'] [data-reveal] {
+  transform: translateY(18px);
+  filter: blur(10px);
+  transition:
+    opacity 1.1s var(--ease-expo) var(--d, 0ms),
+    transform 1.2s var(--ease-expo) var(--d, 0ms),
+    filter 1.2s var(--ease-expo) var(--d, 0ms);
+}
+[data-style='cinema'] [data-reveal].is-in {
+  transform: none;
+  filter: none;
+}
+.cine-act h2 {
+  background: linear-gradient(180deg, var(--fg) 55%, color-mix(in oklab, var(--fg) 45%, transparent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.cine-scope {
+  aspect-ratio: 2.39 / 1;
+  min-height: 18rem;
+  border: 1px solid var(--line);
+}
+.cine-stat {
+  transition: background-color 0.5s;
+}
+.cine-stat:hover {
+  background: var(--bg-2);
+}
+.cine-row {
+  transition: background-color 0.5s, padding 0.5s var(--ease-expo);
+}
+.cine-row:hover {
+  background: linear-gradient(90deg, color-mix(in oklab, var(--accent) 7%, transparent), transparent 70%);
+}
+.cine-poster {
+  border: 1px solid var(--line);
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.7);
+  transition: transform 0.8s var(--ease-expo), box-shadow 0.8s var(--ease-expo), opacity 1.1s var(--ease-expo), filter 1.2s var(--ease-expo);
+}
+.cine-poster:hover {
+  transform: translateY(-6px) scale(1.015);
+  box-shadow: 0 40px 80px -30px var(--glow);
+}
+.cine-poster img {
+  filter: saturate(0.8) contrast(1.1) sepia(0.12);
+  transition: transform 1.4s var(--ease-expo), filter 0.8s;
+}
+.cine-poster:hover img {
+  transform: scale(1.06);
+  filter: saturate(1) contrast(1.05);
+}
+.cine-poster-grade {
+  background:
+    linear-gradient(0deg, rgba(0, 0, 0, 0.92) 8%, rgba(0, 0, 0, 0.45) 45%, rgba(0, 0, 0, 0.25) 70%, rgba(0, 0, 0, 0.6)),
+    linear-gradient(140deg, rgba(20, 110, 120, 0.3), rgba(240, 150, 50, 0.2));
+}
+.cine-ribbon {
+  position: absolute;
+  top: 22px;
+  right: -46px;
+  width: 170px;
+  transform: rotate(45deg);
+  background: #f2b544;
+  color: #140c01;
+  text-align: center;
+  font: 600 10px/1 var(--font-mono);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 7px 0;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+}
+.cine-sheen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.16) 50%, transparent 65%);
+  transform: translateX(-120%);
+  transition: transform 1.1s var(--ease-expo);
+  pointer-events: none;
+}
+.cine-poster:hover .cine-sheen {
+  transform: translateX(120%);
+}
+.cine-award {
+  background: linear-gradient(180deg, color-mix(in oklab, var(--accent) 5%, transparent), transparent);
 }
 
 /* ============================== TERMINAL ============================== */
@@ -223,51 +537,6 @@
   transform: none;
 }
 
-/* ---- Aurora / bento ---- */
-.aurora-text {
-  background: linear-gradient(100deg, var(--aurora-1), var(--aurora-2), var(--aurora-3), var(--aurora-1));
-  background-size: 300% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: aurora-text 8s linear infinite;
-}
-[data-theme='light'] .aurora-text {
-  background-image: linear-gradient(100deg, #6d28d9, #0e7490, #be185d, #6d28d9);
-}
-@keyframes aurora-text {
-  to { background-position: 300% 0; }
-}
-.bento-tile {
-  background: color-mix(in oklab, var(--bg-2) 55%, transparent);
-  backdrop-filter: blur(18px) saturate(1.3);
-  -webkit-backdrop-filter: blur(18px) saturate(1.3);
-  transform: perspective(1200px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-  transition: transform 0.5s var(--ease-expo), border-color 0.4s, box-shadow 0.5s, opacity 0.8s var(--ease-expo) var(--d, 0ms);
-}
-.bento-tile.is-in {
-  transform: perspective(1200px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-}
-.bento-tile[data-reveal]:not(.is-in) {
-  transform: perspective(1200px) translateY(28px) scale(0.98);
-}
-.bento-tile:hover {
-  border-color: var(--line-2);
-  box-shadow: 0 30px 70px -30px var(--glow);
-}
-.aurora-border {
-  border: 1px solid transparent;
-  background:
-    linear-gradient(color-mix(in oklab, var(--bg-2) 80%, transparent), color-mix(in oklab, var(--bg-2) 80%, transparent)) padding-box,
-    linear-gradient(120deg, var(--aurora-1), var(--aurora-2), var(--aurora-3)) border-box;
-}
-.bento-marquee > div {
-  animation: bento-marquee 28s linear infinite;
-}
-@keyframes bento-marquee {
-  to { transform: translateX(-50%); }
-}
-
 /* ---- Terminal / split ---- */
 .term-caret {
   margin-left: 0.1em;
@@ -294,16 +563,27 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .fx-aurora span,
-  .aurora-text,
-  .bento-marquee > div,
+  .fx-cinema,
+  .fx-cinema::before,
+  .fx-cinema::after,
+  .cine-rec,
+  .film-strip-track,
+  .cine-flare,
   .fx-terminal,
   .fx-terminal::after,
   .term-caret {
     animation: none !important;
   }
-  [data-reveal] {
+  [data-reveal],
+  [data-style='cinema'] [data-reveal] {
     opacity: 1;
     transform: none;
+    filter: none;
+  }
+  .cine-hero .cine-in,
+  .cine-hero .cine-title,
+  .cine-hero .cine-hero-still {
+    animation: none !important;
+    opacity: 1;
   }
 }

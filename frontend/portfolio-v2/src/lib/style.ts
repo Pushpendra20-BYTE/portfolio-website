@@ -4,14 +4,14 @@ import { flushSync } from 'react-dom'
 /**
  * Site style, on top of the light/dark theme:
  * - studio:   the original look (grain, serif accents, WebGL hero)
- * - aurora:   glass cards over drifting colour, centred layout, soft floating motion
+ * - cinema:   the site as a film: letterbox, grain, title sequence, acts, posters, credits
  * - terminal: monospace, hard edges and offset shadows, scanlines, typed/glitch effects
  */
-export type SiteStyle = 'studio' | 'aurora' | 'terminal'
+export type SiteStyle = 'studio' | 'cinema' | 'terminal'
 
 export const STYLES: { id: SiteStyle; label: string; hint: string }[] = [
   { id: 'studio', label: 'Studio', hint: 'Editorial, grain, WebGL' },
-  { id: 'aurora', label: 'Aurora', hint: 'Glass, gradients, centred' },
+  { id: 'cinema', label: 'Cinema', hint: 'Film grain, letterbox, title cards' },
   { id: 'terminal', label: 'Terminal', hint: 'Mono, sharp, retro CRT' },
 ]
 
@@ -19,7 +19,7 @@ const listeners = new Set<() => void>()
 
 const read = (): SiteStyle => {
   const s = document.documentElement.dataset.style
-  return s === 'aurora' || s === 'terminal' ? s : 'studio'
+  return s === 'cinema' || s === 'terminal' ? s : 'studio'
 }
 
 function apply(next: SiteStyle) {
@@ -34,20 +34,20 @@ function apply(next: SiteStyle) {
 
 type ViewTransitionDoc = Document & { startViewTransition?: (cb: () => void) => { ready: Promise<void> } }
 
-/** Each style arrives with its own transition: a wipe for studio, a soft bloom for aurora, a CRT power-on for terminal. */
+/** Each style arrives with its own transition: a wipe for studio, curtains opening for cinema, a CRT power-on for terminal. */
 const ENTRANCES: Record<SiteStyle, { keyframes: Keyframe[]; duration: number; easing: string }> = {
   studio: {
     keyframes: [{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0)' }],
     duration: 900,
     easing: 'cubic-bezier(0.76, 0, 0.24, 1)',
   },
-  aurora: {
+  cinema: {
     keyframes: [
-      { opacity: 0, filter: 'blur(24px) saturate(1.6)', transform: 'scale(1.04)' },
-      { opacity: 1, filter: 'blur(0) saturate(1)', transform: 'scale(1)' },
+      { clipPath: 'inset(0 50% 0 50%)', filter: 'brightness(0.15)' },
+      { clipPath: 'inset(0 0 0 0)', filter: 'brightness(1)' },
     ],
-    duration: 1000,
-    easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
+    duration: 1300,
+    easing: 'cubic-bezier(0.7, 0, 0.2, 1)',
   },
   terminal: {
     keyframes: [

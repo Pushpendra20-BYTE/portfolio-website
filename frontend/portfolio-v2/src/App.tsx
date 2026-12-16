@@ -20,7 +20,7 @@ import Skills from './sections/Skills'
 import Work from './sections/Work'
 
 // Each style has its own layout; the two alternatives load only when chosen.
-const BentoLayout = lazy(() => import('./layouts/BentoLayout'))
+const CinemaLayout = lazy(() => import('./layouts/CinemaLayout'))
 const SplitLayout = lazy(() => import('./layouts/SplitLayout'))
 
 export default function App() {
@@ -97,18 +97,14 @@ export default function App() {
           <Footer />
         </>
       ) : (
-        <Suspense fallback={<div className="min-h-screen" />}>{style === 'aurora' ? <BentoLayout /> : <SplitLayout />}</Suspense>
+        <Suspense fallback={<div className="min-h-screen" />}>{style === 'cinema' ? <CinemaLayout ready={ready} /> : <SplitLayout />}</Suspense>
       )}
       <CommandPalette />
       <Toast />
       <Cursor />
       <div className="grain" aria-hidden />
-      {/* Backgrounds for the Aurora and Terminal styles (CSS shows the one in use) */}
-      <div className="fx-aurora" aria-hidden>
-        <span />
-        <span />
-        <span />
-      </div>
+      {/* Overlays for the Cinema and Terminal styles (CSS shows the one in use) */}
+      <div className="fx-cinema" aria-hidden />
       <div className="fx-terminal" aria-hidden />
     </>
   )
