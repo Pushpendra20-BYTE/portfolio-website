@@ -188,6 +188,8 @@ export const projects: Project[] = [
     stack: ['Python', 'FastAPI', 'SQLAlchemy 2', 'Alembic', 'PostgreSQL', 'JWT', 'OpenCV', 'React 18', 'TypeScript', 'React Query', 'Tailwind', 'Capacitor', 'Docker', 'pytest'],
     image: at('/media/project-hrms.webp'),
     hue: 250,
+    live: 'https://hrms-demo-rv8l.onrender.com',
+    liveLabel: 'Live demo',
     details: [
       'Check-in by face (live selfie with a liveness check) or by a QR code that changes every 5 seconds, accepted only on the office network.',
       'Owner, HR and employee roles: the Owner creates HR accounts, HR creates everyone else, and each person sees only their own part.',
@@ -201,7 +203,7 @@ export const projects: Project[] = [
       'React 18 + TypeScript + Vite front end with React Query, Tailwind CSS v4 and Framer Motion; one codebase for desktop and phone layouts.',
       'Face recognition with OpenCV (YuNet detection and SFace matching) on the server; JWT login with token versioning so a password change signs out other devices.',
       'In the office it runs as one HTTPS server on a PC with its own certificate authority; a Capacitor Android shell trusts that CA, and a Cloudflare tunnel opens it to other networks.',
-      'A single Docker image (PostgreSQL + API + built app) runs a public demo that starts with fresh demo data and one-click demo logins; pytest covers the business rules and APIs.',
+      'A single Docker image (PostgreSQL + API + built app) runs the public demo on Render, starting with fresh demo data and one-click demo logins (the free server sleeps when idle, so the first load can take a minute); pytest covers the business rules and APIs.',
     ],
   },
   {
