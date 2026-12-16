@@ -283,7 +283,7 @@ export default function SplitLayout() {
             <p className="text-2xl font-bold leading-tight text-fg md:text-3xl">
               Let’s build <span className="text-accent">something good.</span>
             </p>
-            <p className="mt-3 text-sm text-fg-2">Open to full-time Software Engineer and Full Stack roles. Have a role, a project or a question?</p>
+            <p className="mt-3 text-sm text-fg-2">Open to full-time Java / Spring Boot and Full Stack roles. Have a role, a project or a question?</p>
             <div className="mt-6 flex flex-wrap gap-3">
               <a href={`mailto:${profile.email}`} className="inline-flex items-center gap-2 bg-accent px-5 py-3 text-sm font-bold text-accent-ink hover:opacity-90">
                 $ mail --to pushpendra <ArrowUpRight width={14} height={14} />

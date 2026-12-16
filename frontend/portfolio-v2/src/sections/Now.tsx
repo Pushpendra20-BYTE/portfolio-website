@@ -133,7 +133,7 @@ export default function Now() {
             StokSetu <span className="serif italic text-fg-2">cloud ERP</span>
           </h3>
           <p className="mt-3 max-w-lg text-fg-2">
-            The React 19 + TypeScript front end for inventory, sales, purchase, accounting and GST — on top of eleven Spring Boot services.
+            The React 19 + TypeScript front end for inventory, sales, purchase, accounting and GST — on top of eleven microservices, nine of them Java Spring Boot.
           </p>
           <div className="mt-6 flex flex-wrap gap-2">
             {['React 19', 'TypeScript', 'Spring Boot', 'PostgreSQL', 'Docker'].map((s) => (
@@ -204,7 +204,7 @@ export default function Now() {
         <article data-bento className={`${card} md:col-span-2`}>
           <p className="label mb-8">Open to</p>
           <p className="text-2xl font-medium leading-snug tracking-tight">
-            Full-time <span className="serif italic text-accent">Software Engineer</span> and Full Stack roles.
+            Full-time <span className="serif italic text-accent">Java / Spring Boot</span> and Full Stack roles.
           </p>
           <p className="mt-4 text-sm text-fg-2">Based in Indore, India.</p>
         </article>

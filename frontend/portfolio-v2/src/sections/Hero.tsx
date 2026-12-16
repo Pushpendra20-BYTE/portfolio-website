@@ -105,7 +105,7 @@ export default function Hero({ ready }: { ready: boolean }) {
             Open to full-time roles
           </div>
           <div data-up className="label hidden sm:block">
-            Software Developer · building StokSetu
+            Java · Spring Boot microservices · building StokSetu
           </div>
         </div>
 

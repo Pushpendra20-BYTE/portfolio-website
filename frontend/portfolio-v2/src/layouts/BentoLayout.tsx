@@ -358,7 +358,7 @@ export default function BentoLayout() {
             <h2 className="mx-auto max-w-4xl text-[clamp(2.4rem,6vw,5.5rem)] font-semibold leading-[0.95] tracking-[-0.05em]">
               Let’s build <Grad>something good.</Grad>
             </h2>
-            <p className="mx-auto mt-6 max-w-xl text-fg-2">I’m looking for full-time Software Engineer and Full Stack roles. Have a role, a project or a question?</p>
+            <p className="mx-auto mt-6 max-w-xl text-fg-2">I’m looking for full-time Java / Spring Boot and Full Stack roles. Have a role, a project or a question?</p>
             <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
               <Button href={`mailto:${profile.email}`} icon={<ArrowUpRight width={16} height={16} />}>
                 Say hello

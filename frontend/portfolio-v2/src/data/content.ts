@@ -7,15 +7,15 @@ export const profile = {
   name: 'Pushpendra Singh Rathore',
   first: 'Pushpendra',
   last: 'Rathore',
-  role: 'Full Stack Engineer',
+  role: 'Java Full Stack Engineer',
   location: 'Indore, India',
   timezone: 'Asia/Kolkata',
   email: 'pushpendrasinghr810@gmail.com',
   resume: at('/docs/Pushpendra_Singh_Rathore_Resume.pdf'),
   photo: at('/media/profile.webp'),
-  roles: ['Full Stack Engineer', 'React + TypeScript', 'Java + Spring Boot', 'Microservices', 'Design Systems'],
+  roles: ['Java + Spring Boot', 'Microservices', 'REST APIs', 'Full Stack Engineer', 'React + TypeScript'],
   intro:
-    'I build enterprise web apps end to end — typed React front ends on top of Spring Boot microservices — with a strong focus on clean code, automated testing and stable releases.',
+    'Java and Spring Boot developer: I build enterprise apps on microservices — REST APIs, PostgreSQL, Docker — with typed React front ends on top, a strong focus on clean code, automated testing and stable releases — and Claude Code as my everyday AI pair programmer.',
 }
 
 export const socials = [
@@ -26,12 +26,12 @@ export const socials = [
 ] as const
 
 export const stats = [
+  { value: 11, suffix: '', label: 'microservices integrated, 9 on Spring Boot' },
+  { value: 7, suffix: '', label: 'backend releases merged in under a month' },
   { value: 390, suffix: '+', label: 'React + TypeScript pages and components shipped' },
   { value: 130, suffix: 'K+', label: 'lines of front-end code' },
-  { value: 11, suffix: '', label: 'Spring Boot microservices integrated' },
-  { value: 7, suffix: '', label: 'backend releases merged in under a month' },
   { value: 465, suffix: '', label: 'contextual help tooltips written' },
-  { value: 15, suffix: '', label: 'containers in the local Docker stack' },
+  { value: 16, suffix: '', label: 'containers in the local Docker stack' },
 ]
 
 export const statement =
@@ -57,14 +57,14 @@ export const experience: Job[] = [
     current: true,
     summary: 'Building the front end of an enterprise inventory-management cloud ERP.',
     points: [
-      'Built the new React 19 + TypeScript front end: 390+ pages and components (130K+ LOC), wired to 11 Spring Boot microservices through typed REST API layers.',
+      'Built the new React 19 + TypeScript front end: 390+ pages and components (130K+ LOC), wired to 11 microservices (9 Java 21 / Spring Boot 4) through typed REST API layers.',
       'Created a reusable UI kit and design system — dialogs, data tables, filters, product pickers, Excel import/export wizards — used across every module, with MUI theming, light/dark modes, phone layouts and ARIA accessibility.',
       'Made data entry keyboard-first with Alt-key module shortcuts, Ctrl+K smart search and page hotkeys, plus 465 contextual help tooltips for business terms.',
       'Integrated 7 backend releases in under a month, including a 246-conflict merge of a major release, Flyway migration renumbering and Maven + Vite build checks — no feature lost.',
-      'Set up Docker Compose and Jenkins CI/CD for the new UI and ran the full 15-container stack locally.',
+      'Set up Docker Compose and Jenkins CI/CD for the new UI and ran the full 16-container stack locally.',
       'Ran parity tests of sales and master-data flows against the legacy app; every change passed type checks, linting, Vitest, Playwright E2E and a production build.',
     ],
-    stack: ['React 19', 'TypeScript', 'Vite', 'Material UI', 'Spring Boot', 'PostgreSQL', 'Flyway', 'Docker', 'Jenkins', 'Vitest', 'Playwright'],
+    stack: ['Java 21', 'Spring Boot 4', 'Microservices', 'PostgreSQL', 'Flyway', 'Maven', 'React 19', 'TypeScript', 'Vite', 'Material UI', 'Docker', 'Jenkins', 'Vitest', 'Playwright', 'Claude Code'],
   },
   {
     role: 'Full Stack Web Developer Intern',
@@ -103,9 +103,9 @@ export const erp = {
   title: 'StokSetu',
   subtitle: 'Enterprise Inventory Management — Cloud ERP',
   blurb:
-    'A cloud ERP for growing businesses: multi-warehouse inventory, sales, purchase, accounting, GST compliance and TallyPrime sync — 11 Spring Boot services behind one fast, typed React app.',
+    'A cloud ERP for growing businesses: multi-warehouse inventory, sales, purchase, accounting, GST compliance and TallyPrime sync — 11 microservices (9 on Spring Boot) behind one fast, typed React app.',
   modules: ['Inventory', 'Sales', 'Purchase', 'Accounting', 'GSTR-1', 'GSTR-3B', 'Tally Connector', 'Admin'],
-  services: ['auth', 'master-data', 'inventory', 'sales', 'purchase', 'accounting', 'tally-sync', 'communication', 'admin-portal', 'assistant', 'audit-sync'],
+  services: ['auth', 'master-data', 'inventory', 'sales', 'purchase', 'accounting', 'communication', 'admin-portal', 'assistant', 'print', 'audit-sync'],
   features: [
     { title: 'Home dashboard', text: 'Key business figures and alerts the moment you sign in.' },
     { title: 'Bulk Excel import', text: 'Upload, review, fix errors in place, then commit — no bad rows reach the ledger.' },
@@ -114,7 +114,7 @@ export const erp = {
     { title: 'Keyboard-first', text: 'Alt-key module jumps, Ctrl+K search and page hotkeys everywhere.' },
     { title: 'Admin portal', text: 'Redesigned tenant, user and role administration.' },
   ],
-  stack: ['React 19', 'TypeScript', 'Vite', 'MUI', 'Spring Boot', 'Spring Security', 'PostgreSQL', 'Flyway', 'Docker', 'Jenkins'],
+  stack: ['Java 21', 'Spring Boot 4', 'Spring Security', 'PostgreSQL', 'Flyway', 'Docker', 'Jenkins', 'React 19', 'TypeScript', 'Vite', 'MUI'],
 }
 
 export type Project = {
@@ -140,20 +140,44 @@ export const projects: Project[] = [
     title: 'StokSetu',
     kind: 'Enterprise cloud ERP',
     year: '2026',
-    text: 'Inventory, sales, purchase, accounting and GST for Indian businesses: eleven Spring Boot services behind one fast, typed React app.',
-    stack: ['React 19', 'TypeScript', 'Material UI', 'Spring Boot', 'PostgreSQL', 'Flyway', 'Docker', 'Jenkins', 'Playwright'],
+    text: 'Inventory, sales, purchase, accounting and GST for Indian businesses: eleven microservices — nine in Java 21 and Spring Boot 4, each with its own PostgreSQL database — behind one fast, typed React app.',
+    stack: ['Java 21', 'Spring Boot 4', 'Microservices', 'Spring Security', 'Spring Data JPA', 'PostgreSQL', 'Flyway', 'Testcontainers', 'Claude API', 'Docker', 'Jenkins', 'React 19', 'TypeScript', 'Material UI', 'Playwright'],
     hue: 210,
     details: [
-      'Built the React 19 + TypeScript front end: 390+ pages and components, wired to 11 Spring Boot services through typed API layers.',
+      'Built the React 19 + TypeScript front end: 390+ pages and components, wired to 11 microservices through typed API layers.',
       'Made a shared UI kit (dialogs, data tables, filters, product pickers, Excel import wizards) with light and dark themes, phone layouts and ARIA accessibility.',
       'Keyboard-first data entry: Alt-key module jumps, Ctrl+K search, page hotkeys and 465 help tooltips.',
       'Merged 7 backend releases in under a month, including a 246-conflict merge, with no feature lost.',
     ],
     how: [
-      'Microservices: 11 Spring Boot services (auth, master data, inventory, sales, purchase, accounting, Tally sync, communication, admin, assistant, audit) plus a Node worker.',
+      'Microservices: 9 Java 21 / Spring Boot 4 services built with Maven (auth, master data, inventory, sales, purchase, accounting, communication, admin portal, assistant) plus 2 Node.js services (PDF printing and an audit-sync worker).',
+      'Spring Security as an OAuth2 resource server checks JWTs in every service; Spring Data JPA for data access, OpenAPI docs, and Testcontainers integration tests against real PostgreSQL.',
+      'The in-app assistant service calls Claude through the Anthropic Java SDK, with Spring AI for other model providers.',
       'Each service owns its own PostgreSQL database and talks to the others only through their APIs; Flyway versions every schema change.',
-      'Three React front ends (main app, admin portal, partner portal) served by nginx behind a single URL.',
-      'The whole stack runs in Docker Compose (17 containers); Jenkins builds it, and every change passes type checks, linting, Vitest and Playwright end-to-end tests.',
+      'Three React 19 + TypeScript + Material UI front ends (main app, admin portal, partner portal) served by nginx.',
+      'The whole stack runs in Docker Compose (16 containers); Jenkins builds it, and every change passes type checks, linting, Vitest and Playwright end-to-end tests.',
+    ],
+  },
+  {
+    title: 'Portfolio Platform',
+    kind: 'Full stack · Spring Boot',
+    year: '2026',
+    text: 'This site: a Java Spring Boot REST backend (Spring Data JPA, MySQL, email alerts) under a React + TypeScript front end with GSAP and WebGL.',
+    stack: ['Java 21', 'Spring Boot 4', 'Spring Data JPA', 'MySQL', 'Spring Mail', 'Docker', 'React 19', 'TypeScript', 'Vite', 'Tailwind', 'GSAP', 'Lenis', 'WebGL'],
+    hue: 80,
+    href: 'https://github.com/Pushpendra20-BYTE/portfolio-website',
+    details: [
+      'Scroll-driven animation throughout, a case-study view that grows out of each project card, and a circular light/dark theme reveal.',
+      'Command palette (Ctrl+K), keyboard shortcuts, a live clock and my latest GitHub repositories.',
+      'Contact messages are saved to a cloud MySQL database and trigger an email alert.',
+      'Works from 320 px phones to 2560 px ultrawide screens, and respects reduced-motion settings.',
+    ],
+    how: [
+      'Front end: Vite, React 19, TypeScript and Tailwind CSS v4.',
+      'Animation: GSAP with ScrollTrigger, SplitText, Flip and ScrambleText, and Lenis for smooth scrolling.',
+      'The hero background is a hand-written WebGL fragment shader (about 4 KB) instead of a 3D library; it lowers its resolution on phones and pauses when the tab is hidden.',
+      'The theme switch uses the View Transitions API; fonts are variable, so the name can change weight on hover.',
+      'Back end: Java 21 + Spring Boot 4 REST API with Spring Data JPA, MySQL, Gmail SMTP alerts, secrets from environment variables and a Dockerfile.',
     ],
   },
   {
@@ -161,7 +185,7 @@ export const projects: Project[] = [
     kind: 'HR & payroll system',
     year: '2026',
     text: 'Attendance with face recognition and a rotating QR, leave, automatic salary and payslips, PF/ESI/PT/TDS compliance and exits — in Hindi and English, on the web and as an Android app.',
-    stack: ['React 18', 'TypeScript', 'Tailwind', 'FastAPI', 'Python', 'PostgreSQL', 'SQLAlchemy', 'OpenCV', 'Capacitor', 'Docker'],
+    stack: ['Python', 'FastAPI', 'SQLAlchemy 2', 'Alembic', 'PostgreSQL', 'JWT', 'OpenCV', 'React 18', 'TypeScript', 'React Query', 'Tailwind', 'Capacitor', 'Docker', 'pytest'],
     image: at('/media/project-hrms.webp'),
     hue: 250,
     href: 'https://github.com/Pushpendra20-BYTE/hrms',
@@ -232,25 +256,24 @@ export const projects: Project[] = [
     ],
   },
   {
-    title: 'Portfolio Platform',
-    kind: 'Full stack',
+    title: 'VikasPath NGO',
+    kind: 'Web application',
     year: '2026',
-    text: 'This site: a React + TypeScript front end with GSAP and WebGL, on a Spring Boot REST backend that stores contact messages and emails me.',
-    stack: ['React', 'TypeScript', 'GSAP', 'WebGL', 'Tailwind', 'Java', 'Spring Boot', 'MySQL', 'Docker'],
-    hue: 80,
-    href: 'https://github.com/Pushpendra20-BYTE/portfolio-website',
+    text: 'Dynamic NGO website with MySQL-backed CRUD modules for content and programmes.',
+    stack: ['PHP', 'MySQL', 'JavaScript', 'HTML', 'CSS'],
+    hue: 330,
+    image: at('/media/project-vikaspath.webp'),
+    live: 'https://vikaspathngo.in/index.php#home',
+    liveLabel: 'Visit live site',
     details: [
-      'Scroll-driven animation throughout, a case-study view that grows out of each project card, and a circular light/dark theme reveal.',
-      'Command palette (Ctrl+K), keyboard shortcuts, a live clock and my latest GitHub repositories.',
-      'Contact messages are saved to a cloud MySQL database and trigger an email alert.',
-      'Works from 320 px phones to 2560 px ultrawide screens, and respects reduced-motion settings.',
+      'Built during my internship at ParaApara Technology Solutions.',
+      'Dynamic pages driven by MySQL, with create, read, update and delete modules.',
+      'Responsive layouts and server-side data validation.',
     ],
     how: [
-      'Front end: Vite, React 19, TypeScript and Tailwind CSS v4.',
-      'Animation: GSAP with ScrollTrigger, SplitText, Flip and ScrambleText, and Lenis for smooth scrolling.',
-      'The hero background is a hand-written WebGL fragment shader (about 4 KB) instead of a 3D library; it lowers its resolution on phones and pauses when the tab is hidden.',
-      'The theme switch uses the View Transitions API; fonts are variable, so the name can change weight on hover.',
-      'Back end: Spring Boot REST API with Spring Data JPA, MySQL, Gmail SMTP alerts, secrets from environment variables and a Dockerfile.',
+      'Server-rendered PHP pages on a MySQL database.',
+      'SQL queries for each CRUD module, with validation on the server before anything is saved.',
+      'Responsive layouts in HTML, CSS and JavaScript; team workflow on Git and GitHub with code review.',
     ],
   },
   {
@@ -272,41 +295,21 @@ export const projects: Project[] = [
       'Firebase as the backend.',
     ],
   },
-  {
-    title: 'VikasPath NGO',
-    kind: 'Web application',
-    year: '2026',
-    text: 'Dynamic NGO website with MySQL-backed CRUD modules for content and programmes.',
-    stack: ['PHP', 'MySQL', 'JavaScript', 'HTML', 'CSS'],
-    hue: 330,
-    image: at('/media/project-vikaspath.webp'),
-    live: 'https://vikaspathngo.in/index.php#home',
-    liveLabel: 'Visit live site',
-    details: [
-      'Built during my internship at ParaApara Technology Solutions.',
-      'Dynamic pages driven by MySQL, with create, read, update and delete modules.',
-      'Responsive layouts and server-side data validation.',
-    ],
-    how: [
-      'Server-rendered PHP pages on a MySQL database.',
-      'SQL queries for each CRUD module, with validation on the server before anything is saved.',
-      'Responsive layouts in HTML, CSS and JavaScript; team workflow on Git and GitHub with code review.',
-    ],
-  },
 ]
 
 export const skills = [
+  { group: 'Backend', items: ['Java 21', 'Spring Boot', 'Microservices', 'REST APIs', 'Spring Data JPA', 'Spring Security', 'Maven', 'FastAPI', 'JSP / Servlets'] },
   { group: 'Languages', items: ['Java', 'TypeScript', 'JavaScript', 'SQL', 'C', 'PHP', 'Python'] },
-  { group: 'Frontend', items: ['React 19', 'React Router', 'Vite', 'Material UI', 'Tailwind', 'GSAP', 'WebGL', 'HTML5', 'CSS3', 'ARIA'] },
-  { group: 'Backend', items: ['Spring Boot', 'Spring Data JPA', 'Spring Security', 'Microservices', 'REST APIs', 'JSP / Servlets', 'Maven'] },
-  { group: 'Data', items: ['PostgreSQL', 'MySQL', 'Flyway', 'SQL queries'] },
+  { group: 'Data', items: ['PostgreSQL', 'MySQL', 'Flyway', 'SQLAlchemy', 'Alembic'] },
   { group: 'DevOps', items: ['Docker', 'Docker Compose', 'Jenkins', 'CI/CD', 'Git', 'GitHub'] },
-  { group: 'Quality', items: ['Vitest', 'Playwright', 'Regression testing', 'Linting', 'Code review'] },
+  { group: 'Frontend', items: ['React 19', 'TypeScript', 'React Router', 'React Query', 'Vite', 'Material UI', 'Tailwind', 'GSAP', 'WebGL', 'HTML5', 'CSS3'] },
+  { group: 'Quality', items: ['JUnit', 'Testcontainers', 'Vitest', 'Playwright', 'pytest', 'Linting', 'Code review'] },
+  { group: 'AI tools', items: ['Claude Code', 'Claude API', 'Transformers.js', 'Hugging Face'] },
   { group: 'Foundations', items: ['DSA', 'OOP', 'DBMS', 'Operating Systems', 'Networks', 'Agile'] },
 ]
 
 export const marquee = [
-  'React 19', 'TypeScript', 'Java', 'Spring Boot', 'Microservices', 'PostgreSQL', 'Docker', 'Jenkins', 'GSAP', 'Vite', 'Material UI', 'Playwright', 'Flyway', 'REST',
+  'Java 21', 'Spring Boot', 'Microservices', 'REST', 'Spring Security', 'PostgreSQL', 'Flyway', 'Docker', 'Jenkins', 'React 19', 'TypeScript', 'Material UI', 'Playwright', 'Claude Code',
 ]
 
 export const education = [

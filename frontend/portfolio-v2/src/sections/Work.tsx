@@ -16,7 +16,7 @@ function Diagram() {
   })
 
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" role="img" aria-label="Architecture: a React single-page app calls eleven Spring Boot microservices, each with its own PostgreSQL database">
+    <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" role="img" aria-label="Architecture: a React single-page app calls eleven microservices (nine Java Spring Boot), each with its own PostgreSQL database">
       <defs>
         <linearGradient id="wire" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="var(--accent)" stopOpacity="0.9" />
@@ -79,7 +79,7 @@ function Diagram() {
       ))}
 
       <text x={W / 2} y={H - 22} textAnchor="middle" fill="var(--fg-3)" fontSize="11" fontFamily="JetBrains Mono" letterSpacing="2">
-        11 SPRING BOOT SERVICES · ONE POSTGRESQL DATABASE EACH · FLYWAY MIGRATIONS · DOCKER + JENKINS
+        11 MICROSERVICES · 9 SPRING BOOT · ONE POSTGRESQL DB EACH · FLYWAY MIGRATIONS · DOCKER + JENKINS
       </text>
     </svg>
   )
@@ -171,7 +171,7 @@ export default function Work() {
             ))}
           </div>
           <p className="mt-5 text-center font-mono text-[10px] leading-relaxed tracking-widest text-fg-3">
-            11 SPRING BOOT SERVICES · ONE POSTGRESQL DB EACH
+            11 MICROSERVICES · 9 ON SPRING BOOT
           </p>
         </div>
       </div>

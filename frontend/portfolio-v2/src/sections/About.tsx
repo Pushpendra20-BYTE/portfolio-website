@@ -93,8 +93,8 @@ export default function About() {
 
           <div className="grid gap-10 text-[15px] leading-relaxed text-fg-2 sm:grid-cols-2">
             <p>
-              I build <span className="text-fg">StokSetu</span>, an enterprise cloud ERP for inventory, sales, purchase, accounting and GST, as a
-              React 19 + TypeScript app on eleven Spring Boot microservices. On the side I ship things people can try: an{' '}
+              I work on <span className="text-fg">StokSetu</span>, an enterprise cloud ERP for inventory, sales, purchase, accounting and GST, built on
+              eleven microservices — <span className="text-fg">nine in Java 21 and Spring Boot 4</span> — with a React 19 + TypeScript front end. On the side I ship things people can try: an{' '}
               <span className="text-fg">HRMS</span> with face attendance and payroll, an <span className="text-fg">AI image identifier</span> that
               runs in the browser, a <span className="text-fg">Snake</span> game, and this site.
             </p>

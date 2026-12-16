@@ -113,7 +113,7 @@ export default function Contact() {
       <div data-cgrid className="mt-20 grid gap-16 lg:grid-cols-12">
         <div className="space-y-10 lg:col-span-5">
           <p data-c className="max-w-md text-lg leading-relaxed text-fg-2">
-            I’m looking for full-time Software Engineer and Full Stack roles. Have a role, a project or a question? My inbox is open.
+            I’m looking for full-time Java / Spring Boot and Full Stack roles. Have a role, a project or a question? My inbox is open.
           </p>
 
           <div data-c>
