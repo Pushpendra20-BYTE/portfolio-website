@@ -72,6 +72,7 @@ function Card({ p, i, onOpen, hidden }: { p: Project; i: number; onOpen: (i: num
     gsap.to(ref.current.querySelector('[data-shot]'), { x: 0, y: 0, duration: d, ease: 'elastic.out(1, 0.5)' })
   }
 
+  const url = p.live ?? p.href
   return (
     <article
       ref={ref}
@@ -81,15 +82,14 @@ function Card({ p, i, onOpen, hidden }: { p: Project; i: number; onOpen: (i: num
       onPointerLeave={() => reset()}
       style={{ perspective: 1200 }}
     >
-      <button
-        type="button"
-        data-cursor="Open"
-        className="block w-full text-left"
+      {/* The artwork opens the project itself (live first, else source); private work opens its case study */}
+      <Wrap
+        url={url}
+        label={url ? `Open ${p.title}${p.live ? ` — ${p.liveLabel ?? 'live'}` : ' on GitHub'}` : `Open case study: ${p.title}`}
         onClick={() => {
           reset(true)
-          onOpen(i)
+          if (!url) onOpen(i)
         }}
-        aria-label={`Open case study: ${p.title}`}
       >
         <div data-tilt className="relative will-change-transform" style={{ transformStyle: 'preserve-3d' }}>
           <div
@@ -106,7 +106,7 @@ function Card({ p, i, onOpen, hidden }: { p: Project; i: number; onOpen: (i: num
             <ArrowUpRight />
           </span>
         </div>
-      </button>
+      </Wrap>
       <div className="mt-6 flex items-start justify-between gap-6">
         <div>
           <h3 className="text-2xl font-medium tracking-tight lg:text-3xl">{p.title}</h3>
@@ -118,10 +118,46 @@ function Card({ p, i, onOpen, hidden }: { p: Project; i: number; onOpen: (i: num
               </span>
             ))}
           </div>
+          <div className="mt-5 flex flex-wrap items-center gap-5 text-sm font-medium">
+            {p.live && (
+              <a href={p.live} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-accent hover:underline">
+                {p.liveLabel ?? 'Live'} <ArrowUpRight width={14} height={14} />
+              </a>
+            )}
+            {p.href && (
+              <a href={p.href} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-fg-2 hover:text-fg">
+                <GitHub width={14} height={14} /> Source
+              </a>
+            )}
+            <button
+              type="button"
+              className="text-fg-2 underline-offset-4 hover:text-fg hover:underline"
+              onClick={() => {
+                reset(true)
+                onOpen(i)
+              }}
+            >
+              Case study →
+            </button>
+            {!p.live && !p.href && <span className="text-fg-3">Code is private</span>}
+          </div>
         </div>
         <span className="font-mono text-sm text-fg-3">{p.year}</span>
       </div>
     </article>
+  )
+}
+
+/** A link when the project has a URL, otherwise a button that opens the case study. */
+function Wrap({ url, label, onClick, children }: { url?: string; label: string; onClick: () => void; children: React.ReactNode }) {
+  return url ? (
+    <a href={url} target="_blank" rel="noreferrer" data-cursor="Open" className="block w-full" aria-label={label} onClick={onClick}>
+      {children}
+    </a>
+  ) : (
+    <button type="button" data-cursor="Case study" className="block w-full text-left" aria-label={label} onClick={onClick}>
+      {children}
+    </button>
   )
 }
 

@@ -397,6 +397,16 @@ export default function CinemaLayout({ ready = true }: { ready?: boolean }) {
                   </div>
                   {p.live && <span className="cine-ribbon">Now playing</span>}
                   <span className="cine-sheen" aria-hidden />
+                  {/* The whole poster opens the project: live version first, else its source */}
+                  {(p.live ?? p.href) && (
+                    <a
+                      href={p.live ?? p.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="absolute inset-0 z-10"
+                      aria-label={`Open ${p.title}${p.live ? ` — ${p.liveLabel ?? 'live'}` : ' source on GitHub'}`}
+                    />
+                  )}
                 </div>
                 <p className="mt-5 text-sm leading-relaxed text-fg-2">{p.text}</p>
                 <div className="mt-4 flex flex-wrap gap-5 text-sm font-medium">
@@ -410,6 +420,7 @@ export default function CinemaLayout({ ready = true }: { ready?: boolean }) {
                       <GitHub width={14} height={14} /> Source
                     </a>
                   )}
+                  {!p.live && !p.href && <span className="text-fg-3">Company project · code is private</span>}
                 </div>
               </article>
             ))}

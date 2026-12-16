@@ -530,7 +530,7 @@ export default function OrbitLayout({ ready = true }: { ready?: boolean }) {
                         </span>
                       ))}
                     </div>
-                    <div className="mt-auto flex flex-wrap gap-5 pt-6 text-sm font-medium">
+                    <div className="relative z-[2] mt-auto flex flex-wrap gap-5 pt-6 text-sm font-medium">
                       {p.live && (
                         <a href={p.live} target="_blank" rel="noreferrer" className="orbit-link text-accent">
                           {p.liveLabel ?? 'Live'} <ArrowUpRight width={14} height={14} />
@@ -541,9 +541,20 @@ export default function OrbitLayout({ ready = true }: { ready?: boolean }) {
                           <GitHub width={14} height={14} /> Source
                         </a>
                       )}
+                      {!p.live && !p.href && <span className="text-fg-3">Company project · code is private</span>}
                     </div>
                   </div>
                   <span className="orbit-card-glow" aria-hidden />
+                  {/* The whole card opens the project: live version first, else its source */}
+                  {(p.live ?? p.href) && (
+                    <a
+                      href={p.live ?? p.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="absolute inset-0 z-[1] rounded-[inherit]"
+                      aria-label={`Open ${p.title}${p.live ? ` — ${p.liveLabel ?? 'live'}` : ' source on GitHub'}`}
+                    />
+                  )}
                 </article>
               ))}
             </div>
