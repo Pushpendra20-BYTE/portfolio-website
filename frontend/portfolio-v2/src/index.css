@@ -1,0 +1,241 @@
+@import 'tailwindcss';
+
+/* ---------- Theme tokens ---------- */
+:root,
+[data-theme='dark'] {
+  --bg: #08080a;
+  --bg-2: #101013;
+  --bg-3: #17171b;
+  --fg: #ece9e2;
+  --fg-2: #a3a09a;
+  --fg-3: #6b6964;
+  --line: rgba(236, 233, 226, 0.09);
+  --line-2: rgba(236, 233, 226, 0.16);
+  --accent: #d4ff5a;
+  --accent-ink: #0b0d02;
+  --glow: rgba(212, 255, 90, 0.18);
+  color-scheme: dark;
+}
+
+[data-theme='light'] {
+  --bg: #f2efe8;
+  --bg-2: #e9e5dc;
+  --bg-3: #dfdad0;
+  --fg: #121210;
+  --fg-2: #55534d;
+  --fg-3: #8a877f;
+  --line: rgba(18, 18, 16, 0.1);
+  --line-2: rgba(18, 18, 16, 0.2);
+  --accent: #3f6b00;
+  --accent-ink: #f2efe8;
+  --glow: rgba(63, 107, 0, 0.14);
+  color-scheme: light;
+}
+
+:root {
+  --cmax: 1440px;
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+}
+@media (min-width: 1920px) {
+  :root {
+    --cmax: 1760px;
+    font-size: 17px;
+  }
+}
+@media (min-width: 2400px) {
+  :root {
+    --cmax: 2080px;
+    font-size: 19px;
+  }
+}
+
+@theme {
+  --color-bg: var(--bg);
+  --color-bg-2: var(--bg-2);
+  --color-bg-3: var(--bg-3);
+  --color-fg: var(--fg);
+  --color-fg-2: var(--fg-2);
+  --color-fg-3: var(--fg-3);
+  --color-line: var(--line);
+  --color-line-2: var(--line-2);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --font-sans: 'Inter Tight', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Instrument Serif', ui-serif, Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ---------- Base ---------- */
+html {
+  background: var(--bg);
+  color: var(--fg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  transition: background-color 0.6s var(--ease-expo), color 0.6s var(--ease-expo);
+}
+
+body {
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* Theme switch: let the circular clip-path animation do all the work */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+}
+
+/* Hide the native cursor only when the custom one is running */
+html.has-cursor,
+html.has-cursor * {
+  cursor: none !important;
+}
+
+/* ---------- Components (in a layer so Tailwind utilities can override them) ---------- */
+@layer components {
+.container-x {
+  width: 100%;
+  max-width: var(--cmax);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+/* Horizontal padding that lines a full-bleed row up with .container-x content */
+.bleed-x {
+  padding-inline: max(var(--gutter), calc((100vw - var(--cmax)) / 2 + var(--gutter)));
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fg-3);
+}
+
+.display {
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 0.9;
+}
+
+.serif {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+/* Lines that slide up out of a mask */
+.line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+  margin-bottom: -0.06em;
+}
+.line-mask > * {
+  display: block;
+}
+
+}
+
+/* Film grain on top of everything */
+.grain {
+  pointer-events: none;
+  position: fixed;
+  inset: -50%;
+  z-index: 90;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 8s steps(10) infinite;
+}
+[data-theme='light'] .grain {
+  opacity: 0.09;
+}
+@keyframes grain {
+  0%, 100% { transform: translate(0, 0); }
+  10% { transform: translate(-5%, -10%); }
+  30% { transform: translate(3%, -15%); }
+  50% { transform: translate(12%, 9%); }
+  70% { transform: translate(9%, 4%); }
+  90% { transform: translate(-1%, 7%); }
+}
+
+/* Card with a light that follows the pointer */
+.spot {
+  position: relative;
+  isolation: isolate;
+}
+.spot::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), var(--glow), transparent 45%);
+  opacity: 0;
+  transition: opacity 0.4s;
+  z-index: -1;
+}
+.spot:hover::before {
+  opacity: 1;
+}
+
+@layer components {
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  padding: 0.3rem 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--fg-2);
+  white-space: nowrap;
+}
+
+.outline-text {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--fg-3);
+}
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .grain {
+    display: none;
+  }
+}
