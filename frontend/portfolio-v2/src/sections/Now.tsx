@@ -110,7 +110,7 @@ export default function Now() {
   )
 
   return (
-    <section ref={root} id="now" className="container-x py-28 md:py-40">
+    <section ref={root} id="now" className="container-x py-20 md:py-28">
       <SectionHead
         index="06"
         label="Now"

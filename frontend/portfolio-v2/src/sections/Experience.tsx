@@ -29,7 +29,7 @@ export default function Experience() {
   )
 
   return (
-    <section ref={root} id="experience" className="container-x py-28 md:py-40">
+    <section ref={root} id="experience" className="container-x py-20 md:py-28">
       <SectionHead
         index="03"
         label="Experience"

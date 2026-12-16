@@ -3,6 +3,7 @@ import Button from '../components/Button'
 import { ArrowDown, ArrowUpRight, Download } from '../components/Icons'
 import { profile } from '../data/content'
 import { finePointer, gsap, reducedMotion, scrollToTarget, SplitText, useGSAP } from '../lib/motion'
+import { useSiteStyle } from '../lib/style'
 
 const HeroCanvas = lazy(() => import('../three/HeroCanvas'))
 
@@ -20,6 +21,8 @@ export default function Hero({ ready }: { ready: boolean }) {
   const [visible, setVisible] = useState(true)
   const [gl] = useState(webglOK)
   const [roleIndex, setRoleIndex] = useState(0)
+  // The WebGL field belongs to the Studio style; the others draw their own backgrounds.
+  const studio = useSiteStyle() === 'studio'
 
   useEffect(() => {
     const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting))
@@ -84,7 +87,7 @@ export default function Hero({ ready }: { ready: boolean }) {
   return (
     <section ref={root} id="home" className="relative flex min-h-[100svh] flex-col overflow-hidden" aria-label="Introduction">
       <div data-canvas className="absolute inset-0">
-        {gl && !reducedMotion() ? (
+        {studio && gl && !reducedMotion() ? (
           <Suspense fallback={null}>
             <HeroCanvas active={visible} />
           </Suspense>
@@ -95,8 +98,8 @@ export default function Hero({ ready }: { ready: boolean }) {
         <div className="absolute inset-0 bg-gradient-to-t from-bg via-bg/55 to-transparent md:bg-gradient-to-r md:from-bg/70 md:via-bg/20 md:to-transparent" />
       </div>
 
-      <div className="container-x relative z-10 flex flex-1 flex-col justify-end pb-10 pt-32">
-        <div className="mb-10 flex flex-wrap items-center justify-between gap-4">
+      <div className="hero-inner container-x relative z-10 flex flex-1 flex-col justify-end pb-10 pt-32">
+        <div className="hero-top mb-10 flex flex-wrap items-center justify-between gap-4">
           <div data-up className="chip !border-accent/40 !text-fg">
             <span className="relative flex h-2 w-2">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75" />
@@ -109,7 +112,10 @@ export default function Hero({ ready }: { ready: boolean }) {
           </div>
         </div>
 
-        <h1 data-name-wrap className="display select-none text-[clamp(3rem,min(13.5vw,26svh),14rem)]">
+        <p data-up className="term-only mb-4 font-mono text-sm text-accent" aria-hidden>
+          <span className="text-fg-3">~/pushpendra</span> $ whoami
+        </p>
+        <h1 data-name-wrap className="hero-name display select-none text-[clamp(3rem,min(13.5vw,26svh),14rem)]">
           <span className="line-mask">
             <span data-name>Pushpendra</span>
           </span>
@@ -122,7 +128,7 @@ export default function Hero({ ready }: { ready: boolean }) {
 
         <div data-line className="my-8 h-px w-full bg-line-2" />
 
-        <div className="grid items-end gap-8 md:grid-cols-12">
+        <div className="hero-meta grid items-end gap-8 md:grid-cols-12">
           <div className="md:col-span-4">
             <p data-up className="label mb-2">
               Currently

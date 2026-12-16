@@ -84,6 +84,13 @@ export default function App() {
       <Toast />
       <Cursor />
       <div className="grain" aria-hidden />
+      {/* Backgrounds for the Aurora and Terminal styles (CSS shows the one in use) */}
+      <div className="fx-aurora" aria-hidden>
+        <span />
+        <span />
+        <span />
+      </div>
+      <div className="fx-terminal" aria-hidden />
     </>
   )
 }

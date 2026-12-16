@@ -28,7 +28,7 @@ export default function Skills() {
   )
 
   return (
-    <section ref={root} id="skills" className="container-x py-28 md:py-40">
+    <section ref={root} id="skills" className="container-x py-20 md:py-28">
       <SectionHead
         index="05"
         label="Stack"

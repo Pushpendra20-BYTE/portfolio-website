@@ -4,6 +4,7 @@ import { gsap, lockScroll, ScrollTrigger, scrollToTarget, useGSAP } from '../lib
 import { useTheme } from '../lib/theme'
 import { openPalette } from '../lib/actions'
 import { Moon, Search, Sun } from './Icons'
+import StylePicker from './StylePicker'
 
 function useClock() {
   const fmt = () =>
@@ -100,6 +101,7 @@ export default function Nav({ ready }: { ready: boolean }) {
           </nav>
 
           <div className="flex items-center gap-2">
+            <StylePicker className="hidden md:flex" />
             <button
               onClick={openPalette}
               className="hidden items-center gap-2 rounded-full border border-line bg-bg/50 py-2 pl-3 pr-2 text-[12px] text-fg-2 backdrop-blur-xl transition-colors hover:text-fg md:flex"
@@ -141,6 +143,7 @@ export default function Nav({ ready }: { ready: boolean }) {
             </li>
           ))}
         </ul>
+        <StylePicker size="lg" className="self-start" />
         <div className="flex flex-wrap gap-x-6 gap-y-2">
           {socials.map((s) => (
             <span key={s.label} className="line-mask">

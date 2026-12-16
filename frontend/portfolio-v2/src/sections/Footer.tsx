@@ -56,7 +56,8 @@ export default function Footer() {
           <ul className="space-y-1.5 font-mono text-[13px] text-fg-2">
             <li>Ctrl K — command menu</li>
             <li>Alt 1–6 — jump to section</li>
-            <li>Alt T — switch theme</li>
+            <li>Alt T — light / dark</li>
+            <li>Alt S — next style</li>
           </ul>
         </div>
       </div>

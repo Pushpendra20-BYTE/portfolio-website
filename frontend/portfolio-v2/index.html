@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="dark" data-style="studio">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -44,6 +44,8 @@
       try {
         var t = localStorage.getItem('psr-theme');
         if (t) document.documentElement.dataset.theme = t;
+        var s = localStorage.getItem('psr-style');
+        if (s === 'aurora' || s === 'terminal') document.documentElement.dataset.style = s;
       } catch (e) {}
     </script>
   </head>

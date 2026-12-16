@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { nav, profile, socials } from '../data/content'
 import { gsap, lockScroll, scrollToTarget } from '../lib/motion'
 import { copyEmail } from '../lib/actions'
+import { setStyle, STYLES, cycleStyle } from '../lib/style'
 import { toggleTheme } from '../lib/theme'
 import { ArrowUpRight, Copy, Download, Search, SocialIcon, Sun } from './Icons'
 
@@ -44,6 +45,13 @@ export default function CommandPalette() {
         run: () => window.open(profile.resume, '_blank'),
       },
       { id: 'theme', group: 'Actions', label: 'Toggle light / dark theme', icon: <Sun />, hint: 'Alt T', run: toggleTheme },
+      ...STYLES.map((s) => ({
+        id: `style-${s.id}`,
+        group: 'Style',
+        label: `${s.label} style — ${s.hint}`,
+        icon: <Sun />,
+        run: () => setStyle(s.id),
+      })),
       ...socials.map((s) => ({
         id: s.label,
         group: 'Profiles',
@@ -72,6 +80,11 @@ export default function CommandPalette() {
         if (e.code === 'KeyT') {
           e.preventDefault()
           toggleTheme()
+          return
+        }
+        if (e.code === 'KeyS') {
+          e.preventDefault()
+          cycleStyle()
           return
         }
         const n = Number(e.code.replace('Digit', ''))

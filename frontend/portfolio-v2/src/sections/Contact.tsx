@@ -95,7 +95,7 @@ export default function Contact() {
   }
 
   return (
-    <section ref={root} id="contact" className="container-x pb-20 pt-28 md:pt-40">
+    <section ref={root} id="contact" className="container-x pb-16 pt-20 md:pt-28">
       <p className="label mb-8">
         <span className="text-accent">08</span> — Contact
       </p>

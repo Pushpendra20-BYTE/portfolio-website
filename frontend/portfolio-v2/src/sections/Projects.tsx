@@ -388,7 +388,7 @@ export default function Projects() {
   )
 
   return (
-    <section ref={root} id="projects" className="py-28 lg:py-40">
+    <section ref={root} id="projects" className="py-20 lg:py-28">
       <div className="container-x">
         <SectionHead
           index="04"

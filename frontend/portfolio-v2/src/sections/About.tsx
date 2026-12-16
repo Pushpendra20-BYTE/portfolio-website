@@ -58,7 +58,7 @@ export default function About() {
   )
 
   return (
-    <section ref={root} id="about" className="container-x py-28 md:py-40">
+    <section ref={root} id="about" className="container-x py-20 md:py-28">
       <SectionHead
         index="01"
         label="About"
@@ -95,7 +95,8 @@ export default function About() {
             <p>
               I build <span className="text-fg">StokSetu</span>, an enterprise cloud ERP for inventory, sales, purchase, accounting and GST, as a
               React 19 + TypeScript app on eleven Spring Boot microservices. On the side I ship things people can try: an{' '}
-              <span className="text-fg">AI image identifier</span> that runs in the browser, a <span className="text-fg">Snake</span> game, and this site.
+              <span className="text-fg">HRMS</span> with face attendance and payroll, an <span className="text-fg">AI image identifier</span> that
+              runs in the browser, a <span className="text-fg">Snake</span> game, and this site.
             </p>
             <p>
               I care about the boring things that make products trustworthy: typed APIs, accessible components, keyboard flows, and a

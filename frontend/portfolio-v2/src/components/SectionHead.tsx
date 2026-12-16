@@ -37,7 +37,7 @@ export default function SectionHead({ index, label, title, aside }: { index: str
   )
 
   return (
-    <div ref={root} className="mb-16 md:mb-24">
+    <div ref={root} className="section-head mb-12 md:mb-16">
       <div data-meta className="label mb-6 flex items-center justify-between">
         <span>
           <span className="text-accent">{index}</span> — <span data-scramble>{label}</span>
