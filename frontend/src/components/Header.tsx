@@ -1,0 +1,71 @@
+import { useEffect, useState } from 'react'
+import { profile } from '../data/content'
+import { openPalette } from '../lib/actions'
+import { Link } from '../lib/router'
+import { useTheme } from '../lib/theme'
+import { Close, Menu, Moon, Search, Sun } from './Icons'
+
+const links = [
+  { to: 'freelance/', label: 'Freelance' },
+  { to: 'portfolio/', label: 'Portfolio' },
+  { to: 'portfolio/#projects', label: 'Projects' },
+]
+
+export default function Header({ route }: { route: string }) {
+  const { theme, toggle } = useTheme()
+  const [open, setOpen] = useState(false)
+
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false)
+    const wide = window.matchMedia('(min-width: 800px)')
+    const onWide = () => setOpen(false)
+    window.addEventListener('keydown', onKey)
+    wide.addEventListener('change', onWide)
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      wide.removeEventListener('change', onWide)
+    }
+  }, [open])
+
+  const current = (to: string) => (to.replace(/\/$/, '') === route ? 'page' : undefined)
+  const contact = route === 'freelance' ? '#plan' : '#contact'
+
+  return (
+    <header className="header">
+      <div className="wrap header-row">
+        <Link to="" className="brand" onClick={() => setOpen(false)}>
+          <span className="brand-book" aria-hidden />
+          <span className="brand-long">{profile.name}</span>
+          <span className="brand-short">{profile.first}</span>
+        </Link>
+
+        <nav id="nav" className="nav" data-open={open} aria-label="Main">
+          {links.map((l) => (
+            <Link key={l.label} to={l.to} aria-current={current(l.to)} onClick={() => setOpen(false)}>
+              {l.label}
+            </Link>
+          ))}
+          <a href={profile.resume} target="_blank" rel="noreferrer" onClick={() => setOpen(false)}>
+            Resume
+          </a>
+        </nav>
+
+        <div className="header-tools">
+          <button className="icon-btn hide-s" onClick={openPalette} aria-label="Search the site (Ctrl+K)" title="Search (Ctrl+K)">
+            <Search />
+          </button>
+          <button className="icon-btn" onClick={toggle} aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}>
+            {theme === 'dark' ? <Sun /> : <Moon />}
+          </button>
+          <Link to={contact} className="btn btn-red btn-s" onClick={() => setOpen(false)}>
+            Let’s talk
+          </Link>
+          <button className="icon-btn menu-btn" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="nav" aria-label={open ? 'Close menu' : 'Open menu'}>
+            {open ? <Close /> : <Menu />}
+          </button>
+        </div>
+      </div>
+    </header>
+  )
+}

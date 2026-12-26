@@ -1,6 +1,6 @@
 # Portfolio Website
 
-Personal portfolio of Pushpendra Singh Rathore.
+Freelance services and portfolio of Pushpendra Singh Rathore.
 
 **Live:** https://pushpendra20-byte.github.io/portfolio-website/
 
@@ -16,11 +16,11 @@ Personal portfolio of Pushpendra Singh Rathore.
 
 | To change | Go to |
 |---|---|
-| Text, projects, skills, experience | `frontend/src/data/content.ts` |
+| Text, projects, services, skills, experience | `frontend/src/data/content.ts` |
 | Resume and certificate PDFs | `frontend/public/docs/` |
 | Images | `frontend/public/media/` |
-| Page sections | `frontend/src/sections/` |
-| Site styles (Cinema, Orbit) | `frontend/src/layouts/` |
+| Pages | `frontend/src/pages/` |
+| Colours and layout | `frontend/src/index.css` |
 
 ## Run locally
 
@@ -50,6 +50,6 @@ cd frontend
 MSYS_NO_PATHCONV=1 BASE_PATH=/portfolio-website/ npm run build
 ```
 
-Then copy the contents of `frontend/dist/` to the `gh-pages` branch, keep `.nojekyll` and `404.html` there, and push.
+Then copy the contents of `frontend/dist/` to the `gh-pages` branch, and push. The build already includes `.nojekyll` and `404.html`.
 
-The live site is built without `VITE_API_URL`, so its contact form opens the visitor's email app instead of calling the backend.
+The live site is built without `VITE_API_URL`, so its forms open the visitor's email app instead of calling the backend.

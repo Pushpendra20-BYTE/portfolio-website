@@ -1,111 +1,50 @@
-import { lazy, Suspense, useEffect, useState } from 'react'
+import { useEffect } from 'react'
 import CommandPalette from './components/CommandPalette'
-import Cursor from './components/Cursor'
-import Nav from './components/Nav'
-import Preloader from './components/Preloader'
-import ScrollProgress from './components/ScrollProgress'
+import Footer from './components/Footer'
+import Header from './components/Header'
 import Toast from './components/Toast'
-import { getLenis, scramble, ScrollTrigger, startSmoothScroll } from './lib/motion'
-import { useSiteStyle } from './lib/style'
-import About from './sections/About'
-import Contact from './sections/Contact'
-import Credentials from './sections/Credentials'
-import Experience from './sections/Experience'
-import Footer from './sections/Footer'
-import Hero from './sections/Hero'
-import Marquee from './sections/Marquee'
-import Now from './sections/Now'
-import Projects from './sections/Projects'
-import Skills from './sections/Skills'
-import Work from './sections/Work'
+import { projects } from './data/content'
+import routes from './data/routes.json'
+import { useRoute } from './lib/router'
+import Freelance from './pages/Freelance'
+import Home from './pages/Home'
+import NotFound from './pages/NotFound'
+import Portfolio from './pages/Portfolio'
+import ProjectPage from './pages/ProjectPage'
 
-// Each style has its own layout; the two alternatives load only when chosen.
-const CinemaLayout = lazy(() => import('./layouts/CinemaLayout'))
-const OrbitLayout = lazy(() => import('./layouts/OrbitLayout'))
+function Page({ route }: { route: string }) {
+  if (route === '') return <Home />
+  if (route === 'freelance') return <Freelance />
+  if (route === 'portfolio') return <Portfolio />
+  const project = projects.find((p) => route === `work/${p.slug}`)
+  return project ? <ProjectPage key={project.slug} project={project} /> : <NotFound />
+}
 
 export default function App() {
-  const [ready, setReady] = useState(false)
-  const style = useSiteStyle()
-
-  // A new layout starts at the top, with scroll positions measured again.
-  useEffect(() => {
-    getLenis()?.scrollTo(0, { immediate: true })
-    window.scrollTo(0, 0)
-    requestAnimationFrame(() => ScrollTrigger.refresh())
-  }, [style])
+  const route = useRoute()
 
   useEffect(() => {
-    startSmoothScroll()
-    if (history.scrollRestoration) history.scrollRestoration = 'manual'
-    window.scrollTo(0, 0)
+    document.title = routes.find((r) => r.path.replace(/\/$/, '') === route)?.title ?? 'Page not found | Pushpendra Singh Rathore'
+  }, [route])
 
-    // Feed pointer position to every `.spot` card for its glow
-    const onMove = (e: PointerEvent) => {
-      const card = (e.target as HTMLElement).closest<HTMLElement>('.spot')
-      if (!card) return
-      const r = card.getBoundingClientRect()
-      card.style.setProperty('--mx', `${e.clientX - r.left}px`)
-      card.style.setProperty('--my', `${e.clientY - r.top}px`)
-    }
-    window.addEventListener('pointermove', onMove)
-
-    // Links marked data-hover-scramble decode their text on hover
-    const onOver = (e: PointerEvent) => {
-      const el = (e.target as HTMLElement).closest<HTMLElement>('[data-hover-scramble]')
-      if (!el || el.contains(e.relatedTarget as Node)) return
-      el.dataset.text ??= el.textContent ?? ''
-      scramble(el, el.dataset.text, 0.6)
-    }
-    window.addEventListener('pointerover', onOver)
-
-    // Fonts change line lengths; re-measure scroll positions once they load
-    document.fonts?.ready.then(() => ScrollTrigger.refresh())
-
-    console.log(
-      '%cp.%c  Hi there, fellow developer.\nPress Ctrl+K anywhere on this page. Source: github.com/Pushpendra20-BYTE',
-      'font: italic 32px Georgia; color: #d4ff5a',
-      'font: 13px monospace',
-    )
-    return () => {
-      window.removeEventListener('pointermove', onMove)
-      window.removeEventListener('pointerover', onOver)
-    }
+  // Arriving on a deep link such as /portfolio/#projects: the section exists only once React has rendered
+  useEffect(() => {
+    const id = window.location.hash.slice(1)
+    if (id) document.getElementById(id)?.scrollIntoView()
   }, [])
 
   return (
     <>
-      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-accent focus:px-4 focus:py-2 focus:text-accent-ink">
+      <a href="#main" className="skip">
         Skip to content
       </a>
-      <Preloader onDone={() => setReady(true)} />
-      <ScrollProgress />
-      {style === 'studio' ? (
-        <>
-          <Nav ready={ready} />
-          <main id="main">
-            <Hero ready={ready} />
-            <Marquee />
-            <About />
-            <Work />
-            <Experience />
-            <Projects />
-            <Skills />
-            <Now />
-            <Credentials />
-            <Contact />
-          </main>
-          <Footer />
-        </>
-      ) : (
-        <Suspense fallback={<div className="min-h-screen" />}>{style === 'cinema' ? <CinemaLayout ready={ready} /> : <OrbitLayout ready={ready} />}</Suspense>
-      )}
+      <Header route={route} />
+      <main id="main" tabIndex={-1}>
+        <Page route={route} />
+      </main>
+      <Footer />
       <CommandPalette />
       <Toast />
-      <Cursor />
-      <div className="grain" aria-hidden />
-      {/* Overlays for the Cinema and Orbit styles (CSS shows the one in use) */}
-      <div className="fx-cinema" aria-hidden />
-      <div className="fx-orbit" aria-hidden />
     </>
   )
 }

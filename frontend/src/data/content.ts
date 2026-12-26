@@ -13,7 +13,8 @@ export const profile = {
   email: 'pushpendrasinghr810@gmail.com',
   resume: at('/docs/Pushpendra_Singh_Rathore_Resume.pdf'),
   photo: at('/media/profile.webp'),
-  roles: ['Java + Spring Boot', 'Microservices', 'REST APIs', 'Full Stack Engineer', 'React + TypeScript'],
+  /** WhatsApp number with country code, digits only (e.g. 919800000000). Leave empty to hide the WhatsApp buttons. */
+  whatsapp: '',
   intro:
     'Java and Spring Boot developer: I build enterprise apps on microservices — REST APIs, PostgreSQL, Docker — with typed React front ends on top, a strong focus on clean code, automated testing and stable releases — and Claude Code as my everyday AI pair programmer.',
 }
@@ -117,13 +118,13 @@ export const erp = {
 }
 
 export type Project = {
+  slug: string
   title: string
   kind: string
   year: string
   text: string
   stack: string[]
   image?: string
-  hue: number
   href?: string
   /** A live, working version */
   live?: string
@@ -136,12 +137,12 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: 'stoksetu',
     title: 'StokSetu',
     kind: 'Enterprise cloud ERP',
     year: '2026',
     text: 'Inventory, sales, purchase, accounting and GST for Indian businesses: eleven microservices — nine in Java 21 and Spring Boot 4, each with its own PostgreSQL database — behind one fast, typed React app.',
     stack: ['Java 21', 'Spring Boot 4', 'Microservices', 'Spring Security', 'Spring Data JPA', 'PostgreSQL', 'Flyway', 'Testcontainers', 'Claude API', 'Docker', 'Jenkins', 'React 19', 'TypeScript', 'Material UI', 'Playwright'],
-    hue: 210,
     details: [
       'Built the React 19 + TypeScript front end: 390+ pages and components, wired to 11 microservices through typed API layers.',
       'Made a shared UI kit (dialogs, data tables, filters, product pickers, Excel import wizards) with light and dark themes, phone layouts and ARIA accessibility.',
@@ -158,35 +159,36 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: 'portfolio-platform',
     title: 'Portfolio Platform',
     kind: 'Full stack · Spring Boot',
     year: '2026',
-    text: 'This site: a Java Spring Boot REST backend (Spring Data JPA, MySQL, email alerts) under a React + TypeScript front end with GSAP and WebGL.',
-    stack: ['Java 21', 'Spring Boot 4', 'Spring Data JPA', 'MySQL', 'Spring Mail', 'Docker', 'React 19', 'TypeScript', 'Vite', 'Tailwind', 'GSAP', 'Lenis', 'WebGL'],
-    hue: 80,
+    text: 'This site: a Java Spring Boot REST backend (Spring Data JPA, MySQL, email alerts) and a React + TypeScript front end for both freelance clients and hiring teams.',
+    stack: ['Java 21', 'Spring Boot 4', 'Spring Data JPA', 'MySQL', 'Spring Mail', 'Docker', 'React 19', 'TypeScript', 'Vite', 'CSS 3D', 'View Transitions'],
+    image: at('/media/project-portfolio.webp'),
     href: 'https://github.com/Pushpendra20-BYTE/portfolio-website',
     details: [
-      'Scroll-driven animation throughout, a case-study view that grows out of each project card, and a circular light/dark theme reveal.',
-      'Command palette (Ctrl+K), keyboard shortcuts, a live clock and my latest GitHub repositories.',
-      'Contact messages are saved to a cloud MySQL database and trigger an email alert.',
+      'A ledger that opens and flips through real projects, a page for every project, and a circular light/dark theme reveal.',
+      'A project planner that turns a few choices into a written brief, ready to send or copy.',
+      'Command palette (Ctrl+K), a live clock and my latest GitHub repositories.',
       'Works from 320 px phones to 2560 px ultrawide screens, and respects reduced-motion settings.',
     ],
     how: [
-      'Front end: Vite, React 19, TypeScript and Tailwind CSS v4.',
-      'Animation: GSAP with ScrollTrigger, SplitText, Flip and ScrambleText, and Lenis for smooth scrolling.',
-      'The hero background is a hand-written WebGL fragment shader (about 4 KB) instead of a 3D library; it lowers its resolution on phones and pauses when the tab is hidden.',
-      'The theme switch uses the View Transitions API; fonts are variable, so the name can change weight on hover.',
+      'Front end: Vite, React 19 and TypeScript, with hand-written CSS and no UI or animation library.',
+      'The ledger is plain CSS 3D driven by the Web Animations API; page changes and the theme switch use the View Transitions API.',
+      'Every route is built as its own HTML file, so each page has its own link, title and description on static hosting.',
       'Back end: Java 21 + Spring Boot 4 REST API with Spring Data JPA, MySQL, Gmail SMTP alerts, secrets from environment variables and a Dockerfile.',
+      'Contact messages can be saved to a cloud MySQL database with an email alert when the front end is built with the API address.',
     ],
   },
   {
+    slug: 'hrms',
     title: 'HRMS',
     kind: 'HR & payroll system',
     year: '2026',
     text: 'Attendance with face recognition and a rotating QR, leave, automatic salary and payslips, PF/ESI/PT/TDS compliance and exits — in Hindi and English, on the web and as an Android app.',
     stack: ['Python', 'FastAPI', 'SQLAlchemy 2', 'Alembic', 'PostgreSQL', 'JWT', 'OpenCV', 'React 18', 'TypeScript', 'React Query', 'Tailwind', 'Capacitor', 'Docker', 'pytest'],
     image: at('/media/project-hrms.webp'),
-    hue: 250,
     live: 'https://hrms-demo-rv8l.onrender.com',
     liveLabel: 'Live demo',
     details: [
@@ -206,13 +208,13 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: 'ai-image-identifier',
     title: 'AI Image Identifier',
     kind: 'Machine learning · live',
     year: '2026',
     text: 'Describes any photo and answers questions about it. The vision-language model runs entirely in the browser, so images never leave the device.',
     stack: ['SmolVLM', 'Transformers.js', 'WebGPU', 'WebAssembly', 'Web Workers', 'JavaScript', 'Hugging Face'],
     image: at('/media/project-ai.webp'),
-    hue: 280,
     live: 'https://pushpendra18-ai-image-identifier.static.hf.space',
     liveLabel: 'Try it live',
     details: [
@@ -230,13 +232,13 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: 'snake',
     title: 'Snake',
     kind: 'Browser game · playable',
     year: '2026',
     text: 'A smooth, modern Snake: gliding movement, particles, golden bonus food, walls and wrap modes, and a saved best score. Plays with keys or swipes.',
     stack: ['JavaScript', 'Canvas 2D', 'Web Audio', 'HTML5', 'CSS3', 'Java', 'Swing'],
     image: at('/media/project-snake.webp'),
-    hue: 140,
     live: at('/snake/index.html'),
     liveLabel: 'Play now',
     href: 'https://github.com/Pushpendra20-BYTE/Snakegame',
@@ -256,12 +258,12 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: 'vikaspath',
     title: 'VikasPath NGO',
     kind: 'Web application',
     year: '2026',
     text: 'Dynamic NGO website with MySQL-backed CRUD modules for content and programmes.',
     stack: ['PHP', 'MySQL', 'JavaScript', 'HTML', 'CSS'],
-    hue: 330,
     image: at('/media/project-vikaspath.webp'),
     live: 'https://vikaspathngo.in/index.php#home',
     liveLabel: 'Visit live site',
@@ -277,12 +279,12 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: 'stoksetu-website',
     title: 'StokSetu Website',
     kind: 'Product website',
     year: '2026',
     text: 'Fast multi-page website with GSAP and Lenis motion, in Hindi and English, backed by Firebase.',
     stack: ['Vite', 'JavaScript', 'GSAP', 'Lenis', 'Firebase', 'HTML5', 'CSS3'],
-    hue: 30,
     href: 'https://github.com/Pushpendra20-BYTE/invenlogic-website-redesign',
     details: [
       'Redesigned the website as a fast multi-page site.',
@@ -308,10 +310,6 @@ export const skills = [
   { group: 'Foundations', items: ['DSA', 'OOP', 'DBMS', 'Operating Systems', 'Networks', 'Agile'] },
 ]
 
-export const marquee = [
-  'Java 21', 'Spring Boot', 'Microservices', 'REST', 'Spring Security', 'PostgreSQL', 'Flyway', 'Docker', 'Jenkins', 'React 19', 'TypeScript', 'Material UI', 'Playwright', 'Claude Code',
-]
-
 export const education = [
   { title: 'Master of Computer Applications', place: 'Shri Vaishnav Vidyapeeth Vishwavidyalaya, Indore', period: '2024 — 2026', note: 'CGPA 7.9' },
   { title: 'Bachelor of Science', place: 'P.M.B. Gujarati Science College, Indore (DAVV)', period: '2021 — 2024', note: '' },
@@ -328,11 +326,76 @@ export const certificates = [
   { title: 'Web Development Workshop', issuer: 'Google Developer Groups' },
 ]
 
-export const nav = [
-  { id: 'about', label: 'About' },
-  { id: 'work', label: 'Work' },
-  { id: 'experience', label: 'Experience' },
-  { id: 'projects', label: 'Projects' },
-  { id: 'skills', label: 'Stack' },
-  { id: 'contact', label: 'Contact' },
+
+/* ---------- Freelance page ---------- */
+
+export type Service = { id: string; title: string; text: string; includes: string[]; proof: { slug: string; note: string }[] }
+
+export const services: Service[] = [
+  {
+    id: 'business-system',
+    title: 'Business systems',
+    text: 'Software that replaces the registers, spreadsheets and WhatsApp messages your team runs on today.',
+    includes: ['Inventory, sales and purchase', 'Attendance, leave and payroll', 'Roles and approvals', 'Excel import and export', 'Reports and PDF documents'],
+    proof: [
+      { slug: 'hrms', note: 'An HR and payroll system you can try live' },
+      { slug: 'stoksetu', note: 'A cloud ERP whose front end I built at InvenLogic' },
+    ],
+  },
+  {
+    id: 'website',
+    title: 'Websites',
+    text: 'A fast, clear site for your company, shop or organisation that works on every phone.',
+    includes: ['Design and build', 'Content you can update', 'Hindi and English', 'Contact and enquiry forms', 'Search-friendly pages'],
+    proof: [
+      { slug: 'vikaspath', note: 'A live NGO site with editable content' },
+      { slug: 'stoksetu-website', note: 'A two-language product site' },
+    ],
+  },
+  {
+    id: 'web-app',
+    title: 'Web apps and APIs',
+    text: 'Custom products with a solid backend: Java and Spring Boot or Python, PostgreSQL or MySQL, React on top.',
+    includes: ['REST APIs', 'Secure login', 'Database design', 'Phone and desktop layouts', 'Docker deployment'],
+    proof: [
+      { slug: 'hrms', note: 'FastAPI, PostgreSQL, React and an Android app' },
+      { slug: 'portfolio-platform', note: 'Spring Boot, MySQL and React' },
+    ],
+  },
+  {
+    id: 'ai',
+    title: 'AI features',
+    text: 'Practical AI inside your product: assistants, image understanding and smart search, with your data treated carefully.',
+    includes: ['Claude API integration', 'In-browser models', 'Image description', 'Questions and answers'],
+    proof: [{ slug: 'ai-image-identifier', note: 'Runs in the browser, so photos never leave the device' }],
+  },
+  {
+    id: 'improve',
+    title: 'Fix or upgrade an app',
+    text: 'You already have something, but it is slow, breaks on phones or nobody dares to change it.',
+    includes: ['Bug fixing', 'New screens and features', 'Phone layouts', 'Automated tests', 'CI/CD setup'],
+    proof: [{ slug: 'stoksetu', note: 'Merged 7 backend releases with no feature lost' }],
+  },
 ]
+
+/** How a freelance project runs. These are promises to clients: change them if you work differently. */
+export const process = [
+  { title: 'We talk', text: 'You describe the problem in your own words, in Hindi or English. I ask questions until I understand how your work runs today.' },
+  { title: 'You get a written scope', text: 'A plain list of what will be built, what it costs and when it will be ready. Nothing starts until you agree to it.' },
+  { title: 'You watch it being built', text: 'You get a private link early and see working screens as they are finished, so changes happen while they are still easy.' },
+  { title: 'I hand it over', text: 'It goes live, you get the source code and the logins, and I show your team how to use it.' },
+]
+
+export const faqs = [
+  { q: 'How much will it cost?', a: 'It depends on what you need, so I don’t publish one price. Send a short brief and you will get a written quote before any work starts. If your budget is fixed, tell me, and I will say what fits inside it.' },
+  { q: 'How long does it take?', a: 'A small website is quicker than a business system with logins, roles and reports. The written scope includes dates for each part, not only the last one.' },
+  { q: 'I am not technical. Is that a problem?', a: 'No. Explain how your work runs today, even if it is all on paper. Turning that into software is my job.' },
+  { q: 'Who owns the code?', a: 'You do. At handover you get the source code and access to every account the project uses.' },
+  { q: 'Do you work with clients outside Indore?', a: 'Yes. Everything can be done online, over calls, email and a shared preview link. I am in India (IST, UTC+5:30).' },
+  { q: 'Can you work in Hindi?', a: 'Yes, both our conversations and the software itself. My HRMS and the StokSetu website are both in Hindi and English.' },
+]
+
+export const planner = {
+  needs: ['Login and user roles', 'Admin panel', 'Payments', 'Hindi and English', 'Excel import or export', 'Reports and PDFs', 'Android app', 'AI feature', 'Not sure yet'],
+  when: ['As soon as possible', 'In 1 to 3 months', 'No fixed date'],
+}

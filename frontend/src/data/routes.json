@@ -1,0 +1,12 @@
+[
+  { "path": "", "title": "Pushpendra Singh Rathore: full stack developer in Indore", "description": "Full stack developer in Indore, India. I build business systems, websites and web apps with Java, Spring Boot and React. Open to freelance projects and full-time roles." },
+  { "path": "freelance/", "title": "Freelance web developer in Indore | Pushpendra Singh Rathore", "description": "Business systems, websites, web apps and AI features, built by a full stack developer in Indore. See real work, how a project runs, and plan yours in a minute." },
+  { "path": "portfolio/", "title": "Portfolio and experience | Pushpendra Singh Rathore", "description": "Java full stack engineer: 390+ React and TypeScript pages and components on an enterprise ERP with 11 microservices. Experience, projects, skills and resume." },
+  { "path": "work/stoksetu/", "title": "StokSetu cloud ERP | Pushpendra Singh Rathore", "description": "Inventory, sales, purchase, accounting and GST: a React front end on eleven microservices, nine of them Java 21 and Spring Boot 4." },
+  { "path": "work/hrms/", "title": "HRMS and payroll system | Pushpendra Singh Rathore", "description": "Attendance with face recognition and rotating QR, leave, automatic salary and payslips, in Hindi and English. Live demo." },
+  { "path": "work/ai-image-identifier/", "title": "AI Image Identifier | Pushpendra Singh Rathore", "description": "Describes any photo and answers questions about it, running entirely in the browser." },
+  { "path": "work/vikaspath/", "title": "VikasPath NGO website | Pushpendra Singh Rathore", "description": "Dynamic NGO website with MySQL-backed content and programme modules." },
+  { "path": "work/stoksetu-website/", "title": "StokSetu website | Pushpendra Singh Rathore", "description": "A fast multi-page product website in Hindi and English." },
+  { "path": "work/portfolio-platform/", "title": "Portfolio platform | Pushpendra Singh Rathore", "description": "How this site is built: Spring Boot, MySQL, React and TypeScript." },
+  { "path": "work/snake/", "title": "Snake game | Pushpendra Singh Rathore", "description": "A smooth, modern Snake in plain JavaScript and Canvas. Play it in the browser." }
+]

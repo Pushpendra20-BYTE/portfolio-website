@@ -1,30 +1,25 @@
 <!doctype html>
-<html lang="en" data-theme="dark" data-style="studio">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Pushpendra Singh Rathore — Java Full Stack Engineer</title>
-    <meta
-      name="description"
-      content="Java Full Stack Engineer building enterprise apps on Spring Boot microservices, with React and TypeScript front ends. Built the StokSetu cloud ERP front end at InvenLogic, plus an HRMS, an in-browser AI image identifier and a Snake game."
-    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Pushpendra Singh Rathore: full stack developer in Indore</title>
+    <meta name="description" content="Full stack developer in Indore, India." />
     <meta name="author" content="Pushpendra Singh Rathore" />
-    <meta name="theme-color" content="#08080a" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="canonical" href="https://pushpendra20-byte.github.io/portfolio-website/" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Pushpendra Singh Rathore — Java Full Stack Engineer" />
-    <meta
-      property="og:description"
-      content="React 19 · TypeScript · Java · Spring Boot · Microservices. 390+ pages shipped on an enterprise cloud ERP."
-    />
-    <meta property="og:image" content="https://pushpendra20-byte.github.io/portfolio-website/media/profile.webp" />
+    <meta property="og:url" content="https://pushpendra20-byte.github.io/portfolio-website/" />
+    <meta property="og:title" content="Pushpendra Singh Rathore" />
+    <meta property="og:description" content="Full stack developer in Indore, India." />
+    <meta property="og:image" content="https://pushpendra20-byte.github.io/portfolio-website/media/share.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@100..900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Bebas+Neue&display=swap"
-      rel="stylesheet"
-    />
+    <link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,100..800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wght@700&text=%E0%A4%AC%E0%A4%B9%E0%A5%80%20%E0%A4%96%E0%A4%BE%E0%A4%A4%E0%A4%BE&display=swap" rel="stylesheet" />
 
     <script type="application/ld+json">
       {
@@ -32,7 +27,7 @@
         "@type": "Person",
         "name": "Pushpendra Singh Rathore",
         "jobTitle": "Java Full Stack Engineer",
-        "worksFor": { "@type": "Organization", "name": "InvenLogic" },
+        "url": "https://pushpendra20-byte.github.io/portfolio-website/",
         "address": { "@type": "PostalAddress", "addressLocality": "Indore", "addressCountry": "IN" },
         "sameAs": [
           "https://github.com/Pushpendra20-BYTE",
@@ -41,19 +36,17 @@
       }
     </script>
     <script>
-      try {
-        var t = localStorage.getItem('psr-theme');
-        if (t) document.documentElement.dataset.theme = t;
-        var s = localStorage.getItem('psr-style');
-        if (s === 'aurora') s = 'cinema';
-        if (s === 'terminal') s = 'orbit';
-        if (s === 'cinema' || s === 'orbit') document.documentElement.dataset.style = s;
-      } catch (e) {}
+      // Pick the theme before the first paint: the visitor's choice, else their system setting
+      var t;
+      try { t = localStorage.getItem('psr-theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = t;
+      document.querySelector('meta[name="theme-color"]').content = t === 'dark' ? '#190c0f' : '#ffffff';
     </script>
   </head>
   <body>
     <div id="root"></div>
-    <noscript>Pushpendra Singh Rathore — Java Full Stack Engineer. Please enable JavaScript to view this site.</noscript>
+    <noscript>Pushpendra Singh Rathore, full stack developer in Indore. Please enable JavaScript, or email pushpendrasinghr810@gmail.com.</noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

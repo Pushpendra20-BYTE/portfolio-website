@@ -1,6 +1,6 @@
 # Portfolio frontend
 
-Personal portfolio of Pushpendra Singh Rathore. Built with React 19, TypeScript and Vite, with Tailwind CSS v4 for styling, GSAP (ScrollTrigger and SplitText) for animation, Lenis for smooth scrolling, and a hand-written WebGL shader in the hero.
+Website of Pushpendra Singh Rathore: freelance services for clients and a portfolio for hiring teams. React 19, TypeScript and Vite, with hand-written CSS and no UI or animation library.
 
 ## Run
 
@@ -12,32 +12,38 @@ npm run preview    # serve the built site
 npm run lint
 ```
 
-## Contact form
+## Pages
 
-The form posts JSON to the Spring Boot backend at `POST /api/contact` (in `backend/portfolio-backend`). By default it uses `http://localhost:8080`. To point it at a deployed backend, set the URL at build time:
+| Address | File | For |
+|---|---|---|
+| `/` | `src/pages/Home.tsx` | Everyone: the ledger, two paths, selected work |
+| `/freelance/` | `src/pages/Freelance.tsx` | Clients: services, process, project planner, FAQ |
+| `/portfolio/` | `src/pages/Portfolio.tsx` | Recruiters: experience, projects, skills, education |
+| `/work/<project>/` | `src/pages/ProjectPage.tsx` | One page per project |
+
+The build writes a separate HTML file for each address. When you add a project, add it to both `src/data/content.ts` and `src/data/routes.json` (page title and description).
+
+## What to edit
+
+| To change | Go to |
+|---|---|
+| Text, projects, services, FAQ, process | `src/data/content.ts` |
+| WhatsApp button | `profile.whatsapp` in `src/data/content.ts` (empty hides it) |
+| Ledger pages in the hero | `entries` in `src/components/Book.tsx` |
+| Colours and layout | `src/index.css` |
+| Resume and certificates | `public/docs/` |
+| Images | `public/media/` |
+
+## Forms
+
+The contact form and the project planner post JSON to the Spring Boot backend at `POST /api/contact`. Set its address at build time:
 
 ```bash
 VITE_API_URL=https://your-backend.example.com npm run build
 ```
 
-If the backend can't be reached, the form shows an "Email me directly" link instead.
-
-## Where things live
-
-| Path | What |
-|---|---|
-| `src/data/content.ts` | Every piece of text on the site: profile, experience, projects, skills, education. Edit this to update the content. |
-| `src/sections/` | One file per page section |
-| `src/components/` | Cursor, magnetic buttons, command palette (Ctrl+K), nav, preloader |
-| `src/three/HeroCanvas.tsx` | The WebGL hero shader (no library, about 4 KB) |
-| `src/lib/motion.ts` | GSAP and Lenis setup |
-| `public/docs/` | Resume PDF and certificate PDFs |
-| `public/media/` | Images, already compressed to WebP |
+Without it, a production build opens the visitor's email app with the message filled in, and offers a copy button. In development the address is `http://localhost:8080`.
 
 ## Keyboard
 
-- `Ctrl K`: command menu
-- `Alt 1` to `Alt 6`: jump to a section, `Alt 0` goes back to the top
-- `Alt T`: switch between light and dark theme
-
-All motion turns off when the visitor's system asks for reduced motion.
+`Ctrl K` opens search. All motion turns off when the visitor's system asks for reduced motion.

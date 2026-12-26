@@ -87,3 +87,20 @@ export function SocialIcon({ label, ...p }: P & { label: string }) {
       return <GfG {...p} />
   }
 }
+
+export const Menu = (p: P) => (
+  <svg viewBox="0 0 24 24" {...base} {...p}>
+    <path d="M4 8h16M4 16h16" />
+  </svg>
+)
+export const ArrowRight = (p: P) => (
+  <svg viewBox="0 0 24 24" {...base} {...p}>
+    <path d="M5 12h14M13 6l6 6-6 6" />
+  </svg>
+)
+export const Database = (p: P) => (
+  <svg viewBox="0 0 24 24" {...base} {...p}>
+    <ellipse cx="12" cy="6" rx="7" ry="3" />
+    <path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3" />
+  </svg>
+)
