@@ -1,4 +1,5 @@
 import Architecture from '../components/Architecture'
+import Aurora from '../components/Aurora'
 import Contact from '../components/Contact'
 import { ArrowRight, ArrowUpRight, Download } from '../components/Icons'
 import { Clock, Repos } from '../components/Now'
@@ -17,12 +18,14 @@ const sections = [
 export default function Portfolio() {
   return (
     <>
-      <section id="about" className="wrap profile">
+      <section id="about" className="profile-hero">
+        <Aurora />
+        <div className="wrap profile">
         <div>
           <h1>{profile.role}</h1>
           <p className="lead">{profile.intro}</p>
           <div className="actions">
-            <a href={profile.resume} target="_blank" rel="noreferrer" className="btn btn-red">
+            <a href={profile.resume} target="_blank" rel="noreferrer" className="btn btn-main">
               <Download /> Resume
             </a>
             <Link to="#contact" className="btn btn-line">
@@ -40,6 +43,7 @@ export default function Portfolio() {
             {profile.location}, <Clock /> now
           </figcaption>
         </figure>
+        </div>
       </section>
 
       <nav className="jump" aria-label="On this page">
@@ -80,7 +84,7 @@ export default function Portfolio() {
         </div>
       </section>
 
-      <section id="work" className="band red">
+      <section id="work" className="band glow">
         <div className="wrap">
           <h2>
             {erp.title}: {erp.subtitle}

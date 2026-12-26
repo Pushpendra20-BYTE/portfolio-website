@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { profile } from '../data/content'
 import { openPalette } from '../lib/actions'
-import { Link } from '../lib/router'
+import { href, Link } from '../lib/router'
 import { useTheme } from '../lib/theme'
 import { Close, Menu, Moon, Search, Sun } from './Icons'
 
@@ -35,7 +35,7 @@ export default function Header({ route }: { route: string }) {
     <header className="header">
       <div className="wrap header-row">
         <Link to="" className="brand" onClick={() => setOpen(false)}>
-          <span className="brand-book" aria-hidden />
+          <img className="brand-mark" src={href('favicon.svg')} alt="" width={30} height={30} />
           <span className="brand-long">{profile.name}</span>
           <span className="brand-short">{profile.first}</span>
         </Link>
@@ -58,7 +58,7 @@ export default function Header({ route }: { route: string }) {
           <button className="icon-btn" onClick={toggle} aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}>
             {theme === 'dark' ? <Sun /> : <Moon />}
           </button>
-          <Link to={contact} className="btn btn-red btn-s" onClick={() => setOpen(false)}>
+          <Link to={contact} className="btn btn-main btn-s" onClick={() => setOpen(false)}>
             Let’s talk
           </Link>
           <button className="icon-btn menu-btn" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="nav" aria-label={open ? 'Close menu' : 'Open menu'}>

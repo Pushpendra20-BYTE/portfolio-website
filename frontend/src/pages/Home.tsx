@@ -1,7 +1,8 @@
-import Book from '../components/Book'
+import Aurora from '../components/Aurora'
 import Contact from '../components/Contact'
 import { ArrowRight } from '../components/Icons'
 import ProjectCard from '../components/ProjectCard'
+import Showcase from '../components/Showcase'
 import { profile, projects, statement, stats } from '../data/content'
 import { Link } from '../lib/router'
 
@@ -10,36 +11,37 @@ const featured = ['hrms', 'stoksetu', 'vikaspath', 'ai-image-identifier'].map((s
 export default function Home() {
   return (
     <>
-      <section className="hero wrap">
-        <div className="hero-text">
-          <h1>I turn paper registers into working software.</h1>
+      <section className="hero">
+        <Aurora />
+        <div className="wrap hero-text">
+          <p className="open">
+            <i aria-hidden /> Open to freelance projects and full-time roles
+          </p>
+          <h1>I build software that runs your business.</h1>
           <p className="lead">
-            I’m {profile.name}, a full stack developer in Indore. I build business systems, websites and web apps with Java, Spring Boot and React.
+            I’m {profile.name}, a full stack developer in Indore. Business systems, websites and web apps, made with Java, Spring Boot and React.
           </p>
           <div className="actions">
-            <Link to="freelance/" className="btn btn-red">
+            <Link to="freelance/" className="btn btn-main">
               Start a project
             </Link>
             <Link to="portfolio/" className="btn btn-line">
               View my portfolio
             </Link>
           </div>
-          <p className="open">
-            <i aria-hidden /> Open to freelance projects and full-time roles
-          </p>
         </div>
-        <Book />
+        <Showcase />
       </section>
 
-      <section className="doors" aria-label="Choose your path">
-        <Link to="freelance/" className="door door-red">
+      <section className="doors wrap" aria-label="Choose your path">
+        <Link to="freelance/" className="door door-a">
           <h2>I need something built</h2>
           <p>For business owners and teams. See what I build, how a project runs, and plan yours in a minute.</p>
           <span className="more">
             Freelance services <ArrowRight />
           </span>
         </Link>
-        <Link to="portfolio/" className="door door-dark">
+        <Link to="portfolio/" className="door door-b">
           <h2>I’m hiring a developer</h2>
           <p>For recruiters and engineering teams. My experience, architecture work, full stack and resume.</p>
           <span className="more">

@@ -1,6 +1,7 @@
 import { ArrowRight, ArrowUpRight, GitHub } from '../components/Icons'
 import Architecture from '../components/Architecture'
 import Shot from '../components/Shot'
+import { Window } from '../components/Showcase'
 import { projects, type Project } from '../data/content'
 import { Link } from '../lib/router'
 
@@ -21,7 +22,7 @@ export default function ProjectPage({ project: p }: { project: Project }) {
           {(p.live || p.href) && (
             <div className="actions">
               {p.live && (
-                <a href={p.live} target="_blank" rel="noreferrer" className="btn btn-red">
+                <a href={p.live} target="_blank" rel="noreferrer" className="btn btn-main">
                   {p.liveLabel} <ArrowUpRight />
                 </a>
               )}
@@ -35,7 +36,7 @@ export default function ProjectPage({ project: p }: { project: Project }) {
         </header>
         <div className="project-shot">
           <div className="wrap">
-            {p.slug === 'stoksetu' ? <Architecture /> : <Shot p={p} eager />}
+            {p.slug === 'stoksetu' ? <Architecture /> : <Window title={p.title}><Shot p={p} eager /></Window>}
           </div>
         </div>
         <div className="wrap band split even">
@@ -58,14 +59,14 @@ export default function ProjectPage({ project: p }: { project: Project }) {
           </section>
         </div>
       </article>
-      <section className="doors" aria-label="Where next">
-        <Link to="freelance/#plan" className="door door-red">
+      <section className="doors wrap" aria-label="Where next">
+        <Link to="freelance/#plan" className="door door-a">
           <h2>Need something like this?</h2>
           <span className="more">
             Plan your project <ArrowRight />
           </span>
         </Link>
-        <Link to={`work/${next.slug}/`} className="door door-dark">
+        <Link to={`work/${next.slug}/`} className="door door-b">
           <h2>Next: {next.title}</h2>
           <span className="more">
             {next.kind} <ArrowRight />

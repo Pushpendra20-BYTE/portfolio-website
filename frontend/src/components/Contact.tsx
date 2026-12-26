@@ -43,7 +43,7 @@ export default function Contact({ reason = 0, title = 'Tell me what you need.', 
   }
 
   return (
-    <section id="contact" className="band red">
+    <section id="contact" className="band glow">
       <div className="wrap split">
         <div>
           <h2>{title}</h2>
@@ -62,7 +62,7 @@ export default function Contact({ reason = 0, title = 'Tell me what you need.', 
             ))}
           </div>
           {wa && (
-            <a className="btn btn-yellow" href={wa} target="_blank" rel="noreferrer">
+            <a className="btn btn-main" href={wa} target="_blank" rel="noreferrer">
               Message on WhatsApp
             </a>
           )}
@@ -93,7 +93,7 @@ export default function Contact({ reason = 0, title = 'Tell me what you need.', 
             Message
             <textarea id="c-message" name="message" required rows={4} maxLength={1500} />
           </label>
-          <button className="btn btn-red" disabled={status === 'sending'}>
+          <button className="btn btn-main" disabled={status === 'sending'}>
             {status === 'sending' ? 'Sending' : 'Send message'}
           </button>
           <SendResult status={status} message={message} />

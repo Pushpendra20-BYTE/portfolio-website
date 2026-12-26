@@ -7,7 +7,7 @@
     <title>Pushpendra Singh Rathore: full stack developer in Indore</title>
     <meta name="description" content="Full stack developer in Indore, India." />
     <meta name="author" content="Pushpendra Singh Rathore" />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content="#07080c" />
     <link rel="canonical" href="https://pushpendra20-byte.github.io/portfolio-website/" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://pushpendra20-byte.github.io/portfolio-website/" />
@@ -18,8 +18,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,100..800&display=swap" rel="stylesheet" />
-    <link href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wght@700&text=%E0%A4%AC%E0%A4%B9%E0%A5%80%20%E0%A4%96%E0%A4%BE%E0%A4%A4%E0%A4%BE&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet" />
 
     <script type="application/ld+json">
       {
@@ -36,12 +35,12 @@
       }
     </script>
     <script>
-      // Pick the theme before the first paint: the visitor's choice, else their system setting
+      // Pick the theme before the first paint: dark unless the visitor chose light
       var t;
       try { t = localStorage.getItem('psr-theme'); } catch (e) {}
-      if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      if (t !== 'light' && t !== 'dark') t = 'dark';
       document.documentElement.dataset.theme = t;
-      document.querySelector('meta[name="theme-color"]').content = t === 'dark' ? '#190c0f' : '#ffffff';
+      document.querySelector('meta[name="theme-color"]').content = t === 'dark' ? '#07080c' : '#f7f8fb';
     </script>
   </head>
   <body>

@@ -16,7 +16,7 @@ npm run lint
 
 | Address | File | For |
 |---|---|---|
-| `/` | `src/pages/Home.tsx` | Everyone: the ledger, two paths, selected work |
+| `/` | `src/pages/Home.tsx` | Everyone: the 3D showcase, two paths, selected work |
 | `/freelance/` | `src/pages/Freelance.tsx` | Clients: services, process, project planner, FAQ |
 | `/portfolio/` | `src/pages/Portfolio.tsx` | Recruiters: experience, projects, skills, education |
 | `/work/<project>/` | `src/pages/ProjectPage.tsx` | One page per project |
@@ -29,7 +29,7 @@ The build writes a separate HTML file for each address. When you add a project, 
 |---|---|
 | Text, projects, services, FAQ, process | `src/data/content.ts` |
 | WhatsApp button | `profile.whatsapp` in `src/data/content.ts` (empty hides it) |
-| Ledger pages in the hero | `entries` in `src/components/Book.tsx` |
+| Projects in the 3D showcase | `items` in `src/components/Showcase.tsx` |
 | Colours and layout | `src/index.css` |
 | Resume and certificates | `public/docs/` |
 | Images | `public/media/` |

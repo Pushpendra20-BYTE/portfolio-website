@@ -9,7 +9,7 @@ const read = (): Theme => (document.documentElement.dataset.theme === 'light' ? 
 
 export function setTheme(next: Theme) {
   document.documentElement.dataset.theme = next
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', next === 'light' ? '#ffffff' : '#190c0f')
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', next === 'light' ? '#f7f8fb' : '#07080c')
   try {
     localStorage.setItem('psr-theme', next)
   } catch {

@@ -1,7 +1,9 @@
 import { useState } from 'react'
+import Aurora from '../components/Aurora'
 import { ArrowRight, Check } from '../components/Icons'
 import Planner from '../components/Planner'
 import Shot from '../components/Shot'
+import { Window } from '../components/Showcase'
 import { faqs, process as steps, profile, projects, services } from '../data/content'
 import { go, Link } from '../lib/router'
 
@@ -18,7 +20,8 @@ export default function Freelance() {
 
   return (
     <>
-      <section className="band red page-hero">
+      <section className="band page-hero">
+        <Aurora />
         <div className="wrap page-hero-grid">
           <div>
           <h1>Software made for the way your business already works.</h1>
@@ -26,7 +29,7 @@ export default function Freelance() {
             Tell me how you work today, on paper, in Excel or on WhatsApp. I design it, build it, put it online and teach your team to use it. You deal with one person throughout: me.
           </p>
           <div className="actions">
-            <Link to="#plan" className="btn btn-yellow">
+            <Link to="#plan" className="btn btn-main">
               Plan your project
             </Link>
             <a href={find('hrms').live} target="_blank" rel="noreferrer" className="btn btn-line">
@@ -34,14 +37,13 @@ export default function Freelance() {
             </a>
           </div>
           </div>
-          <div className="before-after">
-            <div className="register" aria-hidden>
-              <strong>Attendance register</strong>
-              {['Name', 'In', 'Out', 'Leave', 'Salary', 'Sign'].map((r) => (
-                <span key={r}>{r}</span>
-              ))}
-            </div>
-            <Shot p={find('hrms')} eager />
+          <div className="stack-3d" aria-hidden>
+            <Window title="VikasPath NGO">
+              <Shot p={find('vikaspath')} eager />
+            </Window>
+            <Window title="HRMS">
+              <Shot p={find('hrms')} eager />
+            </Window>
           </div>
         </div>
       </section>
@@ -70,7 +72,7 @@ export default function Freelance() {
                           </li>
                         ))}
                       </ul>
-                      <button className="btn btn-red" onClick={() => plan(s.id)}>
+                      <button className="btn btn-main" onClick={() => plan(s.id)}>
                         Plan this
                       </button>
                     </div>

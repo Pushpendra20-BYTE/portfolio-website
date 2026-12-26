@@ -4,7 +4,7 @@ import { asText, copy, send, whatsappLink, type Message, type SendStatus } from 
 import { SendResult } from './Contact'
 import { Copy } from './Icons'
 
-/** Turns a few choices into a written brief, shown live as a slip from the ledger. */
+/** Turns a few choices into a written brief, shown live beside the form. */
 export default function Planner({ kind, setKind }: { kind: string; setKind: (id: string) => void }) {
   const [needs, setNeeds] = useState<string[]>([])
   const [when, setWhen] = useState('')
@@ -108,7 +108,7 @@ export default function Planner({ kind, setKind }: { kind: string; setKind: (id:
             </div>
           ))}
         </dl>
-        <button className="btn btn-red" disabled={status === 'sending'}>
+        <button className="btn btn-main" disabled={status === 'sending'}>
           {status === 'sending' ? 'Sending' : 'Send brief'}
         </button>
         <button type="button" className="btn btn-line" onClick={() => void copy(brief.message ? asText(brief).trim() : 'Project brief', 'Brief copied')}>

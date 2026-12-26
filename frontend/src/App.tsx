@@ -27,6 +27,19 @@ export default function App() {
     document.title = routes.find((r) => r.path.replace(/\/$/, '') === route)?.title ?? 'Page not found | Pushpendra Singh Rathore'
   }, [route])
 
+  // Cards light up under the pointer (see .card::after in index.css)
+  useEffect(() => {
+    const onMove = (e: PointerEvent) => {
+      const card = (e.target as Element).closest?.<HTMLElement>('.card, .door, .service, .steps li')
+      if (!card) return
+      const box = card.getBoundingClientRect()
+      card.style.setProperty('--mx', `${e.clientX - box.left}px`)
+      card.style.setProperty('--my', `${e.clientY - box.top}px`)
+    }
+    window.addEventListener('pointermove', onMove, { passive: true })
+    return () => window.removeEventListener('pointermove', onMove)
+  }, [])
+
   // Arriving on a deep link such as /portfolio/#projects: the section exists only once React has rendered
   useEffect(() => {
     const id = window.location.hash.slice(1)
