@@ -1,4 +1,4 @@
-# Portfolio v2
+# Portfolio frontend
 
 Personal portfolio of Pushpendra Singh Rathore. Built with React 19, TypeScript and Vite, with Tailwind CSS v4 for styling, GSAP (ScrollTrigger and SplitText) for animation, Lenis for smooth scrolling, and a hand-written WebGL shader in the hero.
 
