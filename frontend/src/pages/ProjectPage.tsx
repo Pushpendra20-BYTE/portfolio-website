@@ -3,10 +3,12 @@ import Architecture from '../components/Architecture'
 import Shot from '../components/Shot'
 import Window from '../components/Window'
 import { projects, type Project } from '../data/content'
+import { whatsappLink } from '../lib/actions'
 import { Link } from '../lib/router'
 
 export default function ProjectPage({ project: p }: { project: Project }) {
   const next = projects[(projects.indexOf(p) + 1) % projects.length]
+  const wa = whatsappLink(`Hi Pushpendra, I saw ${p.title} on your website and need something similar.`)
   return (
     <>
       <article>
@@ -36,6 +38,20 @@ export default function ProjectPage({ project: p }: { project: Project }) {
           )}
           </div>
         </header>
+        {p.client && (
+          <div className="band" data-scene={`planet:${p.slug}`} data-side="-1" data-dim="0.15">
+            <div className="wrap doors swap">
+              <section className="door">
+                <h2>The problem</h2>
+                <p>{p.client.problem}</p>
+              </section>
+              <section className="door">
+                <h2>With this software</h2>
+                <p>{p.client.change}</p>
+              </section>
+            </div>
+          </div>
+        )}
         <div className="project-shot" data-scene={`planet:${p.slug}`} data-side="-1" data-dim="0.3">
           <div className="wrap">
             {p.slug === 'stoksetu' ? <Architecture /> : <Window title={p.title}><Shot p={p} eager /></Window>}
@@ -62,6 +78,13 @@ export default function ProjectPage({ project: p }: { project: Project }) {
           </section>
         </div>
         </div>
+        {p.client && wa && (
+          <div className="wrap ask" data-scene="deep">
+            <a className="btn btn-main" href={wa} target="_blank" rel="noreferrer">
+              Ask for something like this on WhatsApp
+            </a>
+          </div>
+        )}
       </article>
       <section className="wrap band" aria-label="Where next" data-scene={`planet:${next.slug}`} data-side="0" data-dim="0.2">
         <div className="doors">

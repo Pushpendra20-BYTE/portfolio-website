@@ -1,6 +1,7 @@
 import Contact from '../components/Contact'
 import { ArrowRight } from '../components/Icons'
 import Intro from '../components/Intro'
+import Preview from '../components/Preview'
 import Rail from '../components/Rail'
 import Shot from '../components/Shot'
 import Window from '../components/Window'
@@ -27,8 +28,8 @@ export default function Home() {
             {profile.name}, full stack developer in Indore. Business systems, websites and web apps with Java, Spring Boot and React.
           </p>
           <div className="actions">
-            <Link to="freelance/" className="btn btn-main">
-              Start a project
+            <Link to="#yours" className="btn btn-main">
+              See your business as software
             </Link>
             <Link to="portfolio/" className="btn btn-line">
               View my portfolio
@@ -77,6 +78,8 @@ export default function Home() {
           </section>
         )
       })}
+
+      <Preview />
 
       <section id="air" className="panel panel-center" data-scene="air">
         <div className="scene-text">

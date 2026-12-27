@@ -1,9 +1,10 @@
 import { useState } from 'react'
 import { ArrowRight, Check } from '../components/Icons'
 import Planner from '../components/Planner'
+import Preview from '../components/Preview'
 import Shot from '../components/Shot'
 import Window from '../components/Window'
-import { faqs, process as steps, profile, projects, services } from '../data/content'
+import { assurances, faqs, process as steps, profile, projects, reviews, services } from '../data/content'
 import { go, Link } from '../lib/router'
 
 const find = (slug: string) => projects.find((p) => p.slug === slug)!
@@ -27,13 +28,20 @@ export default function Freelance() {
             Tell me how you work today, on paper, in Excel or on WhatsApp. I design it, build it, put it online and teach your team to use it. You deal with one person throughout: me.
           </p>
           <div className="actions">
-            <Link to="#plan" className="btn btn-main">
-              Plan your project
+            <Link to="#yours" className="btn btn-main">
+              See it with your name on it
             </Link>
             <a href={find('hrms').live} target="_blank" rel="noreferrer" className="btn btn-line">
               Try a system I built
             </a>
           </div>
+          <ul className="ticks assure">
+            {assurances.map((x) => (
+              <li key={x}>
+                <Check /> {x}
+              </li>
+            ))}
+          </ul>
           </div>
           <div className="stack-3d" aria-hidden>
             <Window title="VikasPath NGO">
@@ -45,6 +53,8 @@ export default function Freelance() {
           </div>
         </div>
       </section>
+
+      <Preview />
 
       <section id="services" className="band" data-scene="ocean" data-dim="0.35">
         <div className="wrap">
@@ -63,6 +73,7 @@ export default function Freelance() {
                   <div id={`s-${s.id}`} className="service-body" hidden={!on}>
                     <div>
                       <p className="lead">{s.text}</p>
+                      {s.price && <p className="price">{s.price}</p>}
                       <ul className="ticks">
                         {s.includes.map((x) => (
                           <li key={x}>
@@ -107,10 +118,28 @@ export default function Freelance() {
         </div>
       </section>
 
+      {reviews.length > 0 && (
+        <section className="band" data-scene="deep">
+          <div className="wrap">
+            <h2>What clients say</h2>
+            <div className="cards">
+              {reviews.map((r) => (
+                <figure key={r.name} className="points">
+                  <blockquote>{r.text}</blockquote>
+                  <figcaption className="muted">
+                    {r.name}, {r.business}
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       <section id="plan" className="band" data-scene="dust" data-dim="0.5">
         <div className="wrap">
           <h2>Plan your project</h2>
-          <p className="lead">Pick what fits and your brief writes itself. Only your name, email and the type of project are needed.</p>
+          <p className="lead">Pick what fits and your brief writes itself. Send it on WhatsApp, or by email.</p>
           <Planner kind={kind} setKind={setKind} />
         </div>
       </section>

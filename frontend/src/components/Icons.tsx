@@ -124,3 +124,8 @@ export const Play = (p: P) => (
     <path d="M8 5.5v13l10-6.5-10-6.5Z" />
   </svg>
 )
+export const ChatBubble = (p: P) => (
+  <svg viewBox="0 0 24 24" {...base} {...p}>
+    <path d="M12 4a8 8 0 0 0-6.9 12L4 20l4.1-1A8 8 0 1 0 12 4Z" />
+  </svg>
+)

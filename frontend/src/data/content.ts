@@ -129,6 +129,8 @@ export type Project = {
   /** A live, working version */
   live?: string
   liveLabel?: string
+  /** For a client reading the page: the everyday problem, and what works differently with the software */
+  client?: { problem: string; change: string }
   /** What I did, shown in the case-study overlay */
   details: string[]
   /** How it is built: architecture and tools */
@@ -143,6 +145,10 @@ export const projects: Project[] = [
     year: '2026',
     text: 'Inventory, sales, purchase, accounting and GST for Indian businesses: eleven microservices — nine in Java 21 and Spring Boot 4, each with its own PostgreSQL database — behind one fast, typed React app.',
     stack: ['Java 21', 'Spring Boot 4', 'Microservices', 'Spring Security', 'Spring Data JPA', 'PostgreSQL', 'Flyway', 'Testcontainers', 'Claude API', 'Docker', 'Jenkins', 'React 19', 'TypeScript', 'Material UI', 'Playwright'],
+    client: {
+      problem: 'Stock is in one register, bills in another, and accounts in Tally. Nobody is sure which number is right.',
+      change: 'Stock, sales, purchase, accounts and GST sit in one system, with screens to sync with TallyPrime and Excel import for the data you already have.',
+    },
     details: [
       'Built the React 19 + TypeScript front end: 390+ pages and components, wired to 11 microservices through typed API layers.',
       'Made a shared UI kit (dialogs, data tables, filters, product pickers, Excel import wizards) with light and dark themes, phone layouts and ARIA accessibility.',
@@ -193,6 +199,10 @@ export const projects: Project[] = [
     image: at('/media/project-hrms.webp'),
     live: 'https://hrms-demo-rv8l.onrender.com',
     liveLabel: 'Live demo',
+    client: {
+      problem: 'Attendance is in a register, leave requests are on WhatsApp, and salaries are worked out by hand at the end of the month.',
+      change: 'People check in by face or QR, leave is approved in the app, and salary is worked out every day from attendance, then locked into payslips.',
+    },
     details: [
       'Check-in by face (live selfie with a liveness check) or by a QR code that changes every 5 seconds, accepted only on the office network.',
       'Owner, HR and employee roles: the Owner creates HR accounts, HR creates everyone else, and each person sees only their own part.',
@@ -219,6 +229,10 @@ export const projects: Project[] = [
     image: at('/media/project-ai.webp'),
     live: 'https://pushpendra18-ai-image-identifier.static.hf.space',
     liveLabel: 'Try it live',
+    client: {
+      problem: 'You want AI on photos, but you cannot send private pictures to someone else’s server.',
+      change: 'The AI model runs inside the browser. Photos never leave the device, and there is no server to pay for.',
+    },
     details: [
       'Upload, paste, drag in or take a photo; the app describes it in one line, then in more detail, streamed word by word.',
       'Ask free-form questions about the image: colours, counts, what people are doing, indoors or outdoors.',
@@ -269,6 +283,10 @@ export const projects: Project[] = [
     image: at('/media/project-vikaspath.webp'),
     live: 'https://vikaspathngo.in/index.php#home',
     liveLabel: 'Visit live site',
+    client: {
+      problem: 'Every small change to the website means calling a developer.',
+      change: 'Content and programmes are edited from the site’s own admin modules, and the public pages follow.',
+    },
     details: [
       'Built during my internship at ParaApara Technology Solutions.',
       'Dynamic pages driven by MySQL, with create, read, update and delete modules.',
@@ -288,6 +306,10 @@ export const projects: Project[] = [
     text: 'Fast multi-page website with GSAP and Lenis motion, in Hindi and English, backed by Firebase.',
     stack: ['Vite', 'JavaScript', 'GSAP', 'Lenis', 'Firebase', 'HTML5', 'CSS3'],
     href: 'https://github.com/Pushpendra20-BYTE/invenlogic-website-redesign',
+    client: {
+      problem: 'The product is good, but its website is slow and speaks only one language.',
+      change: 'A fast site with every page in both Hindi and English.',
+    },
     details: [
       'Redesigned the website as a fast multi-page site.',
       'Every page is available in both Hindi and English.',
@@ -331,7 +353,7 @@ export const certificates = [
 
 /* ---------- Freelance page ---------- */
 
-export type Service = { id: string; title: string; text: string; includes: string[]; proof: { slug: string; note: string }[] }
+export type Service = { id: string; title: string; text: string; includes: string[]; /** Shown when filled in, e.g. 'Usually ₹15,000 to ₹40,000' */ price?: string; proof: { slug: string; note: string }[] }
 
 export const services: Service[] = [
   {
@@ -379,6 +401,12 @@ export const services: Service[] = [
     proof: [{ slug: 'stoksetu', note: 'Merged 7 backend releases with no feature lost' }],
   },
 ]
+
+/** Short versions of the promises in `process` and `faqs`, shown beside the first button. Keep them in step. */
+export const assurances = ['A written price before any work starts', 'Working screens to see early', 'The source code is yours', 'In Hindi or English']
+
+/** Real words from real clients, with their permission. The section stays hidden while this is empty. */
+export const reviews: { text: string; name: string; business: string }[] = []
 
 /** How a freelance project runs. These are promises to clients: change them if you work differently. */
 export const process = [

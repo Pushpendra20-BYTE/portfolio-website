@@ -10,6 +10,7 @@ const visit = (url: string) => () => window.open(url, '_blank', 'noopener')
 const commands: Command[] = [
   { label: 'Home', hint: 'Page', run: () => go('') },
   { label: 'Freelance services', hint: 'Page', run: () => go('freelance/') },
+  { label: 'See your business as software', hint: 'Freelance', run: () => go('freelance/#yours') },
   { label: 'Plan a project', hint: 'Freelance', run: () => go('freelance/#plan') },
   { label: 'Portfolio', hint: 'Page', run: () => go('portfolio/') },
   { label: 'Experience', hint: 'Portfolio', run: () => go('portfolio/#experience') },

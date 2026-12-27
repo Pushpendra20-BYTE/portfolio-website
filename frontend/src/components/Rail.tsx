@@ -4,6 +4,7 @@ import { Link } from '../lib/router'
 const chapters = [
   ['universe', 'Universe'],
   ['solar', 'Solar system'],
+  ['yours', 'Your planet'],
   ['air', 'Air'],
   ['water', 'Water'],
   ['dust', 'Dust'],

@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import Chat from './components/Chat'
 import CommandPalette from './components/CommandPalette'
 import Footer from './components/Footer'
 import Header from './components/Header'
@@ -59,6 +60,7 @@ export default function App() {
         <Page route={route} />
       </main>
       <Footer />
+      <Chat route={route} />
       <CommandPalette />
       <Toast />
     </>

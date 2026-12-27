@@ -45,6 +45,18 @@ One canvas (`src/universe/`) sits behind every page. Each page section names the
 
 Scenes: `galaxy`, `solar`, `planet:<project>`, `air`, `ocean`, `deep`, `dust`, `finale`. `data-side` puts the planet right (1) or left (-1); `data-dim` darkens the scene behind text.
 
+## The "your business" preview
+
+`src/components/Preview.tsx` (home and freelance pages) is a small working system made out to the visitor's own business; its wording, sample rows and planet colours are in `src/data/preview.ts`. A link can carry a name, which is handy when writing to a possible client:
+
+```
+/freelance/?for=Sharma%20Traders&type=shop#yours
+```
+
+Types: `shop`, `school`, `clinic`, `factory`, `ngo`, `service`.
+
+Two things stay hidden until they are filled in, in `src/data/content.ts`: `price` on each service, and `reviews` (only real ones, with permission).
+
 ## Forms
 
 The contact form and the project planner post JSON to the Spring Boot backend at `POST /api/contact`. Set its address at build time:

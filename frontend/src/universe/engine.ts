@@ -28,13 +28,15 @@ import {
   WebGLRenderer,
   WebGLRenderTarget,
 } from 'three'
+import { trades } from '../data/preview'
+import { currentLead } from '../lib/lead'
 import { isStill, onStill } from '../lib/still'
 import { mood } from './mood'
 import * as S from './shaders'
 
 type PlanetSpec = { slug: string; orbit: number; size: number; speed: number; phase: number; colors: [string, string, string]; atm: string; band?: number; scale?: number; cloud?: number; ring?: boolean }
 
-/** One planet per project */
+/** One planet per project, and an outermost one for the visitor's own business (see components/Preview.tsx) */
 const PLANETS: PlanetSpec[] = [
   { slug: 'snake', orbit: 7.2, size: 0.62, speed: 0.05, phase: 0.6, colors: ['#0f3d1c', '#2f8f3a', '#c5f06a'], atm: '#7dff8a', scale: 3 },
   { slug: 'ai-image-identifier', orbit: 10.6, size: 0.95, speed: 0.036, phase: 2.5, colors: ['#0b1440', '#5b2bd6', '#33e0ff'], atm: '#6fa8ff', band: 0.45, scale: 2.4 },
@@ -43,6 +45,7 @@ const PLANETS: PlanetSpec[] = [
   { slug: 'stoksetu', orbit: 23.4, size: 2.3, speed: 0.015, phase: 1.15, colors: ['#8a5a34', '#d9a86c', '#f6e3c0'], atm: '#ffd9a0', band: 0.95, scale: 1.6, ring: true },
   { slug: 'stoksetu-website', orbit: 28.6, size: 1.05, speed: 0.011, phase: 4.5, colors: ['#0a4c5c', '#22a6a1', '#c7fff0'], atm: '#7ff5ea', band: 0.8, scale: 1.8 },
   { slug: 'portfolio-platform', orbit: 32.6, size: 0.9, speed: 0.009, phase: 0.05, colors: ['#1c2a78', '#4a6cf0', '#dfe8ff'], atm: '#8fb0ff', band: 0.6, scale: 1.5 },
+  { slug: 'yours', orbit: 38, size: 1.6, speed: 0.007, phase: 2.9, colors: ['#101f6e', '#3d5bff', '#cfe0ff'], atm: '#7fa2ff', scale: 1.9, cloud: 0.6 },
 ]
 
 type State = { w: Vector4; sink: number; dim: number; word: number; solar: number; pos: Vector3; look: Vector3 }
@@ -221,8 +224,9 @@ export function startUniverse(canvas: HTMLCanvasElement, onReady: () => void) {
     space.add(group)
     const path = new BufferGeometry().setFromPoints(Array.from({ length: 160 }, (_, i) => new Vector3(Math.cos((i / 80) * Math.PI) * spec.orbit, 0, Math.sin((i / 80) * Math.PI) * spec.orbit)))
     space.add(new LineLoop(path, orbitMaterial))
-    return { spec, group, body, moons, hot: u.uHot }
+    return { spec, group, body, moons, hot: u.uHot, tint: [u.uC1.value, u.uC2.value, u.uC3.value, u.uAtm.value] }
   })
+  const tone = new Color()
   const planet = (slug: string) => planets.find((p) => p.spec.slug === slug) ?? planets[2]
 
   /* ---- Specks near the lens ---- */
@@ -440,6 +444,9 @@ export function startUniverse(canvas: HTMLCanvasElement, onReady: () => void) {
     last = ms
     if (!still) time.value += dt
 
+    // The visitor's planet takes the colours of their kind of business
+    const wanted = trades.find((t) => t.id === currentLead().trade)
+    planet('yours').tint.forEach((c, i) => c.lerp(tone.setStyle(wanted?.planet[i] ?? '#ffffff', ''), still ? 1 : Math.min(1, dt * 3)))
     for (const p of planets) {
       const angle = p.spec.phase + time.value * p.spec.speed
       p.group.position.set(Math.cos(angle) * p.spec.orbit, Math.sin(angle * 2) * 0.35, Math.sin(angle) * p.spec.orbit)

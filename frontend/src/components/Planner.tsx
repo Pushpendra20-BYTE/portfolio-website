@@ -1,11 +1,15 @@
 import { useState, type FormEvent } from 'react'
 import { planner, services } from '../data/content'
+import { trades } from '../data/preview'
 import { asText, copy, send, whatsappLink, type Message, type SendStatus } from '../lib/actions'
+import { NAME_LENGTH, setLead, useLead } from '../lib/lead'
 import { SendResult } from './Contact'
 import { Copy } from './Icons'
 
 /** Turns a few choices into a written brief, shown live beside the form. */
 export default function Planner({ kind, setKind }: { kind: string; setKind: (id: string) => void }) {
+  const lead = useLead()
+  const business = lead.name.trim()
   const [needs, setNeeds] = useState<string[]>([])
   const [when, setWhen] = useState('')
   const [budget, setBudget] = useState('')
@@ -18,6 +22,7 @@ export default function Planner({ kind, setKind }: { kind: string; setKind: (id:
   const title = services.find((s) => s.id === kind)?.title ?? ''
   const rows: [string, string][] = [
     ['Project', title],
+    ['Business', business && `${business} (${trades.find((t) => t.id === lead.trade)?.label})`],
     ['Needs', needs.join(', ')],
     ['Start', when],
     ['Budget', budget.trim()],
@@ -83,16 +88,20 @@ export default function Planner({ kind, setKind }: { kind: string; setKind: (id:
           <textarea id="p-about" rows={3} maxLength={1000} value={about} onChange={(e) => setAbout(e.target.value)} />
         </label>
         <label className="field">
+          Business name
+          <input id="p-business" maxLength={NAME_LENGTH} autoComplete="organization" value={lead.name} onChange={(e) => setLead({ name: e.target.value })} />
+        </label>
+        <label className="field">
           Budget, if you have one in mind
           <input id="p-budget" maxLength={80} value={budget} onChange={(e) => setBudget(e.target.value)} />
         </label>
         <div className="two">
           <label className="field">
-            Your name
+            Your name, for email
             <input id="p-name" required maxLength={100} autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} />
           </label>
           <label className="field">
-            Email
+            Your email
             <input id="p-email" type="email" required maxLength={200} autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} />
           </label>
         </div>
@@ -108,17 +117,17 @@ export default function Planner({ kind, setKind }: { kind: string; setKind: (id:
             </div>
           ))}
         </dl>
-        <button className="btn btn-main" disabled={status === 'sending'}>
-          {status === 'sending' ? 'Sending' : 'Send brief'}
+        {wa && (
+          <a className="btn btn-main" href={wa} target="_blank" rel="noreferrer">
+            Send on WhatsApp
+          </a>
+        )}
+        <button className={wa ? 'btn btn-line' : 'btn btn-main'} disabled={status === 'sending'}>
+          {status === 'sending' ? 'Sending' : 'Send brief by email'}
         </button>
         <button type="button" className="btn btn-line" onClick={() => void copy(brief.message ? asText(brief).trim() : 'Project brief', 'Brief copied')}>
           <Copy /> Copy it
         </button>
-        {wa && (
-          <a className="btn btn-line" href={wa} target="_blank" rel="noreferrer">
-            Send on WhatsApp
-          </a>
-        )}
         <SendResult status={status} message={sent} />
       </aside>
     </form>
