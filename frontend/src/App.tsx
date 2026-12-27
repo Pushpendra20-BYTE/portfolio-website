@@ -5,6 +5,7 @@ import Header from './components/Header'
 import Toast from './components/Toast'
 import { projects } from './data/content'
 import routes from './data/routes.json'
+import Universe from './universe/Universe'
 import { useRoute } from './lib/router'
 import Freelance from './pages/Freelance'
 import Home from './pages/Home'
@@ -51,6 +52,8 @@ export default function App() {
       <a href="#main" className="skip">
         Skip to content
       </a>
+      <Universe />
+      <div className="lens" aria-hidden />
       <Header route={route} />
       <main id="main" tabIndex={-1}>
         <Page route={route} />

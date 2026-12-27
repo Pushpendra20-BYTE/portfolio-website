@@ -1,6 +1,6 @@
 # Portfolio frontend
 
-Website of Pushpendra Singh Rathore: freelance services for clients and a portfolio for hiring teams. React 19, TypeScript and Vite, with hand-written CSS and no UI or animation library.
+Website of Pushpendra Singh Rathore: freelance services for clients and a portfolio for hiring teams. React 19, TypeScript and Vite, Three.js, and hand-written CSS.
 
 ## Run
 
@@ -16,7 +16,7 @@ npm run lint
 
 | Address | File | For |
 |---|---|---|
-| `/` | `src/pages/Home.tsx` | Everyone: the 3D showcase, two paths, selected work |
+| `/` | `src/pages/Home.tsx` | Everyone: the film, from universe to dust |
 | `/freelance/` | `src/pages/Freelance.tsx` | Clients: services, process, project planner, FAQ |
 | `/portfolio/` | `src/pages/Portfolio.tsx` | Recruiters: experience, projects, skills, education |
 | `/work/<project>/` | `src/pages/ProjectPage.tsx` | One page per project |
@@ -29,10 +29,21 @@ The build writes a separate HTML file for each address. When you add a project, 
 |---|---|
 | Text, projects, services, FAQ, process | `src/data/content.ts` |
 | WhatsApp button | `profile.whatsapp` in `src/data/content.ts` (empty hides it) |
-| Projects in the 3D showcase | `items` in `src/components/Showcase.tsx` |
+| Projects the camera stops at | `stops` in `src/pages/Home.tsx` |
+| Planets (colour, size, orbit) | `PLANETS` in `src/universe/engine.ts` |
 | Colours and layout | `src/index.css` |
 | Resume and certificates | `public/docs/` |
 | Images | `public/media/` |
+
+## The 3D scene
+
+One canvas (`src/universe/`) sits behind every page. Each page section names the scene it wants, and scrolling moves the camera between them:
+
+```html
+<section data-scene="planet:hrms" data-side="1" data-dim="0.3">
+```
+
+Scenes: `galaxy`, `solar`, `planet:<project>`, `air`, `ocean`, `deep`, `dust`, `finale`. `data-side` puts the planet right (1) or left (-1); `data-dim` darkens the scene behind text.
 
 ## Forms
 

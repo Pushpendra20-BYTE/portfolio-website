@@ -2,7 +2,6 @@ import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react'
 import { profile, projects, socials } from '../data/content'
 import { copyEmail } from '../lib/actions'
 import { go } from '../lib/router'
-import { toggleTheme } from '../lib/theme'
 import { Search } from './Icons'
 
 type Command = { label: string; hint: string; run: () => void }
@@ -19,7 +18,6 @@ const commands: Command[] = [
   ...projects.map((p) => ({ label: p.title, hint: 'Project', run: () => go(`work/${p.slug}/`) })),
   { label: 'Open resume', hint: 'PDF', run: visit(profile.resume) },
   { label: 'Copy email address', hint: 'Action', run: () => void copyEmail() },
-  { label: 'Switch light or dark theme', hint: 'Action', run: () => toggleTheme() },
   ...socials.map((s) => ({ label: s.label, hint: 'Profile', run: visit(s.href) })),
 ]
 

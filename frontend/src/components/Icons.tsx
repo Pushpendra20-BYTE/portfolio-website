@@ -104,3 +104,13 @@ export const Database = (p: P) => (
     <path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3" />
   </svg>
 )
+export const SoundOn = (p: P) => (
+  <svg viewBox="0 0 24 24" {...base} {...p}>
+    <path d="M4 10v4h4l5 4V6l-5 4H4ZM16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11" />
+  </svg>
+)
+export const SoundOff = (p: P) => (
+  <svg viewBox="0 0 24 24" {...base} {...p}>
+    <path d="M4 10v4h4l5 4V6l-5 4H4ZM17 10l4 4M21 10l-4 4" />
+  </svg>
+)

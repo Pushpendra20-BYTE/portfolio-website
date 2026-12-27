@@ -43,7 +43,7 @@ export default function Contact({ reason = 0, title = 'Tell me what you need.', 
   }
 
   return (
-    <section id="contact" className="band glow">
+    <section id="contact" className="band" data-scene="dust" data-dim="0.45">
       <div className="wrap split">
         <div>
           <h2>{title}</h2>

@@ -1,7 +1,7 @@
 import { ArrowRight, ArrowUpRight, GitHub } from '../components/Icons'
 import Architecture from '../components/Architecture'
 import Shot from '../components/Shot'
-import { Window } from '../components/Showcase'
+import Window from '../components/Window'
 import { projects, type Project } from '../data/content'
 import { Link } from '../lib/router'
 
@@ -10,7 +10,8 @@ export default function ProjectPage({ project: p }: { project: Project }) {
   return (
     <>
       <article>
-        <header className="wrap project-head">
+        <header className="project-head" data-scene={`planet:${p.slug}`} data-side="1">
+          <div className="wrap">
           <Link to="portfolio/#projects" className="muted">
             All projects
           </Link>
@@ -33,13 +34,15 @@ export default function ProjectPage({ project: p }: { project: Project }) {
               )}
             </div>
           )}
+          </div>
         </header>
-        <div className="project-shot">
+        <div className="project-shot" data-scene={`planet:${p.slug}`} data-side="-1" data-dim="0.3">
           <div className="wrap">
             {p.slug === 'stoksetu' ? <Architecture /> : <Window title={p.title}><Shot p={p} eager /></Window>}
           </div>
         </div>
-        <div className="wrap band split even">
+        <div className="band" data-scene="deep" data-dim="0.25">
+        <div className="wrap split even">
           <section>
             <h2>What it does</h2>
             <ul className="points">
@@ -58,20 +61,23 @@ export default function ProjectPage({ project: p }: { project: Project }) {
             <p className="stack">{p.stack.join(', ')}</p>
           </section>
         </div>
+        </div>
       </article>
-      <section className="doors wrap" aria-label="Where next">
-        <Link to="freelance/#plan" className="door door-a">
+      <section className="wrap band" aria-label="Where next" data-scene={`planet:${next.slug}`} data-side="0" data-dim="0.2">
+        <div className="doors">
+        <Link to="freelance/#plan" className="door">
           <h2>Need something like this?</h2>
           <span className="more">
             Plan your project <ArrowRight />
           </span>
         </Link>
-        <Link to={`work/${next.slug}/`} className="door door-b">
+        <Link to={`work/${next.slug}/`} className="door">
           <h2>Next: {next.title}</h2>
           <span className="more">
             {next.kind} <ArrowRight />
           </span>
         </Link>
+        </div>
       </section>
     </>
   )

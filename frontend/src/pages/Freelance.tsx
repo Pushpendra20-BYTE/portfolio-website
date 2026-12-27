@@ -1,9 +1,8 @@
 import { useState } from 'react'
-import Aurora from '../components/Aurora'
 import { ArrowRight, Check } from '../components/Icons'
 import Planner from '../components/Planner'
 import Shot from '../components/Shot'
-import { Window } from '../components/Showcase'
+import Window from '../components/Window'
 import { faqs, process as steps, profile, projects, services } from '../data/content'
 import { go, Link } from '../lib/router'
 
@@ -20,8 +19,7 @@ export default function Freelance() {
 
   return (
     <>
-      <section className="band page-hero">
-        <Aurora />
+      <section className="band page-hero" data-scene="air" data-dim="0.34">
         <div className="wrap page-hero-grid">
           <div>
           <h1>Software made for the way your business already works.</h1>
@@ -48,7 +46,7 @@ export default function Freelance() {
         </div>
       </section>
 
-      <section id="services" className="band">
+      <section id="services" className="band" data-scene="ocean" data-dim="0.35">
         <div className="wrap">
           <h2>What I can build for you</h2>
           <div className="services">
@@ -95,7 +93,7 @@ export default function Freelance() {
         </div>
       </section>
 
-      <section id="process" className="band tint">
+      <section id="process" className="band" data-scene="deep">
         <div className="wrap">
           <h2>How a project runs</h2>
           <ol className="steps">
@@ -109,7 +107,7 @@ export default function Freelance() {
         </div>
       </section>
 
-      <section id="plan" className="band">
+      <section id="plan" className="band" data-scene="dust" data-dim="0.5">
         <div className="wrap">
           <h2>Plan your project</h2>
           <p className="lead">Pick what fits and your brief writes itself. Only your name, email and the type of project are needed.</p>
@@ -117,7 +115,7 @@ export default function Freelance() {
         </div>
       </section>
 
-      <section id="faq" className="band tint">
+      <section id="faq" className="band" data-scene="galaxy" data-dim="0.3">
         <div className="wrap split">
           <div>
             <h2>Before you ask</h2>

@@ -1,5 +1,4 @@
 import Architecture from '../components/Architecture'
-import Aurora from '../components/Aurora'
 import Contact from '../components/Contact'
 import { ArrowRight, ArrowUpRight, Download } from '../components/Icons'
 import { Clock, Repos } from '../components/Now'
@@ -18,8 +17,7 @@ const sections = [
 export default function Portfolio() {
   return (
     <>
-      <section id="about" className="profile-hero">
-        <Aurora />
+      <section id="about" className="profile-hero" data-scene="galaxy" data-side="1" data-dim="0.1">
         <div className="wrap profile">
         <div>
           <h1>{profile.role}</h1>
@@ -56,7 +54,7 @@ export default function Portfolio() {
         </div>
       </nav>
 
-      <section id="experience" className="band">
+      <section id="experience" className="band" data-scene="solar" data-dim="0.7">
         <div className="wrap">
           <h2>Experience</h2>
           {experience.map((j) => (
@@ -84,7 +82,7 @@ export default function Portfolio() {
         </div>
       </section>
 
-      <section id="work" className="band glow">
+      <section id="work" className="band" data-scene="planet:stoksetu" data-side="1" data-dim="0.62">
         <div className="wrap">
           <h2>
             {erp.title}: {erp.subtitle}
@@ -121,7 +119,7 @@ export default function Portfolio() {
         </div>
       </section>
 
-      <section id="projects" className="band">
+      <section id="projects" className="band" data-scene="air" data-dim="0.45">
         <div className="wrap">
           <h2>Projects</h2>
           <div className="cards">
@@ -133,7 +131,7 @@ export default function Portfolio() {
         </div>
       </section>
 
-      <section id="skills" className="band tint">
+      <section id="skills" className="band" data-scene="ocean" data-dim="0.4">
         <div className="wrap">
           <h2>Skills</h2>
           <dl className="skills">
@@ -147,7 +145,7 @@ export default function Portfolio() {
         </div>
       </section>
 
-      <section id="education" className="band">
+      <section id="education" className="band" data-scene="deep" data-dim="0.2">
         <div className="wrap split even">
           <div>
             <h2>Education</h2>

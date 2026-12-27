@@ -2,8 +2,8 @@ import { useEffect, useState } from 'react'
 import { profile } from '../data/content'
 import { openPalette } from '../lib/actions'
 import { href, Link } from '../lib/router'
-import { useTheme } from '../lib/theme'
-import { Close, Menu, Moon, Search, Sun } from './Icons'
+import { setSound } from '../universe/sound'
+import { Close, Menu, Search, SoundOff, SoundOn } from './Icons'
 
 const links = [
   { to: 'freelance/', label: 'Freelance' },
@@ -12,7 +12,7 @@ const links = [
 ]
 
 export default function Header({ route }: { route: string }) {
-  const { theme, toggle } = useTheme()
+  const [sound, setSoundOn] = useState(false)
   const [open, setOpen] = useState(false)
 
   useEffect(() => {
@@ -55,8 +55,15 @@ export default function Header({ route }: { route: string }) {
           <button className="icon-btn hide-s" onClick={openPalette} aria-label="Search the site (Ctrl+K)" title="Search (Ctrl+K)">
             <Search />
           </button>
-          <button className="icon-btn" onClick={toggle} aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}>
-            {theme === 'dark' ? <Sun /> : <Moon />}
+          <button className="icon-btn" aria-pressed={sound}
+            aria-label="Ambient sound"
+            title={sound ? 'Sound on' : 'Sound off'}
+            onClick={() => {
+              setSound(!sound)
+              setSoundOn(!sound)
+            }}
+          >
+            {sound ? <SoundOn /> : <SoundOff />}
           </button>
           <Link to={contact} className="btn btn-main btn-s" onClick={() => setOpen(false)}>
             Let’s talk
