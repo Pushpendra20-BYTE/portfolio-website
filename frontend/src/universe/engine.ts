@@ -291,6 +291,7 @@ export function startUniverse(canvas: HTMLCanvasElement, onReady: () => void) {
   let stations: Station[] = []
   let labels: { el: HTMLElement; slug: string; w: number; h: number; x: number; y: number }[] = []
   let ceiling = 0
+  let tagsShown = true
   const measure = () => {
     const half = window.innerHeight / 2
     stations = [...document.querySelectorAll<HTMLElement>('[data-scene]')].map((el) => {
@@ -306,6 +307,7 @@ export function startUniverse(canvas: HTMLCanvasElement, onReady: () => void) {
       }
     })
     labels = [...document.querySelectorAll<HTMLElement>('[data-planet]')].map((el) => ({ el, slug: el.dataset.planet ?? '', w: el.offsetWidth, h: el.offsetHeight, x: 0, y: 0 }))
+    tagsShown = true
     // Name tags keep below the heading, which stays in place while they move
     const heading = labels[0]?.el.closest('section')?.querySelector<HTMLElement>('.scene-text')
     ceiling = heading ? parseFloat(getComputedStyle(heading).top) + heading.offsetHeight + 10 : 0
@@ -440,6 +442,10 @@ export function startUniverse(canvas: HTMLCanvasElement, onReady: () => void) {
   let speed = 0
   let slow = 0
   let frames = 0
+  let late = 0
+  let before = 0
+  let settled = false
+  let steady = false
   let id = 0
 
   const render = (ms: number) => {
@@ -457,7 +463,10 @@ export function startUniverse(canvas: HTMLCanvasElement, onReady: () => void) {
       p.group.scale.setScalar(Math.max(0.001, clamp01((150 - now.pos.length()) / 60)))
       p.body.rotation.y = time.value * 0.07 + p.spec.phase
       p.hot.value += ((p.spec.slug === hovered ? 0.8 : 0) - p.hot.value) * (still ? 1 : Math.min(1, dt * 7))
+      const close = p.moons.length > 0 && p.group.position.distanceToSquared(now.pos) < 3600
       p.moons.forEach((m, i) => {
+        m.visible = close
+        if (!close) return
         const t = time.value * (0.12 + i * 0.013) + i * 2.1
         const r = p.spec.size * (2.5 + (i % 4) * 0.24)
         m.position.set(Math.cos(t) * r, Math.sin(t * 1.7 + i) * 0.25, Math.sin(t) * r)
@@ -557,30 +566,46 @@ export function startUniverse(canvas: HTMLCanvasElement, onReady: () => void) {
 
     // Name tags follow their planets
     const shown = clamp01(now.solar * 2.2 - 1.2) * clamp01(w.x * 2 - 1)
-    for (const l of labels) {
-      view.copy(planet(l.slug).group.position)
-      view.y -= planet(l.slug).spec.size * 1.25
-      view.project(camera)
-      l.x = Math.min(canvas.clientWidth - l.w / 2 - 8, Math.max(l.w / 2 + 8, ((view.x + 1) / 2) * canvas.clientWidth))
-      l.y = Math.max(ceiling, ((1 - view.y) / 2) * canvas.clientHeight + 4)
+    // Touching the page's styles costs a phone real time, so only while the names are to be seen
+    if (shown > 0.01 || tagsShown) {
+      tagsShown = shown > 0.01
+      for (const l of labels) {
+        view.copy(planet(l.slug).group.position)
+        view.y -= planet(l.slug).spec.size * 1.25
+        view.project(camera)
+        l.x = Math.min(canvas.clientWidth - l.w / 2 - 8, Math.max(l.w / 2 + 8, ((view.x + 1) / 2) * canvas.clientWidth))
+        l.y = Math.max(ceiling, ((1 - view.y) / 2) * canvas.clientHeight + 4)
+      }
+      // ...and never cover one another: from the top down, each makes room for those above it
+      labels.sort((p, q) => p.y - q.y)
+      labels.forEach((l, i) => {
+        for (const o of labels.slice(0, i)) if (Math.abs(l.x - o.x) < (l.w + o.w) / 2 + 6 && l.y < o.y + o.h + 4) l.y = Math.max(l.y, o.y + o.h + 4)
+        l.el.style.transform = `translate(${l.x}px, ${l.y}px) translate(-50%, 0)`
+        l.el.style.opacity = String(shown)
+        l.el.style.visibility = shown > 0.1 ? 'visible' : 'hidden'
+      })
     }
-    // ...and never cover one another: from the top down, each makes room for those above it
-    labels.sort((p, q) => p.y - q.y)
-    labels.forEach((l, i) => {
-      for (const o of labels.slice(0, i)) if (Math.abs(l.x - o.x) < (l.w + o.w) / 2 + 6 && l.y < o.y + o.h + 4) l.y = Math.max(l.y, o.y + o.h + 4)
-      l.el.style.transform = `translate(${l.x}px, ${l.y}px) translate(-50%, 0)`
-      l.el.style.opacity = String(shown)
-      l.el.style.visibility = shown > 0.1 ? 'visible' : 'hidden'
-    })
 
-    // Too slow for a while: lower the resolution, never the content
-    if (!still && raw < 0.5 && frames++ > 40) {
-      slow = slow * 0.95 + raw * 0.05
-      if (slow > 0.03 && quality > 0.55) {
-        quality = Math.max(0.55, quality * 0.8)
-        slow = 0
-        frames = 0
-        resize()
+    // Most frames late for a while: lower the resolution, never the content. A single hiccup doesn't count.
+    // If a step down doesn't help, the limit is elsewhere (a 30 Hz screen, battery saver), so take it back and stop trying:
+    // an even 30 frames a second then looks smoother than an uneven 45. The page itself still scrolls at full speed.
+    if (!still && !settled && raw < 0.5) {
+      frames++
+      slow += raw
+      if (raw > 0.0215) late++
+      if (frames === 90) {
+        const average = slow / frames
+        const smooth = late < 40
+        const helped = !before || smooth || average < before * 0.93
+        if (!helped) {
+          quality /= 0.8
+          steady = true
+        }
+        settled = !helped || (!smooth && quality <= 0.55)
+        if (!smooth && !settled) quality = Math.max(0.55, quality * 0.8)
+        if (!smooth) resize()
+        before = smooth ? 0 : average
+        slow = frames = late = 0
       }
     }
   }
@@ -588,6 +613,7 @@ export function startUniverse(canvas: HTMLCanvasElement, onReady: () => void) {
   const loop = (ms: number) => {
     if (still) return
     id = requestAnimationFrame(loop)
+    if (steady && ms - last < 30) return
     render(ms)
   }
   const request = () => {

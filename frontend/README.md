@@ -77,4 +77,4 @@ Without it, a production build opens the visitor's email app with the message fi
 
 ## Keyboard and motion
 
-`Ctrl K` opens search. The pause button in the header stops all motion and is remembered; until a visitor uses it, the site follows their system's reduced motion setting (`src/lib/still.ts`).
+The mouse wheel is eased with Lenis (`src/lib/smooth.ts`); touch scrolling is left to the phone. On a slow device the scene lowers its own resolution until it runs smoothly. `Ctrl K` opens search. The pause button in the header stops all motion and is remembered; until a visitor uses it, the site follows their system's reduced motion setting (`src/lib/still.ts`).

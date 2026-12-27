@@ -7,6 +7,7 @@ import { projects } from './data/content'
 import routes from './data/routes.json'
 import Universe from './universe/Universe'
 import { useRoute } from './lib/router'
+import { startSmoothScroll } from './lib/smooth'
 import Freelance from './pages/Freelance'
 import Home from './pages/Home'
 import NotFound from './pages/NotFound'
@@ -38,6 +39,8 @@ export default function App() {
     window.addEventListener('pointermove', onMove, { passive: true })
     return () => window.removeEventListener('pointermove', onMove)
   }, [])
+
+  useEffect(startSmoothScroll, [])
 
   // Arriving on a deep link such as /freelance/#plan: the section exists only once React has rendered
   useEffect(() => {

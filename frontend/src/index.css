@@ -390,7 +390,7 @@ details p { padding-bottom: 1.3rem; max-width: 40em; }
   .yours-grid { grid-template-columns: minmax(0, 1fr); }
   .yours-app { margin-inline: 0; }
   /* here the planet is behind the words, not beside them */
-  .yours-text { max-width: 33rem; padding: 1.1rem; border: 1px solid var(--rule); border-radius: 18px; background: rgb(5 7 15 / 0.72); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+  .yours-text { max-width: 33rem; padding: 1.1rem; border: 1px solid var(--rule); border-radius: 18px; background: rgb(5 7 15 / 0.84); }
 }
 @media (max-width: 519px) {
   .mini { padding-inline: 12px; }
@@ -413,6 +413,8 @@ details p { padding-bottom: 1.3rem; max-width: 40em; }
 @media (max-width: 899px) {
   .page-hero { background: linear-gradient(rgb(4 5 10 / 0.62) 70%, transparent); }
   .stop-card, .door { background: rgb(6 9 18 / 0.84); }
+  /* frosted glass over a moving picture is redrawn every frame: too costly for phones */
+  .stop-card, .door, .about { backdrop-filter: none; -webkit-backdrop-filter: none; }
 }
 
 /* ---------- Project page ---------- */
@@ -457,12 +459,13 @@ details p { padding-bottom: 1.3rem; max-width: 40em; }
 }
 /* Text comes into focus as it scrolls in and drifts away as it leaves, where the browser supports it */
 @supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
+  /* not on phones: working these out on every frame of a scroll is what makes slower ones stutter */
+  @media (prefers-reduced-motion: no-preference) and (min-width: 800px) {
     .door, .service, .steps li, .arch, .figures > div, .band h2, .sheet, .slip { animation: enter linear both; animation-timeline: view(); animation-range: entry 0% entry min(100%, 220px); }
     .panel-center > .scene-text, .about { animation: focus linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
     .panel:first-of-type .scene-text { animation: none; }
     @keyframes enter { from { opacity: 0; transform: translateY(34px); } }
-    @keyframes focus { 0%, 12% { opacity: 0; transform: translateY(40px) scale(0.96); filter: blur(12px); } 36%, 68% { opacity: 1; transform: none; filter: none; } 94%, 100% { opacity: 0; transform: translateY(-30px) scale(1.03); filter: blur(10px); } }
+    @keyframes focus { 0%, 12% { opacity: 0; transform: translateY(40px) scale(0.96); } 36%, 68% { opacity: 1; transform: none; } 94%, 100% { opacity: 0; transform: translateY(-30px) scale(1.03); } }
   }
 }
 /* Motion off: by the pause button, or by the visitor's system setting (see lib/still.ts) */

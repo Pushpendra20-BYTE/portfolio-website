@@ -1,6 +1,7 @@
 import { useSyncExternalStore, type AnchorHTMLAttributes, type MouseEvent } from 'react'
 import { flushSync } from 'react-dom'
 import { reducedMotion } from './actions'
+import { glideTo, haltScroll } from './smooth'
 
 /** A small router: real URLs (each one is also a real HTML file in the build) and no page reloads. */
 const BASE = import.meta.env.BASE_URL
@@ -24,7 +25,10 @@ if (!onServer && read() === '' && ['#about', '#work', '#experience', '#projects'
   window.location.replace(`${BASE}portfolio/${window.location.hash}`)
 }
 
-if (!onServer) window.addEventListener('popstate', emit)
+if (!onServer) window.addEventListener('popstate', () => {
+  haltScroll()
+  emit()
+})
 
 export const currentRoute = read
 
@@ -48,13 +52,10 @@ export function go(to: string) {
   const samePage = to.startsWith('#') || path.replace(/^\/|\/$/g, '') === read()
   if (samePage) {
     if (hash) history.replaceState(null, '', `#${hash}`)
-    const target = hash ? document.getElementById(hash) : null
-    const behavior = reducedMotion() ? 'auto' : 'smooth'
-    if (target) target.scrollIntoView({ behavior })
-    else window.scrollTo({ top: 0, behavior })
-    return
+    return glideTo(hash ? document.getElementById(hash) : null)
   }
   const change = () => {
+    haltScroll()
     history.pushState(null, '', href(to))
     flushSync(emit)
     settle(hash)
