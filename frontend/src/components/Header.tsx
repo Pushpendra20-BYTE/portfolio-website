@@ -2,8 +2,9 @@ import { useEffect, useState } from 'react'
 import { profile } from '../data/content'
 import { openPalette } from '../lib/actions'
 import { href, Link } from '../lib/router'
+import { setStill, useStill } from '../lib/still'
 import { setSound } from '../universe/sound'
-import { Close, Menu, Search, SoundOff, SoundOn } from './Icons'
+import { Close, Menu, Pause, Play, Search, SoundOff, SoundOn } from './Icons'
 
 const links = [
   { to: 'freelance/', label: 'Freelance' },
@@ -12,6 +13,7 @@ const links = [
 ]
 
 export default function Header({ route }: { route: string }) {
+  const still = useStill()
   const [sound, setSoundOn] = useState(false)
   const [open, setOpen] = useState(false)
 
@@ -54,6 +56,9 @@ export default function Header({ route }: { route: string }) {
         <div className="header-tools">
           <button className="icon-btn hide-s" onClick={openPalette} aria-label="Search the site (Ctrl+K)" title="Search (Ctrl+K)">
             <Search />
+          </button>
+          <button className="icon-btn" onClick={() => setStill(!still)} aria-label={still ? 'Play motion' : 'Pause motion'} title={still ? 'Play motion' : 'Pause motion'}>
+            {still ? <Play /> : <Pause />}
           </button>
           <button className="icon-btn" aria-pressed={sound}
             aria-label="Ambient sound"

@@ -1,19 +1,18 @@
 import { useEffect, useState } from 'react'
 import { profile } from '../data/content'
-import { reducedMotion } from '../lib/actions'
 
 /** Opening titles: once per visit, never blocks a click or a scroll. */
 export default function Intro() {
-  const [on, setOn] = useState(() => {
-    try {
-      return !reducedMotion() && !sessionStorage.getItem('psr-intro')
-    } catch {
-      return false
-    }
-  })
+  // The page's own script marks <html> before the first paint; without that mark this stays hidden
+  const [on, setOn] = useState(true)
   useEffect(() => {
     if (!on) return
-    const end = () => setOn(false)
+    const root = document.documentElement
+    const end = () => {
+      root.classList.remove('opening')
+      setOn(false)
+    }
+    if (!root.classList.contains('opening')) return end()
     const t = setTimeout(end, 3400)
     window.addEventListener('wheel', end, { passive: true, once: true })
     window.addEventListener('pointerdown', end, { once: true })

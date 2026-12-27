@@ -17,11 +17,16 @@ function cached(): Repo[] | null {
 
 /** Public repos, most recently pushed first. Cached for the session so reloads don't spend the API quota. */
 function useRepos() {
-  const [repos, setRepos] = useState<Repo[] | null>(cached)
+  const [repos, setRepos] = useState<Repo[] | null>(null)
   const [failed, setFailed] = useState(false)
   const have = repos !== null
   useEffect(() => {
     if (have) return
+    const saved = cached()
+    if (saved) {
+      queueMicrotask(() => setRepos(saved))
+      return
+    }
     const ctrl = new AbortController()
     fetch('https://api.github.com/users/Pushpendra20-BYTE/repos?sort=pushed&per_page=12', { signal: ctrl.signal })
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
@@ -45,12 +50,13 @@ function useRepos() {
 const date = (iso: string) => new Date(iso).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
 
 export function Clock() {
-  const [now, setNow] = useState(() => new Date())
+  const [now, setNow] = useState<Date | null>(null)
   useEffect(() => {
+    queueMicrotask(() => setNow(new Date()))
     const t = setInterval(() => setNow(new Date()), 5000)
     return () => clearInterval(t)
   }, [])
-  return <>{now.toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit', timeZone: profile.timezone })}</>
+  return <>{now ? `, ${now.toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit', timeZone: profile.timezone })} now` : ''}</>
 }
 
 export function Repos() {

@@ -114,3 +114,13 @@ export const SoundOff = (p: P) => (
     <path d="M4 10v4h4l5 4V6l-5 4H4ZM17 10l4 4M21 10l-4 4" />
   </svg>
 )
+export const Pause = (p: P) => (
+  <svg viewBox="0 0 24 24" {...base} {...p}>
+    <path d="M9 6v12M15 6v12" />
+  </svg>
+)
+export const Play = (p: P) => (
+  <svg viewBox="0 0 24 24" {...base} {...p}>
+    <path d="M8 5.5v13l10-6.5-10-6.5Z" />
+  </svg>
+)

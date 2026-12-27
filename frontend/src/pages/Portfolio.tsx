@@ -38,7 +38,8 @@ export default function Portfolio() {
           <img src={profile.photo} alt={profile.name} width={413} height={531} />
           <figcaption>
             <strong>{profile.name}</strong>
-            {profile.location}, <Clock /> now
+            {profile.location}
+            <Clock />
           </figcaption>
         </figure>
         </div>

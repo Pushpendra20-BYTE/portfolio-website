@@ -34,6 +34,14 @@
         ]
       }
     </script>
+    <script>
+      // Opening titles: once per visit, on the home page, and only for visitors who allow motion
+      try {
+        var still = localStorage.getItem('psr-still');
+        if (location.pathname === '%BASE_URL%' && !location.hash && !sessionStorage.getItem('psr-intro') && (still ? still === '0' : !matchMedia('(prefers-reduced-motion: reduce)').matches))
+          document.documentElement.classList.add('opening');
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

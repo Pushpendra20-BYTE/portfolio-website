@@ -4,7 +4,7 @@ export const openPalette = () => window.dispatchEvent(new Event('palette:open'))
 
 export const toast = (message: string) => window.dispatchEvent(new CustomEvent('toast', { detail: message }))
 
-export const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
+export { isStill as reducedMotion } from './still'
 
 export async function copy(text: string, done: string) {
   try {

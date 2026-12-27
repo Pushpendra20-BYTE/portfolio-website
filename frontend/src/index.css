@@ -125,13 +125,14 @@ main { position: relative; overflow-x: clip; }
 ::view-transition-old(universe) { display: none; }
 /* a soft edge around the picture, and bars that close in at the opening */
 .lens { position: fixed; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(120% 90% at 50% 50%, transparent 55%, rgb(0 0 0 / 0.55)); }
-.intro { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; pointer-events: none; overflow: hidden; }
+.intro { display: none; }
+.opening .intro { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; pointer-events: none; overflow: hidden; }
 .intro::before, .intro::after { content: ''; position: absolute; left: 0; right: 0; height: 50.5%; background: #000; animation: bars 3.3s cubic-bezier(0.7, 0, 0.2, 1) both; }
 .intro::before { top: 0; transform-origin: 0 0; }
 .intro::after { bottom: 0; transform-origin: 0 100%; }
 .intro p { position: relative; z-index: 1; padding-inline: 16px; font-family: var(--title); font-weight: 300; font-size: clamp(0.95rem, 2.2vw, 1.7rem); text-transform: uppercase; text-align: center; animation: title 2.9s ease-out both; }
 .panel:first-of-type > * { transition: opacity 1.1s; }
-.intro ~ .panel:first-of-type > * { opacity: 0; }
+.opening .intro ~ .panel:first-of-type > * { opacity: 0; }
 @keyframes bars { 0%, 30% { transform: none; } 55%, 72% { transform: scaleY(0.24); } 100% { transform: scaleY(0); } }
 @keyframes title { 0% { opacity: 0; letter-spacing: 0.1em; } 25%, 60% { opacity: 1; } 100% { opacity: 0; letter-spacing: 0.62em; } }
 
@@ -152,6 +153,7 @@ main { position: relative; overflow-x: clip; }
 /* planet names: a plain list until the scene is running, then each one follows its planet */
 .planet-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 2rem; }
 .planet-tags a { padding: 5px 12px; border: 1px solid var(--rule); border-radius: 99px; background: rgb(4 6 14 / 0.6); font-size: 0.83rem; line-height: 1.4; text-decoration: none; white-space: nowrap; }
+.planet-tags a { transition: background-color 0.25s, color 0.25s; }
 .planet-tags a:hover { background: var(--ink); color: var(--bg); }
 .has-universe .planet-tags a { position: fixed; left: 0; top: 0; z-index: 2; opacity: 0; visibility: hidden; }
 
@@ -438,6 +440,5 @@ details p { padding-bottom: 1.3rem; max-width: 40em; }
     @keyframes focus { 0%, 12% { opacity: 0; transform: translateY(40px) scale(0.96); filter: blur(12px); } 36%, 68% { opacity: 1; transform: none; filter: none; } 94%, 100% { opacity: 0; transform: translateY(-30px) scale(1.03); filter: blur(10px); } }
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; }
-}
+/* Motion off: by the pause button, or by the visitor's system setting (see lib/still.ts) */
+.still *, .still *::before, .still *::after { animation: none !important; transition: none !important; }

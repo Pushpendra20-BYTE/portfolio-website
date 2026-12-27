@@ -55,6 +55,10 @@ VITE_API_URL=https://your-backend.example.com npm run build
 
 Without it, a production build opens the visitor's email app with the message filled in, and offers a copy button. In development the address is `http://localhost:8080`.
 
-## Keyboard
+## Page text in the HTML
 
-`Ctrl K` opens search. All motion turns off when the visitor's system asks for reduced motion.
+`npm run build` also renders every page to plain HTML (`src/entry-server.tsx`, called from `vite.config.ts`), so search engines and AI crawlers can read it without JavaScript. React then takes over the same markup. Because of this, components must not read `window`, storage or the current time while rendering; do that in an effect.
+
+## Keyboard and motion
+
+`Ctrl K` opens search. The pause button in the header stops all motion and is remembered; until a visitor uses it, the site follows their system's reduced motion setting (`src/lib/still.ts`).

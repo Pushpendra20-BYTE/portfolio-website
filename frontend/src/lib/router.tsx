@@ -8,17 +8,25 @@ const listeners = new Set<() => void>()
 const emit = () => listeners.forEach((l) => l())
 
 /** The current route without the base or slashes at the ends: '', 'freelance', 'work/hrms' */
+let serverRoute = ''
+export const setServerRoute = (route: string) => {
+  serverRoute = route
+}
+const onServer = typeof window === 'undefined'
 const read = () => {
+  if (onServer) return serverRoute
   const p = window.location.pathname
   return (p.startsWith(BASE) ? p.slice(BASE.length) : p).replace(/index\.html$/, '').replace(/^\/+|\/+$/g, '')
 }
 
 // Old one-page links (/#projects) now live on the portfolio page
-if (read() === '' && ['#about', '#work', '#experience', '#projects', '#skills', '#now'].includes(window.location.hash)) {
+if (!onServer && read() === '' && ['#about', '#work', '#experience', '#projects', '#skills', '#now'].includes(window.location.hash)) {
   history.replaceState(null, '', `${BASE}portfolio/${window.location.hash}`)
 }
 
-window.addEventListener('popstate', emit)
+if (!onServer) window.addEventListener('popstate', emit)
+
+export const currentRoute = read
 
 export const href = (to: string) => BASE + to
 
@@ -69,7 +77,7 @@ export const useRoute = () =>
   useSyncExternalStore((cb) => {
     listeners.add(cb)
     return () => listeners.delete(cb)
-  }, read)
+  }, read, read)
 
 export function Link({ to, onClick, ...rest }: { to: string } & Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'href'>) {
   return (

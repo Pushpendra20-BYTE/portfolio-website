@@ -28,6 +28,7 @@ import {
   WebGLRenderer,
   WebGLRenderTarget,
 } from 'three'
+import { isStill, onStill } from '../lib/still'
 import { mood } from './mood'
 import * as S from './shaders'
 
@@ -51,7 +52,8 @@ const ease = (x: number) => x * x * (3 - 2 * x)
 
 type Station = { scene: string; side: number; dim: number; from: number; to: number }
 
-export function startUniverse(canvas: HTMLCanvasElement, still: boolean, onReady: () => void) {
+export function startUniverse(canvas: HTMLCanvasElement, onReady: () => void) {
+  let still = isStill()
   const renderer = new WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' })
   renderer.autoClear = false
   renderer.debug.checkShaderErrors = import.meta.env.DEV
@@ -71,6 +73,9 @@ export function startUniverse(canvas: HTMLCanvasElement, still: boolean, onReady
     uDim: { value: 0 },
     uW: { value: new Vector4(1, 0, 0, 0) },
     uM: { value: new Vector2() },
+    /** Pointer position, and how lively it has been lately */
+    uP: { value: new Vector2() },
+    uE: { value: 0 },
     uCam: { value: new Matrix3() },
   }
   const quad = new PlaneGeometry(2, 2)
@@ -83,9 +88,30 @@ export function startUniverse(canvas: HTMLCanvasElement, still: boolean, onReady
     return { mesh, ready: false }
   })
   const copyScene = new Scene()
-  const copyQuad = new Mesh(quad, new ShaderMaterial({ ...flat, fragmentShader: S.COPY_FRAG, uniforms: { uMap: { value: target.texture }, uT: time } }))
+  const copyQuad = new Mesh(quad, new ShaderMaterial({ ...flat, fragmentShader: S.COPY_FRAG, uniforms: { uMap: { value: target.texture } } }))
   copyQuad.frustumCulled = false
   copyScene.add(copyQuad)
+
+  /* ---- Lens: the finished picture passes through here on its way to the screen ---- */
+  const picture = new WebGLRenderTarget(4, 4, { minFilter: LinearFilter, magFilter: LinearFilter })
+  const soft = () => new WebGLRenderTarget(4, 4, { depthBuffer: false, minFilter: LinearFilter, magFilter: LinearFilter })
+  const [bright, glowMap, flareMap] = [soft(), soft(), soft()]
+  const pass = (fragmentShader: string, uniforms: ShaderMaterial['uniforms']) => {
+    const s = new Scene()
+    const mesh = new Mesh(quad, new ShaderMaterial({ ...flat, fragmentShader, uniforms }))
+    mesh.frustumCulled = false
+    s.add(mesh)
+    return { scene: s, uniforms }
+  }
+  const pick = pass(S.BRIGHT_FRAG, { uMap: { value: picture.texture }, uStep: { value: new Vector2() } })
+  const blur = pass(S.BLUR_FRAG, { uMap: { value: bright.texture }, uStep: { value: new Vector2() } })
+  const lens = pass(S.LENS_FRAG, { uMap: { value: picture.texture }, uGlow: { value: glowMap.texture }, uFlare: { value: flareMap.texture }, uT: time, uGain: { value: 1 }, uRush: { value: 0 } })
+  const smear = (from: WebGLRenderTarget, to: WebGLRenderTarget, x: number, y: number) => {
+    blur.uniforms.uMap.value = from.texture
+    ;(blur.uniforms.uStep.value as Vector2).set(x / from.width, y / from.height)
+    renderer.setRenderTarget(to)
+    renderer.render(blur.scene, camera)
+  }
 
   /* ---- Stars and galaxy ---- */
   const space = new Group()
@@ -167,6 +193,7 @@ export function startUniverse(canvas: HTMLCanvasElement, still: boolean, onReady
       uBand: { value: spec.band ?? 0 },
       uScale: { value: spec.scale ?? 2 },
       uCloud: { value: spec.cloud ?? 0 },
+      uHot: { value: 0 },
       uT: time,
       uFade: fade,
     }
@@ -194,7 +221,7 @@ export function startUniverse(canvas: HTMLCanvasElement, still: boolean, onReady
     space.add(group)
     const path = new BufferGeometry().setFromPoints(Array.from({ length: 160 }, (_, i) => new Vector3(Math.cos((i / 80) * Math.PI) * spec.orbit, 0, Math.sin((i / 80) * Math.PI) * spec.orbit)))
     space.add(new LineLoop(path, orbitMaterial))
-    return { spec, group, body, moons }
+    return { spec, group, body, moons, hot: u.uHot }
   })
   const planet = (slug: string) => planets.find((p) => p.spec.slug === slug) ?? planets[2]
 
@@ -210,7 +237,7 @@ export function startUniverse(canvas: HTMLCanvasElement, still: boolean, onReady
   scene.add(specks)
 
   /* ---- The words made of sand ---- */
-  const word = { uF: { value: 0 }, uT: time, uPx: px, uFit: { value: new Vector2(1, 0) } }
+  const word = { uF: { value: 0 }, uT: time, uPx: px, uFit: { value: new Vector2(1, 0) }, uPtr: { value: new Vector2(99, 99) } }
   let words: Points | null = null
   let wordsReady = false
   const makeWords = () => {
@@ -247,7 +274,7 @@ export function startUniverse(canvas: HTMLCanvasElement, still: boolean, onReady
     words.renderOrder = 6
     const made = words
     made.visible = false
-    void prepare(made, null).then(() => {
+    void prepare(made, picture).then(() => {
       scene.add(made)
       wordsReady = true
       if (still && spaceReady) request()
@@ -376,6 +403,10 @@ export function startUniverse(canvas: HTMLCanvasElement, still: boolean, onReady
     renderer.setSize(w, h, false)
     px.value = quality
     const k = quality * (small ? 0.5 : 0.55)
+    const [fw, fh] = [Math.max(2, Math.round(w * quality)), Math.max(2, Math.round(h * quality))]
+    picture.setSize(fw, fh)
+    for (const t of [bright, glowMap, flareMap]) t.setSize(Math.ceil(fw / 4), Math.ceil(fh / 4))
+    ;(pick.uniforms.uStep.value as Vector2).set(2 / fw, 2 / fh)
     target.setSize(Math.max(2, Math.round(w * k)), Math.max(2, Math.round(h * k)))
     camera.aspect = w / h
     camera.updateProjectionMatrix()
@@ -384,7 +415,14 @@ export function startUniverse(canvas: HTMLCanvasElement, still: boolean, onReady
   }
 
   const mouse = new Vector2()
-  const onMove = (e: PointerEvent) => mouse.set((e.clientX / window.innerWidth) * 2 - 1, 1 - (e.clientY / window.innerHeight) * 2)
+  let hovered = ''
+  let energy = 0
+  const onMove = (e: PointerEvent) => {
+    const [x, y] = [(e.clientX / window.innerWidth) * 2 - 1, 1 - (e.clientY / window.innerHeight) * 2]
+    energy = Math.min(1, energy + Math.hypot(x - mouse.x, y - mouse.y) * 1.6)
+    mouse.set(x, y)
+    hovered = (e.target as Element).closest?.<HTMLElement>('[data-planet]')?.dataset.planet ?? ''
+  }
   const view = new Vector3()
   const colors = { space: new Color('#bcd0ff'), air: new Color('#ffe2d0'), ocean: new Color('#a8f4ff'), dust: new Color('#ffb066') }
   let spaceReady = false
@@ -407,6 +445,7 @@ export function startUniverse(canvas: HTMLCanvasElement, still: boolean, onReady
       p.group.position.set(Math.cos(angle) * p.spec.orbit, Math.sin(angle * 2) * 0.35, Math.sin(angle) * p.spec.orbit)
       p.group.scale.setScalar(Math.max(0.001, clamp01((150 - now.pos.length()) / 60)))
       p.body.rotation.y = time.value * 0.07 + p.spec.phase
+      p.hot.value += ((p.spec.slug === hovered ? 0.8 : 0) - p.hot.value) * (still ? 1 : Math.min(1, dt * 7))
       p.moons.forEach((m, i) => {
         const t = time.value * (0.12 + i * 0.013) + i * 2.1
         const r = p.spec.size * (2.5 + (i % 4) * 0.24)
@@ -433,6 +472,9 @@ export function startUniverse(canvas: HTMLCanvasElement, still: boolean, onReady
     now.solar += (goal.solar - now.solar) * k
     world.uM.value.lerp(mouse, still ? 0 : k * 0.5)
     const m = world.uM.value
+    energy *= Math.exp(-dt * 0.9)
+    world.uP.value.lerp(mouse, still ? 1 : Math.min(1, dt * 9))
+    world.uE.value = still ? 0 : energy
 
     // Fast scrolling widens the lens for a sense of speed
     const v = dt ? Math.abs(window.scrollY - lastScroll) / dt / window.innerHeight : 0
@@ -479,15 +521,28 @@ export function startUniverse(canvas: HTMLCanvasElement, still: boolean, onReady
     if (words && wordsReady) words.visible = now.word > 0.01
     const wide = 2 * Math.tan((camera.fov * Math.PI) / 360) * 10 * camera.aspect
     word.uFit.value.set(Math.min(wide * 0.92, 13), 0.6)
+    if (!still) word.uPtr.value.set((world.uP.value.x * wide) / 2, (world.uP.value.y * wide) / 2 / camera.aspect)
 
     renderer.setRenderTarget(target)
     renderer.clear()
     renderer.render(worldScene, camera)
-    renderer.setRenderTarget(null)
+    renderer.setRenderTarget(picture)
     renderer.clear()
     renderer.render(copyScene, camera)
     renderer.clearDepth()
     renderer.render(scene, camera)
+    renderer.setRenderTarget(bright)
+    renderer.render(pick.scene, camera)
+    smear(bright, flareMap, 1.6, 0)
+    smear(flareMap, glowMap, 0, 1.6)
+    // The flare is the same light, stretched much further sideways
+    smear(bright, flareMap, 7, 0)
+    // The open skies already carry a bright sun, so they need far less glow than space
+    const sky = Math.min(1, world.uW.value.y + world.uW.value.z)
+    lens.uniforms.uGain.value = (1 - now.dim * 0.6) * (1 - sky * 0.8)
+    lens.uniforms.uRush.value = still ? 0 : Math.min(speed, 4) / 4
+    renderer.setRenderTarget(null)
+    renderer.render(lens.scene, camera)
 
     // Name tags follow their planets
     const shown = clamp01(now.solar * 2.2 - 1.2) * clamp01(w.x * 2 - 1)
@@ -513,6 +568,7 @@ export function startUniverse(canvas: HTMLCanvasElement, still: boolean, onReady
   }
 
   const loop = (ms: number) => {
+    if (still) return
     id = requestAnimationFrame(loop)
     render(ms)
   }
@@ -530,7 +586,18 @@ export function startUniverse(canvas: HTMLCanvasElement, still: boolean, onReady
   const swaps = new MutationObserver(measure)
   if (main) swaps.observe(main, { childList: true })
   window.addEventListener('pointermove', onMove, { passive: true })
-  if (still) window.addEventListener('scroll', request, { passive: true })
+  const onScroll = () => {
+    if (still && started) request()
+  }
+  window.addEventListener('scroll', onScroll, { passive: true })
+  // The pause button in the header
+  const unwatch = onStill(() => {
+    still = isStill()
+    if (!started) return
+    cancelAnimationFrame(id)
+    last = performance.now()
+    id = requestAnimationFrame(still ? render : loop)
+  })
   resize()
   void document.fonts.load('500 150px Jost').then(makeWords, makeWords)
 
@@ -549,14 +616,14 @@ export function startUniverse(canvas: HTMLCanvasElement, still: boolean, onReady
     aim()
     // The world this page opens on comes first
     const order = [0, 1, 2, 3].sort((i, j) => goal.w.getComponent(j) - goal.w.getComponent(i))
-    await Promise.all([prepare(worlds[order[0]].mesh, target), prepare(copyScene, null)])
+    await Promise.all([prepare(worlds[order[0]].mesh, target), prepare(copyScene, picture), prepare(pick.scene, bright), prepare(blur.scene, glowMap), prepare(lens.scene, null)])
     if (stopped) return
     worlds[order[0]].ready = true
     last = performance.now()
     if (still) request()
     else id = requestAnimationFrame(loop)
     onReady()
-    await prepare(scene, null)
+    await prepare(scene, picture)
     spaceReady = true
     specks.visible = true
     if (still) request()
@@ -577,7 +644,8 @@ export function startUniverse(canvas: HTMLCanvasElement, still: boolean, onReady
     layout.disconnect()
     swaps.disconnect()
     window.removeEventListener('pointermove', onMove)
-    window.removeEventListener('scroll', request)
+    window.removeEventListener('scroll', onScroll)
+    unwatch()
     renderer.dispose()
   }
 }

@@ -10,7 +10,7 @@ float fbm3(vec3 p){float a=.5,s=0.;for(int i=0;i<3;i++){s+=a*n3(p);p=p*2.1+vec3(
 export const QUAD_VERT = `varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,1.,1.);}`
 
 const WORLD_HEAD = `precision highp float;
-varying vec2 vUv;uniform float uA,uT,uSink,uDim;uniform vec4 uW;uniform vec2 uM;uniform mat3 uCam;
+varying vec2 vUv;uniform float uA,uT,uSink,uDim;uniform vec4 uW;uniform vec2 uM,uP;uniform float uE;uniform mat3 uCam;
 ${NOISE}
 const vec3 SUN=vec3(.2391,.1196,-.9636);
 `
@@ -35,7 +35,12 @@ void main(){
  * One shader each, so that a graphics card can prepare them in the background instead of all at once.
  */
 export const WORLDS = [
-  world(`vec3 space(vec3 rd){
+  world(`// Now and then, a shooting star
+vec3 comet(vec2 u){float k=floor(uT/5.5),f=fract(uT/5.5)*4.2;if(f>1.)return vec3(0.);
+  vec2 a=vec2(h3(vec3(k,1.,2.))*2.4-.8,.45+h3(vec3(k,5.,3.))*.5),v=normalize(vec2(-1.,-.32-h3(vec3(k,2.,7.))*.4));
+  vec2 d=u-(a+v*f*1.5);float t=clamp(-dot(d,v),0.,.55);float w=length(d+v*t);
+  return vec3(.75,.86,1.)*exp(-w*(260.+t*500.))*(1.-t/.55)*sin(f*3.1416)*1.5+vec3(.4,.6,1.)*exp(-dot(d,d)*1800.)*sin(f*3.1416);}
+vec3 space(vec3 rd){
   vec3 p=rd*2.1+vec3(0.,0.,uT*.006);
   float w=fbm(p),f=fbm(p*1.3+w*1.9);
   float band=exp(-pow(rd.y*1.7+(w-.5)*1.5,2.)*3.2);
@@ -44,7 +49,7 @@ export const WORLDS = [
   c+=vec3(.95,.28,.42)*pow(max(w-.42,0.),1.6)*2.2*band;
   c+=vec3(.05,.55,.65)*pow(max(f-.52,0.),1.7)*2.4;
   return c;}
-`, 'x', 'space(normalize(uCam*vec3(u*.62,-1.)))'),
+`, 'x', '(space(normalize(uCam*vec3(u*.62,-1.)))+comet(u))'),
   world(`${SKY}vec3 air(vec2 u){
   vec3 rd=normalize(vec3(u.x+uM.x*.12,u.y-.12+uM.y*.08,-1.35));
   vec3 c=sky(rd);
@@ -61,7 +66,9 @@ export const WORLDS = [
   }
   return c*.92;}
 `, 'y', 'air(u)'),
-  world(`${SKY}float sea(vec2 q){return fbm3(vec3(q*vec2(.8,1.25),uT*.33));}
+  world(`${SKY}vec2 gP;
+// Swell, plus rings spreading from the pointer
+float sea(vec2 q){float d=length(q-gP);return fbm3(vec3(q*vec2(.8,1.25),uT*.33))+sin(d*8.-uT*7.)*exp(-d*.85)*.15*uE;}
 vec3 ocean(vec2 u){
   float L=mix(-1.35,1.45,uSink)+(n3(vec3(u.x*1.6,uT*.8,0.))-.5)*.20+(n3(vec3(u.x*5.,uT*1.4,4.))-.5)*.05;
   vec3 c;
@@ -70,6 +77,7 @@ vec3 ocean(vec2 u){
     c=sky(rd);
     if(rd.y<0.){
       float d=-1./min(rd.y,-.010);vec2 q=rd.xz*d;q.y-=uT*.35;
+      vec3 pr=vec3(uP.x*uA+uM.x*.08,min(uP.y-.02+uM.y*.05,-.12),-1.35);gP=pr.xz/-pr.y;gP.y-=uT*.35;
       float e=.09,a=sea(q),k=1.6/(1.+d*.10);
       vec3 n=normalize(vec3((a-sea(q+vec2(e,0.)))/e*k,1.,(a-sea(q+vec2(0.,e)))/e*k));
       vec3 r=reflect(rd,n);r.y=abs(r.y);
@@ -109,14 +117,26 @@ vec3 ocean(vec2 u){
 `, 'w', 'dust(u)'),
 ]
 
-export const COPY_FRAG = `precision highp float;varying vec2 vUv;uniform sampler2D uMap;uniform float uT;
+export const COPY_FRAG = `precision highp float;varying vec2 vUv;uniform sampler2D uMap;void main(){gl_FragColor=texture2D(uMap,vUv);}`
+
+/* The lens: bright areas bleed into a soft glow and a thin horizontal flare, as on anamorphic film */
+export const BRIGHT_FRAG = `precision highp float;varying vec2 vUv;uniform sampler2D uMap;uniform vec2 uStep;
+void main(){vec3 c=vec3(0.);for(int x=0;x<2;x++)for(int y=0;y<2;y++)c+=texture2D(uMap,vUv+(vec2(float(x),float(y))-.5)*uStep).rgb*.25;
+float l=max(c.r,max(c.g,c.b));gl_FragColor=vec4(c*smoothstep(.62,1.,l),1.);}`
+export const BLUR_FRAG = `precision highp float;varying vec2 vUv;uniform sampler2D uMap;uniform vec2 uStep;
+void main(){vec3 c=vec3(0.);float s=0.;for(int i=-6;i<=6;i++){float f=float(i),w=exp(-f*f*.075);c+=texture2D(uMap,vUv+uStep*f).rgb*w;s+=w;}gl_FragColor=vec4(c/s,1.);}`
+export const LENS_FRAG = `precision highp float;varying vec2 vUv;uniform sampler2D uMap,uGlow,uFlare;uniform float uT,uGain,uRush;
 float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
-void main(){vec3 c=texture2D(uMap,vUv).rgb;c+=(h(gl_FragCoord.xy*.37+fract(uT)*7.)-.5)*.035;gl_FragColor=vec4(c,1.);}`
+void main(){vec2 q=vUv-.5;vec2 e=q*dot(q,q)*(.006+uRush*.03);
+vec3 c=vec3(texture2D(uMap,vUv+e).r,texture2D(uMap,vUv).g,texture2D(uMap,vUv-e).b);
+vec3 g=(texture2D(uGlow,vUv).rgb*.62+texture2D(uFlare,vUv).rgb*vec3(.35,.55,1.)*.55)*uGain;
+c=1.-(1.-clamp(c,0.,1.))*(1.-clamp(g,0.,1.));
+c+=(h(gl_FragCoord.xy*.37+fract(uT)*7.)-.5)*.032;gl_FragColor=vec4(c,1.);}`
 
 export const PLANET_VERT = `varying vec3 vN,vP,vW;void main(){vP=normalize(position);vN=normalize(mat3(modelMatrix)*normal);
 vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`
 
-export const PLANET_FRAG = `precision highp float;varying vec3 vN,vP,vW;uniform vec3 uC1,uC2,uC3,uAtm;uniform float uBand,uScale,uT,uFade,uCloud;
+export const PLANET_FRAG = `precision highp float;varying vec3 vN,vP,vW;uniform vec3 uC1,uC2,uC3,uAtm;uniform float uBand,uScale,uT,uFade,uCloud,uHot;
 ${NOISE}
 void main(){
   vec3 N=normalize(vN),V=normalize(cameraPosition-vW),L=normalize(-vW);
@@ -133,7 +153,7 @@ void main(){
   c=mix(c,vec3(.95),cl);
   c=c*(lit*1.25+.018)+sp*vec3(1.,.85,.7)*.5;
   float rim=pow(1.-max(dot(N,V),0.),2.6);
-  c+=uAtm*rim*(smoothstep(-.35,.6,d)*1.15+.05);
+  c+=uAtm*(rim*(smoothstep(-.35,.6,d)*1.15+.05+uHot)+uHot*.16);
   gl_FragColor=vec4(c,uFade);}`
 
 export const HALO_FRAG = `precision highp float;varying vec3 vN,vP,vW;uniform vec3 uAtm;uniform float uFade;
@@ -173,11 +193,12 @@ float ring=smoothstep(.5,.44,d)*smoothstep(.30,.46,d)+smoothstep(.12,.0,length(q
 gl_FragColor=vec4(uC,mix(soft*soft,ring,vB)*vA*uO2);}`
 
 /** Sand that gathers into words */
-export const WORD_VERT = `attribute vec3 aTo;attribute float aS;uniform float uF,uT,uPx;uniform vec2 uFit;varying float vA;varying float vS;
+export const WORD_VERT = `attribute vec3 aTo;attribute float aS;uniform float uF,uT,uPx;uniform vec2 uFit,uPtr;varying float vA;varying float vS;
 void main(){float k=clamp(uF*1.7-aS*.7,0.,1.);k=k*k*(3.-2.*k);
 vec3 to=vec3(aTo.xy*uFit.x,0.)+vec3(0.,uFit.y,-10.);to.xy+=vec2(sin(uT*1.3+aS*40.),cos(uT*1.1+aS*60.))*.018;
 vec3 from=position*vec3(16.,9.,6.)+vec3(-6.+sin(uT*.5+aS*9.)*1.5,0.,-10.);
 vec3 p=mix(from,to,k);p.y+=sin(k*3.14159)*(aS-.4)*2.4;p.x+=sin(k*3.14159)*2.*(aS-.5);
+vec2 away=p.xy-uPtr;float near=exp(-dot(away,away)*(1.1+aS));p.xy+=normalize(away+.0001)*near*(.35+aS*.9)*k;p.y+=near*sin(uT*3.+aS*30.)*.12;
 gl_Position=projectionMatrix*vec4(p,1.);gl_PointSize=max(uPx*(1.3+aS*1.5)*mix(1.3,1.,k),1.);vA=smoothstep(0.,.12,uF)*mix(.35,1.,k);vS=aS;}`
 export const WORD_FRAG = `precision mediump float;varying float vA,vS;
 void main(){float d=length(gl_PointCoord-.5);gl_FragColor=vec4(mix(vec3(1.,.70,.38),vec3(1.,.95,.84),vS),smoothstep(.5,.15,d)*vA);}`
