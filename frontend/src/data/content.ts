@@ -14,7 +14,7 @@ export const profile = {
   resume: at('/docs/Pushpendra_Singh_Rathore_Resume.pdf'),
   photo: at('/media/profile.webp'),
   /** WhatsApp number with country code, digits only (e.g. 919800000000). Leave empty to hide the WhatsApp buttons. */
-  whatsapp: '',
+  whatsapp: '917489078668',
   intro:
     'Java and Spring Boot developer: I build enterprise apps on microservices — REST APIs, PostgreSQL, Docker — with typed React front ends on top, a strong focus on clean code, automated testing and stable releases — and Claude Code as my everyday AI pair programmer.',
 }

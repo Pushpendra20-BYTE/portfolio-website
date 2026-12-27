@@ -33,7 +33,7 @@ export default function Planner({ kind, setKind }: { kind: string; setKind: (id:
       .join('\n'),
   }
   const toggle = (n: string) => setNeeds((all) => (all.includes(n) ? all.filter((x) => x !== n) : [...all, n]))
-  const wa = whatsappLink(asText(brief))
+  const wa = whatsappLink(asText(brief).trim() || 'Hi Pushpendra, I would like to discuss a project.')
 
   const onSubmit = async (e: FormEvent) => {
     e.preventDefault()
