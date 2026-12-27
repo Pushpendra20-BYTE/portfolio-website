@@ -18,10 +18,14 @@ npm run lint
 |---|---|---|
 | `/` | `src/pages/Home.tsx` | Everyone: the film, from universe to dust |
 | `/freelance/` | `src/pages/Freelance.tsx` | Clients: services, process, project planner, FAQ |
-| `/portfolio/` | `src/pages/Portfolio.tsx` | Recruiters: experience, projects, skills, education |
+| `/portfolio/` | `public/portfolio/index.html` | Recruiters: the original portfolio, unchanged |
 | `/work/<project>/` | `src/pages/ProjectPage.tsx` | One page per project |
 
 The build writes a separate HTML file for each address. When you add a project, add it to both `src/data/content.ts` and `src/data/routes.json` (page title and description).
+
+## The portfolio is a ready-made build
+
+`/portfolio/` is the portfolio that was already live (branch `gh-pages`, commit 062d270), copied file by file: `public/portfolio/index.html`, `public/assets/` and `public/favicon.svg`. Nothing in `src/` affects it. Its source is commit a39ec74 on `main`; to change it, build it from there and copy the result again. It expects the site to live under `/portfolio-website/`, which is why that is the default address here, in development too. The rest of the site uses `icon.svg`.
 
 ## What to edit
 

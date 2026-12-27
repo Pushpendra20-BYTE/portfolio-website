@@ -23,7 +23,7 @@ export default function Intro() {
       window.removeEventListener('pointerdown', end)
       window.removeEventListener('keydown', end)
       try {
-        sessionStorage.setItem('psr-intro', '1')
+        sessionStorage.setItem('psr-film', '1')
       } catch {
         /* storage blocked: the titles simply play again */
       }

@@ -51,15 +51,25 @@ function staticRoutes(): Plugin {
       writeFileSync(resolve(out, '404.html'), fill(html, 'not-found', '404').replace('</title>', '</title>\n    <meta name="robots" content="noindex" />'))
       writeFileSync(
         resolve(out, 'sitemap.xml'),
-        `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${routes.map((r) => `  <url><loc>${SITE}${r.path}</loc></url>`).join('\n')}\n</urlset>\n`,
+        `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...routes.map((r) => r.path), 'portfolio/'].map((path) => `  <url><loc>${SITE}${path}</loc></url>`).join('\n')}\n</urlset>\n`,
       )
     },
   }
 }
 
-// BASE_PATH lets the same build run at a domain root or under a sub-folder,
-// e.g. BASE_PATH=/portfolio-website/ for GitHub Pages.
+/** While developing, open the ready-made portfolio at /portfolio/ just as static hosting does */
+const portfolioInDev: Plugin = {
+  name: 'portfolio-in-dev',
+  configureServer(server) {
+    server.middlewares.use((req, _, next) => {
+      req.url = req.url?.replace(/\/portfolio\/(?=$|\?)/, '/portfolio/index.html')
+      next()
+    })
+  },
+}
+
+// The address the site lives under. The ready-made portfolio in public/ is built for this one, so keep it unless that is rebuilt too.
 export default defineConfig({
-  base: process.env.BASE_PATH || '/',
-  plugins: [react(), staticRoutes()],
+  base: process.env.BASE_PATH || '/portfolio-website/',
+  plugins: [react(), staticRoutes(), portfolioInDev],
 })

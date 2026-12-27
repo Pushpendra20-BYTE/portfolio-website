@@ -14,7 +14,7 @@ export default function ProjectPage({ project: p }: { project: Project }) {
       <article>
         <header className="project-head" data-scene={`planet:${p.slug}`} data-side="1">
           <div className="wrap">
-          <Link to="portfolio/#projects" className="muted">
+          <Link to="/#solar" className="muted">
             All projects
           </Link>
           <h1>{p.title}</h1>

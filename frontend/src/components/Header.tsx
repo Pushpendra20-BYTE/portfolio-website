@@ -1,15 +1,15 @@
 import { useEffect, useState } from 'react'
-import { profile } from '../data/content'
-import { openPalette } from '../lib/actions'
+import { profile, projects } from '../data/content'
+import { openPalette, whatsappLink } from '../lib/actions'
 import { href, Link } from '../lib/router'
 import { setStill, useStill } from '../lib/still'
 import { setSound } from '../universe/sound'
-import { Close, Menu, Pause, Play, Search, SoundOff, SoundOn } from './Icons'
+import { ChatBubble, Close, Menu, Pause, Play, Search, SoundOff, SoundOn } from './Icons'
 
 const links = [
   { to: 'freelance/', label: 'Freelance' },
   { to: 'portfolio/', label: 'Portfolio' },
-  { to: 'portfolio/#projects', label: 'Projects' },
+  { to: '/#solar', label: 'Projects' },
 ]
 
 export default function Header({ route }: { route: string }) {
@@ -31,13 +31,15 @@ export default function Header({ route }: { route: string }) {
   }, [open])
 
   const current = (to: string) => (to.replace(/\/$/, '') === route ? 'page' : undefined)
+  const project = projects.find((p) => route === `work/${p.slug}`)
+  const wa = whatsappLink(project ? `Hi Pushpendra, I saw ${project.title} on your website and need something similar.` : 'Hi Pushpendra, I saw your website.')
   const contact = route === 'freelance' ? '#plan' : '#contact'
 
   return (
     <header className="header">
       <div className="wrap header-row">
         <Link to="" className="brand" onClick={() => setOpen(false)}>
-          <img className="brand-mark" src={href('favicon.svg')} alt="" width={30} height={30} />
+          <img className="brand-mark" src={href('icon.svg')} alt="" width={30} height={30} />
           <span className="brand-long">{profile.name}</span>
           <span className="brand-short">{profile.first}</span>
         </Link>
@@ -70,9 +72,15 @@ export default function Header({ route }: { route: string }) {
           >
             {sound ? <SoundOn /> : <SoundOff />}
           </button>
-          <Link to={contact} className="btn btn-main btn-s" onClick={() => setOpen(false)}>
-            Let’s talk
-          </Link>
+          {wa ? (
+            <a href={wa} target="_blank" rel="noreferrer" className="btn btn-main btn-s">
+              <ChatBubble /> WhatsApp
+            </a>
+          ) : (
+            <Link to={contact} className="btn btn-main btn-s" onClick={() => setOpen(false)}>
+              Let’s talk
+            </Link>
+          )}
           <button className="icon-btn menu-btn" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="nav" aria-label={open ? 'Close menu' : 'Open menu'}>
             {open ? <Close /> : <Menu />}
           </button>

@@ -289,7 +289,8 @@ export function startUniverse(canvas: HTMLCanvasElement, onReady: () => void) {
 
   /* ---- Sections of the page are stations on the camera's path ---- */
   let stations: Station[] = []
-  let labels: { el: HTMLElement; slug: string }[] = []
+  let labels: { el: HTMLElement; slug: string; w: number; h: number; x: number; y: number }[] = []
+  let ceiling = 0
   const measure = () => {
     const half = window.innerHeight / 2
     stations = [...document.querySelectorAll<HTMLElement>('[data-scene]')].map((el) => {
@@ -304,7 +305,10 @@ export function startUniverse(canvas: HTMLCanvasElement, onReady: () => void) {
         to: Math.max(top + box.height - half, middle),
       }
     })
-    labels = [...document.querySelectorAll<HTMLElement>('[data-planet]')].map((el) => ({ el, slug: el.dataset.planet ?? '' }))
+    labels = [...document.querySelectorAll<HTMLElement>('[data-planet]')].map((el) => ({ el, slug: el.dataset.planet ?? '', w: el.offsetWidth, h: el.offsetHeight, x: 0, y: 0 }))
+    // Name tags keep below the heading, which stays in place while they move
+    const heading = labels[0]?.el.closest('section')?.querySelector<HTMLElement>('.scene-text')
+    ceiling = heading ? parseFloat(getComputedStyle(heading).top) + heading.offsetHeight + 10 : 0
     if (still && started) request()
   }
 
@@ -553,14 +557,21 @@ export function startUniverse(canvas: HTMLCanvasElement, onReady: () => void) {
 
     // Name tags follow their planets
     const shown = clamp01(now.solar * 2.2 - 1.2) * clamp01(w.x * 2 - 1)
-    for (const { el, slug } of labels) {
-      view.copy(planet(slug).group.position)
-      view.y -= planet(slug).spec.size * 1.25
+    for (const l of labels) {
+      view.copy(planet(l.slug).group.position)
+      view.y -= planet(l.slug).spec.size * 1.25
       view.project(camera)
-      el.style.transform = `translate(${((view.x + 1) / 2) * canvas.clientWidth}px, ${((1 - view.y) / 2) * canvas.clientHeight}px) translate(-50%, 4px)`
-      el.style.opacity = String(shown)
-      el.style.visibility = shown > 0.1 ? 'visible' : 'hidden'
+      l.x = Math.min(canvas.clientWidth - l.w / 2 - 8, Math.max(l.w / 2 + 8, ((view.x + 1) / 2) * canvas.clientWidth))
+      l.y = Math.max(ceiling, ((1 - view.y) / 2) * canvas.clientHeight + 4)
     }
+    // ...and never cover one another: from the top down, each makes room for those above it
+    labels.sort((p, q) => p.y - q.y)
+    labels.forEach((l, i) => {
+      for (const o of labels.slice(0, i)) if (Math.abs(l.x - o.x) < (l.w + o.w) / 2 + 6 && l.y < o.y + o.h + 4) l.y = Math.max(l.y, o.y + o.h + 4)
+      l.el.style.transform = `translate(${l.x}px, ${l.y}px) translate(-50%, 0)`
+      l.el.style.opacity = String(shown)
+      l.el.style.visibility = shown > 0.1 ? 'visible' : 'hidden'
+    })
 
     // Too slow for a while: lower the resolution, never the content
     if (!still && raw < 0.5 && frames++ > 40) {

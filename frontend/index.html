@@ -2,7 +2,7 @@
 <html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Pushpendra Singh Rathore: full stack developer in Indore</title>
     <meta name="description" content="Full stack developer in Indore, India." />
@@ -58,7 +58,7 @@
       // Opening titles: once per visit, on the home page, and only for visitors who allow motion
       try {
         var still = localStorage.getItem('psr-still');
-        if (location.pathname === '%BASE_URL%' && !location.hash && !sessionStorage.getItem('psr-intro') && (still ? still === '0' : !matchMedia('(prefers-reduced-motion: reduce)').matches))
+        if (location.pathname === '%BASE_URL%' && !location.hash && !sessionStorage.getItem('psr-film') && (still ? still === '0' : !matchMedia('(prefers-reduced-motion: reduce)').matches))
           document.documentElement.classList.add('opening');
       } catch (e) {}
     </script>

@@ -9,7 +9,7 @@ export default function NotFound() {
         <Link to="" className="btn btn-main">
           Go to the home page
         </Link>
-        <Link to="portfolio/#projects" className="btn btn-line">
+        <Link to="/#solar" className="btn btn-line">
           See all projects
         </Link>
       </div>

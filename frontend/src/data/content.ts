@@ -38,67 +38,6 @@ export const stats = [
 export const statement =
   'I turn complex business workflows into fast, keyboard-first interfaces — and I make sure every release ships typed, tested and stable.'
 
-export type Job = {
-  role: string
-  company: string
-  period: string
-  place: string
-  summary: string
-  points: string[]
-  stack: string[]
-  current?: boolean
-}
-
-export const experience: Job[] = [
-  {
-    role: 'Software Developer Intern',
-    company: 'InvenLogic',
-    period: 'Oct 2026 — Dec 2026',
-    place: 'Indore · Enterprise Cloud ERP',
-    summary: 'Built the front end of an enterprise inventory-management cloud ERP.',
-    points: [
-      'Built the new React 19 + TypeScript front end: 390+ pages and components (130K+ LOC), wired to 11 microservices (9 Java 21 / Spring Boot 4) through typed REST API layers.',
-      'Created a reusable UI kit and design system — dialogs, data tables, filters, product pickers, Excel import/export wizards — used across every module, with MUI theming, light/dark modes, phone layouts and ARIA accessibility.',
-      'Made data entry keyboard-first with Alt-key module shortcuts, Ctrl+K smart search and page hotkeys, plus 465 contextual help tooltips for business terms.',
-      'Integrated 7 backend releases in under a month, including a 246-conflict merge of a major release, Flyway migration renumbering and Maven + Vite build checks — no feature lost.',
-      'Set up Docker Compose and Jenkins CI/CD for the new UI and ran the full 16-container stack locally.',
-      'Ran parity tests of sales and master-data flows against the legacy app; every change passed type checks, linting, Vitest, Playwright E2E and a production build.',
-    ],
-    stack: ['Java 21', 'Spring Boot 4', 'Microservices', 'PostgreSQL', 'Flyway', 'Maven', 'React 19', 'TypeScript', 'Vite', 'Material UI', 'Docker', 'Jenkins', 'Vitest', 'Playwright', 'Claude Code'],
-  },
-  {
-    role: 'Full Stack Web Developer Intern',
-    company: 'ParaApara Technology Solutions',
-    period: 'Jan 2026 — May 2026',
-    place: 'Indore',
-    summary: 'Shipped features for the EduERP and VikasPath web applications.',
-    points: [
-      'Developed features across the stack with HTML, CSS, JavaScript, JSP/Servlets, PHP and MySQL.',
-      'Built responsive pages and SQL queries; handled data validation, testing and bug fixing.',
-      'Worked in a Git/GitHub team workflow with branching and code review.',
-    ],
-    stack: ['JavaScript', 'JSP / Servlets', 'PHP', 'MySQL', 'Git'],
-  },
-  {
-    role: 'C / Java Programming Intern',
-    company: 'Programming Internship',
-    period: 'Jul 2025 — Aug 2025',
-    place: 'Indore',
-    summary: 'Core programming training.',
-    points: ['Java and C, data structures and algorithms, problem-solving and SQL.'],
-    stack: ['Java', 'C', 'DSA', 'SQL'],
-  },
-  {
-    role: 'Cybersecurity Virtual Internship',
-    company: 'TCS · Forage',
-    period: 'Jan 2025',
-    place: 'Remote',
-    summary: 'Virtual job simulation in cybersecurity.',
-    points: ['Threat analysis, vulnerability assessment, risk management and industry best practice through real business scenarios.'],
-    stack: ['Security', 'IAM', 'Risk'],
-  },
-]
-
 export const erp = {
   title: 'StokSetu',
   subtitle: 'Enterprise Inventory Management — Cloud ERP',
@@ -333,23 +272,6 @@ export const skills = [
   { group: 'AI tools', items: ['Claude Code', 'Claude API', 'Transformers.js', 'Hugging Face'] },
   { group: 'Foundations', items: ['DSA', 'OOP', 'DBMS', 'Operating Systems', 'Networks', 'Agile'] },
 ]
-
-export const education = [
-  { title: 'Master of Computer Applications', place: 'Shri Vaishnav Vidyapeeth Vishwavidyalaya, Indore', period: '2024 — 2026', note: 'CGPA 7.9' },
-  { title: 'Bachelor of Science', place: 'P.M.B. Gujarati Science College, Indore (DAVV)', period: '2021 — 2024', note: '' },
-  { title: 'NCC Air Wing — "C" Certificate', place: '1 MP Air Sqn NCC, Indore', period: '2021 — 2024', note: '3rd in relay race, NCC camp 2022' },
-  { title: 'Higher Secondary (12th)', place: 'MP Board', period: '2019 — 2021', note: '' },
-]
-
-export const certificates = [
-  { title: 'Artificial Intelligence & Machine Learning', issuer: 'NPTEL', href: at('/docs/nptel-ai-ml.pdf') },
-  { title: 'Soft Skills', issuer: 'NPTEL', href: at('/docs/nptel-soft-skills.pdf') },
-  { title: 'Cybersecurity Job Simulation', issuer: 'TCS · Forage', href: at('/docs/tcs-forage.pdf') },
-  { title: 'Full Stack Internship', issuer: 'ParaApara Technology', href: at('/media/cert-internship.webp') },
-  { title: 'NCC "C" Certificate', issuer: 'National Cadet Corps', href: at('/media/cert-ncc.webp') },
-  { title: 'Web Development Workshop', issuer: 'Google Developer Groups' },
-]
-
 
 /* ---------- Freelance page ---------- */
 

@@ -21,14 +21,14 @@ const read = () => {
 
 // Old one-page links (/#projects) now live on the portfolio page
 if (!onServer && read() === '' && ['#about', '#work', '#experience', '#projects', '#skills', '#now'].includes(window.location.hash)) {
-  history.replaceState(null, '', `${BASE}portfolio/${window.location.hash}`)
+  window.location.replace(`${BASE}portfolio/${window.location.hash}`)
 }
 
 if (!onServer) window.addEventListener('popstate', emit)
 
 export const currentRoute = read
 
-export const href = (to: string) => BASE + to
+export const href = (to: string) => BASE + to.replace(/^\//, '')
 
 function settle(hash: string) {
   const target = hash ? document.getElementById(hash) : null
@@ -38,10 +38,14 @@ function settle(hash: string) {
 
 type ViewTransitionDoc = Document & { startViewTransition?: (cb: () => void) => { ready: Promise<void> } }
 
-/** `to` is relative to the site: 'freelance/', 'portfolio/#projects', '' for home, '#contact' for this page */
+/** The portfolio is a site of its own (public/portfolio), so going there loads a new page */
+const isPortfolio = (to: string) => /^portfolio\b/.test(to)
+
+/** `to` is relative to the site: 'freelance/', 'freelance/#plan', '' for home, '/#solar' for a place on it, '#contact' for this page */
 export function go(to: string) {
+  if (isPortfolio(to)) return window.location.assign(href(to))
   const [path, hash = ''] = to.split('#')
-  const samePage = to.startsWith('#') || path.replace(/\/$/, '') === read()
+  const samePage = to.startsWith('#') || path.replace(/^\/|\/$/g, '') === read()
   if (samePage) {
     if (hash) history.replaceState(null, '', `#${hash}`)
     const target = hash ? document.getElementById(hash) : null
@@ -86,7 +90,7 @@ export function Link({ to, onClick, ...rest }: { to: string } & Omit<AnchorHTMLA
       href={to.startsWith('#') ? to : href(to)}
       onClick={(e: MouseEvent<HTMLAnchorElement>) => {
         onClick?.(e)
-        if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+        if (isPortfolio(to) || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
         e.preventDefault()
         go(to)
       }}

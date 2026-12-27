@@ -1,0 +1,3 @@
+# The published portfolio is kept byte for byte (see frontend/README.md)
+frontend/public/portfolio/** -text
+frontend/public/assets/** -text
